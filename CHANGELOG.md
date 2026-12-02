@@ -1,0 +1,7 @@
+# Changelog
+
+## Unreleased
+
+- Add an MIT license and public contributor/security documentation.
+- Document GitFlow review routing and source-checkout support boundaries.
+- Refresh hosted CI evidence without changing historical local test records.
