@@ -23,10 +23,12 @@ def test_dbt_replay_corrections_and_backfill(tmp_path, monkeypatch):
             == 2
         )
         con.execute(
-            "delete from raw.weather where station='KBOS' and observation_date='2026-11-29' and wind_kmh=45"
+            "delete from raw.weather where station='KBOS' and "
+            "observation_date='2026-11-29' and wind_kmh=45"
         )
         con.execute(
-            "update raw.weather set wind_kmh=60 where station='KJFK' and observation_date='2026-11-29' and wind_kmh=12"
+            "update raw.weather set wind_kmh=60 where station='KJFK' and "
+            "observation_date='2026-11-29' and wind_kmh=12"
         )
     p.dbt('build', '2026-11-29')
     p.dbt('build', '2026-11-29')
@@ -37,7 +39,8 @@ def test_dbt_replay_corrections_and_backfill(tmp_path, monkeypatch):
         )
         assert (
             con.sql(
-                "select elevated_observations from analytics.mart_airport_day where station='KJFK' and observation_date='2026-11-29'"
+                'select elevated_observations from analytics.mart_airport_day '
+                "where station='KJFK' and observation_date='2026-11-29'"
             ).fetchone()[0]
             == 3
         )
