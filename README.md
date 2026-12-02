@@ -79,3 +79,17 @@ See [contributing](CONTRIBUTING.md), [security](SECURITY.md),
 
 Run `uv run make check-pre-push` for the complete offline gate.
 See [publication and parity policy](docs/PUBLICATION.md).
+
+## Example Data Flow
+
+```mermaid
+flowchart LR
+    A[NWS or Synthetic Fixture] --> B[Validated UTC Partition]
+    B --> C[DuckDB Raw Weather]
+    C --> D[dbt Observation Risk]
+    D --> E[Airport-Day Mart]
+```
+
+The fixture produces 4 observations per airport/day: 2 elevated, 1 unknown and
+1 normal. The elevated observation percentage is 50%; it is not a flight-delay
+rate. `make demo` demonstrates one day and `make backfill` demonstrates two.

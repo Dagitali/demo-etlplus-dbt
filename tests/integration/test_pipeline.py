@@ -16,7 +16,9 @@ def isolated(tmp_path, monkeypatch):
     monkeypatch.setattr(p, 'ROOT', tmp_path)
     target = tmp_path / 'tests/fixtures'
     target.mkdir(parents=True)
-    source = __import__('pathlib').Path(__file__).parent / 'fixtures/weather.json'
+    source = (
+        __import__('pathlib').Path(__file__).parent.parent / 'fixtures/weather.json'
+    )
     (target / 'weather.json').write_text(source.read_text())
     return tmp_path
 
@@ -46,7 +48,7 @@ def test_failed_partition_preserves_previous_load(isolated):
 def test_units_nulls_duplicates_and_midnight():
     fixture = json.loads(
         (
-            __import__('pathlib').Path(__file__).parent / 'fixtures/weather.json'
+            __import__('pathlib').Path(__file__).parent.parent / 'fixtures/weather.json'
         ).read_text()
     )['KBOS']
     assert len(p.normalize(fixture + fixture, '2026-11-29', 'KBOS')) == 4
@@ -61,7 +63,7 @@ def test_pagination_and_http_failure():
     class Client:
         def get(self, *args, **kwargs):
             return {
-                'features': [1],
+                'features': [],
                 'pagination': {'next': 'https://api.weather.gov/page2'},
             }
 

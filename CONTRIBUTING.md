@@ -31,7 +31,7 @@ See [architecture](docs/ARCHITECTURE.md) and [sources](docs/SOURCES.md).
 
 ## Local Guardrails
 
-Run `uv sync --frozen`, then `uv run pre-commit install` to opt into hooks.
+Run `uv sync --frozen`, then `make hooks` to opt into hooks.
 `uv run make check` runs lint, format, strict core typing, Popo and offline tests.
 `make format` intentionally rewrites Python; checks never intentionally rewrite it.
 `uv run make guardrails` uses pinned Popo from the local virtual environment, not a sibling
@@ -46,3 +46,15 @@ This exposes the pinned Popo CLI consistently, including on macOS Make 3.81.
 Use Title Case for all Markdown section and subsection headings, preserving
 acronyms, product names and inline code identifiers. Code-block comments are not
 headings. Keep local links and heading anchors valid after documentation edits.
+
+## Fresh-Clone and Hook Validation
+
+Run `uv sync --frozen` followed by `make hooks`. The installer adds the clone's
+locked tool directory to each generated hook's PATH. Ordinary Git commits then
+work without activating the virtual environment. Reinstall hooks if you move
+the clone. The generated files live under Git metadata and are not committed.
+
+Use `make test-unit` for isolated contracts/CLI tests and `make test-integration`
+for local database/dbt integration. `uv run make check-pre-push` adds the actual
+fixture pipeline. Runtime tests need no live API; installing dependencies needs
+network access. `make docs-check` enforces headings outside fenced examples.

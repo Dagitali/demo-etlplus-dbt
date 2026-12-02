@@ -10,13 +10,20 @@ import subprocess
 import sys
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
-from typing import Any
 from urllib.parse import urlparse
 
 import duckdb
 import requests
 from etlplus.api import EndpointClient
 from etlplus.ops.transform import transform
+
+from travel_demo.contracts import (
+    Feature,
+    LoadResult,
+    Measurement,
+    next_page,
+    parse_features,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 STATIONS = ('KBOS', 'KJFK', 'KEWR')
@@ -70,7 +77,7 @@ def session() -> EndpointClient:
 
     Returns
     -------
-    HTTP client
+    EndpointClient
         Client used by fetch; close it after the ingestion operation.
     """
     return EndpointClient(
@@ -82,7 +89,7 @@ def session() -> EndpointClient:
     )
 
 
-def fetch(day: str, station: str, client: EndpointClient) -> list[dict[str, Any]]:
+def fetch(day: str, station: str, client: EndpointClient) -> list[Feature]:
     """Fetch every page for one airport and UTC date.
 
     Parameters
@@ -91,29 +98,30 @@ def fetch(day: str, station: str, client: EndpointClient) -> list[dict[str, Any]
         ISO calendar partition.
     station : str
         Expected ICAO airport station identifier.
-    client : HTTP client
+    client : EndpointClient
         Configured client; caller owns its lifecycle.
 
     Returns
     -------
-    list of dict
+    list[Feature]
         Original NWS features, including observations at the end boundary.
 
     Raises
     ------
     ValueError
         If pagination is unsafe, cyclic, excessive or malformed.
-    Exception
+    etlplus.api.ApiRequestError
         If HTTP requests fail after configured retries.
     """
     start, end = day_bounds(day)
     url = f'https://api.weather.gov/stations/{station}/observations'
-    params: dict[str, Any] | None = {
+    params: dict[str, str | int] | None = {
         'start': start.isoformat(),
         'end': end.isoformat(),
         'limit': 500,
     }
-    records, seen = [], set()
+    records: list[Feature] = []
+    seen: set[str] = set()
     for _ in range(20):
         if (
             url in seen
@@ -148,22 +156,23 @@ def fetch(day: str, station: str, client: EndpointClient) -> list[dict[str, Any]
             payload.get('features'), list
         ):
             raise ValueError('Invalid NWS FeatureCollection')
-        records.extend(payload['features'])
-        url = payload.get('pagination', {}).get('next')
-        if not url:
+        if not isinstance(payload, dict):
+            raise ValueError('Invalid NWS FeatureCollection')
+        records.extend(parse_features(payload.get('features')))
+        following = next_page(payload)
+        if not following:
             return records
+        url = following
         params = None
     raise ValueError('NWS pagination exceeded 20 pages; refusing partial load')
 
 
-def normalize(
-    features: list[dict[str, Any]], day: str, station: str
-) -> list[WeatherRow]:
+def normalize(features: list[Feature], day: str, station: str) -> list[WeatherRow]:
     """Project and validate station observations without imputing nulls.
 
     Parameters
     ----------
-    features : list of dict
+    features : list[Feature]
         NWS features or explicitly synthetic weather records.
     day : str
         ISO date defining the half-open UTC interval.
@@ -172,7 +181,7 @@ def normalize(
 
     Returns
     -------
-    list of tuple
+    list[WeatherRow]
         Deduplicated identifier, station, timestamp, date, km/h and meters.
 
     Raises
@@ -187,10 +196,10 @@ def normalize(
     start, end = day_bounds(day)
     rows: dict[str, WeatherRow] = {}
     # Exercise ETLPlus's public transform surface for fixture and live paths alike.
-    projected = transform(features, {'select': ['properties']})
+    projected = transform(json.loads(json.dumps(features)), {'select': ['properties']})
     if not isinstance(projected, list):
         raise ValueError('ETLPlus projection must produce records')
-    for feature in projected:
+    for feature in parse_features(projected):
         p = feature['properties']
         observed = datetime.fromisoformat(p['timestamp'].replace('Z', '+00:00'))
         if observed.tzinfo is None:
@@ -204,7 +213,11 @@ def normalize(
             ('windSpeed', 'wmoUnit:km_h-1', 500),
             ('visibility', 'wmoUnit:m', 200000),
         ]:
-            measure = p.get(field, {})
+            measure: Measurement = (
+                p.get('windSpeed', Measurement(value=None))
+                if field == 'windSpeed'
+                else p.get('visibility', Measurement(value=None))
+            )
             value = measure.get('value')
             if value is not None:
                 if measure.get('unitCode') != unit or not 0 <= value <= maximum:
@@ -225,7 +238,7 @@ def normalize(
     return list(rows.values())
 
 
-def ingest(day: str, fixture: bool = False) -> dict[str, Any]:
+def ingest(day: str, fixture: bool = False) -> LoadResult:
     """Validate all airports before transactionally replacing a day.
 
     Parameters
@@ -237,17 +250,26 @@ def ingest(day: str, fixture: bool = False) -> dict[str, Any]:
 
     Returns
     -------
-    dict
+    LoadResult
         Partition date, loaded row count and explicit source mode.
 
     Raises
     ------
-    Exception
-        If extraction, validation, archiving or a warehouse write fails.
-        Database failures roll back the raw replacement and successful audit.
+    ValueError
+        If source fields or partition coverage fail validation.
+    OSError
+        If fixture or archive files cannot be accessed.
+    duckdb.Error
+        If a database operation fails. Raw writes and the audit roll back.
+
+    Notes
+    -----
+    Transport errors propagate from fetch. Errors caught inside the database
+    transaction are rolled back and re-raised; they are not diagnostics.
     """
     day_bounds(day)
-    rows, snapshots = [], []
+    rows: list[WeatherRow] = []
+    snapshots: list[dict[str, str]] = []
     fixture_data = (
         json.loads((ROOT / 'tests/fixtures/weather.json').read_text())
         if fixture
@@ -256,7 +278,7 @@ def ingest(day: str, fixture: bool = False) -> dict[str, Any]:
     with session() as client:
         for station in STATIONS:
             features = (
-                fixture_data[station]
+                parse_features(fixture_data[station])
                 if fixture_data is not None
                 else fetch(day, station, client)
             )
@@ -270,11 +292,12 @@ def ingest(day: str, fixture: bool = False) -> dict[str, Any]:
                 {'station': station, 'sha256': digest, 'path': str(archive)}
             )
     mode = 'synthetic_fixture' if fixture else 'nws_live'
-    # One writer only. All stations validate before replacing the day, in one transaction.
+    # Validate all stations before one transaction replaces the day.
     with duckdb.connect(str(warehouse())) as con:
         con.execute('CREATE SCHEMA IF NOT EXISTS raw')
         con.execute("""CREATE TABLE IF NOT EXISTS raw.weather (
-            observation_id VARCHAR PRIMARY KEY, station VARCHAR, observed_at TIMESTAMPTZ,
+            observation_id VARCHAR PRIMARY KEY, station VARCHAR,
+            observed_at TIMESTAMPTZ,
             observation_date DATE, wind_kmh DOUBLE, visibility_m DOUBLE,
             source_mode VARCHAR, loaded_at TIMESTAMPTZ)""")
         con.execute("""CREATE TABLE IF NOT EXISTS raw.ingestion_runs (
@@ -296,7 +319,7 @@ def ingest(day: str, fixture: bool = False) -> dict[str, Any]:
         except Exception:
             con.execute('ROLLBACK')
             raise
-    result = {'day': day, 'rows': len(rows), 'source_mode': mode}
+    result: LoadResult = {'day': day, 'rows': len(rows), 'source_mode': mode}
     print(json.dumps(result))
     return result
 
@@ -350,8 +373,10 @@ def main() -> None:
     ------
     SystemExit
         If arguments are invalid or command-line help is requested.
-    Exception
-        If an ingestion or dbt operation fails.
+    ValueError, OSError, duckdb.Error
+        If ingestion fails; see ingest for its side-effect contract.
+    subprocess.CalledProcessError
+        If dbt fails. A build for the same date can recover after correction.
     """
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -365,8 +390,13 @@ def main() -> None:
         '--fixture', action='store_true', help='Synthetic weather, 2026-11-28/29 only'
     )
     args = parser.parse_args()
-    start = date.fromisoformat(args.date)
-    end = date.fromisoformat(args.end or args.date)
+    try:
+        start = date.fromisoformat(args.date)
+        end = date.fromisoformat(args.end or args.date)
+    except ValueError:
+        parser.error('Dates must use valid YYYY-MM-DD calendar values')
+    if args.end and args.command != 'backfill':
+        parser.error('--end is only supported for backfill')
     if end < start or (end - start).days > 30:
         parser.error('Backfill must span 1–31 days')
     if args.command == 'parse':

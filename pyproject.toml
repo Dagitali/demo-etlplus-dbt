@@ -20,8 +20,8 @@ travel-demo = "travel_demo.pipeline:main"
 where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-ra --import-mode=importlib"
+testpaths = ["tests/unit", "tests/integration"]
+addopts = "-ra --import-mode=importlib --strict-config --strict-markers"
 
 [tool.ruff]
 target-version = "py313"
@@ -31,7 +31,7 @@ line-length = 88
 quote-style = "single"
 
 [tool.ruff.lint]
-select = ["B", "E4", "E7", "E9", "F", "I", "UP", "W"]
+select = ["B", "E", "F", "I", "UP", "W"]
 
 [tool.popo.python-policy]
 metadata = "pyproject.toml"
@@ -45,7 +45,7 @@ workflow-directory = ".github/workflows"
 [tool.mypy]
 python_version = "3.13"
 strict = true
-files = ["src/travel_demo/pipeline.py", "src/travel_demo/parity.py"]
+files = ["src/travel_demo/pipeline.py", "src/travel_demo/parity.py", "src/travel_demo/contracts.py", "src/travel_demo/hooks.py", "src/travel_demo/markdown.py"]
 
 [project.urls]
 Repository = "https://github.com/Dagitali/demo-etlplus-dbt"
@@ -64,7 +64,7 @@ required = ["LICENSE", "README.md", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG
 job = "local-pipeline"
 
 [tool.popo.python-source]
-include = ["src/travel_demo/pipeline.py", "src/travel_demo/parity.py"]
+include = ["src/travel_demo/pipeline.py", "src/travel_demo/parity.py", "src/travel_demo/contracts.py", "src/travel_demo/hooks.py", "src/travel_demo/markdown.py", "scripts/*.py"]
 annotations = true
 file-overviews = true
 declaration-docs = true
