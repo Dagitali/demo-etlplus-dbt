@@ -15,3 +15,21 @@ backfill:
 .PHONY: smoke
 smoke:
 	uv run python scripts/smoke_pipeline.py
+
+.PHONY: check check-pre-commit check-pre-push format format-check typecheck guardrails
+check: lint format-check typecheck guardrails parity test
+check-pre-commit: lint format-check guardrails
+check-pre-push: check smoke
+format:
+	uv run ruff check --fix .
+	uv run ruff format .
+format-check:
+	uv run ruff format --check .
+typecheck:
+	uv run mypy
+guardrails:
+	popo check-all --profile guardrails
+
+.PHONY: parity
+parity:
+	uv run python -m travel_demo.parity

@@ -2,17 +2,28 @@ name: CI
 on: [push, pull_request]
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   local-pipeline:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       DBT_SEND_ANONYMOUS_USAGE_STATS: 'false'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
         with:
           python-version: '3.13'
       - run: uv sync --frozen
-      - run: uv run ruff check .
-      - run: uv run pytest
-      - run: uv run python scripts/smoke_pipeline.py
+      - name: Expose locked tools
+        run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+      - id: popo
+        run: make guardrails
+      - name: Offline quality and contract checks
+        run: uv run make check
+      - name: All-file local hooks
+        run: uv run pre-commit run --all-files
+      - name: Real fixture pipeline smoke
+        run: uv run make smoke

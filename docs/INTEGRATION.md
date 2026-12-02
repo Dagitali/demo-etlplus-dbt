@@ -1,6 +1,6 @@
-# ETLPlus and Dagitali integration
+# ETLPlus and Dagitali Integration
 
-Inspected local ETLPlus at `~/Documents/GitHub/Startups/Dagitali/ETLPlus`, HEAD
+Inspected local ETLPlus at [Dagitali/ETLPlus](https://github.com/Dagitali/ETLPlus), HEAD
 41a99fc7bf5bbdaccafba0bf8a196bacca524ef7, including its API client and ops transforms.
 The checkout has unrelated working changes; it was read only. Runtime uses published
 `etlplus==1.28.31`, not that mutable checkout. Tests verify the installed public APIs.
@@ -33,7 +33,7 @@ Interview sequence: run `make demo`, query the mart, show the ETLPlus adapter, r
 a date, show late-correction/deletion tests, run `make backfill`, then contrast a
 sequential toolkit with Airflow's task scheduler and Dagster's asset/partition graph.
 
-## Published-version media compatibility
+## Published-Version Media Compatibility
 
 The first live smoke found that ETLPlus 1.28.31 decodes `application/json` but returns
 NWS `application/geo+json` as `{content, content_type}`. The NWS adapter explicitly

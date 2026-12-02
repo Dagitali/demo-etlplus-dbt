@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "files": {
+    "dbt/dbt_project.yml": "e4cf72398fef1979c4145659dac62f8883f5ccab5f67193d9d5923c7f56d81d4",
+    "dbt/models/fct_weather_risk.sql": "ac890ff7ced567e6dcce2a53764c69d43d915bfc13c147930bc5f1b684d162bc",
+    "dbt/models/mart_airport_day.sql": "b71baf1417cf41a3a4744b871b3fede1d5ad31b462b81e21b2585e95f764ea38",
+    "dbt/models/schema.yml": "e18be328b699978a88cbca8fb884c3736cee770d1498952bdb8593cad0620d01",
+    "dbt/models/stg_weather.sql": "542d32e0df1a2137689a9755a640510705e5c40fba0026f54bda6c6f3ead34e2",
+    "dbt/profiles.yml": "39ecf35079e733172cd347b5374e4ca6ec3dd093c04a9e1307765117640207d2",
+    "dbt/tests/mart_grain.sql": "2c95e022afd4dcbc2b3c272a709d6a1a9d0f3bb91674955ce8f3e2dbeb1e19fe",
+    "dbt/tests/partition_coverage.sql": "9bdfcea50c3e7118260e5565d47fb64a1d8fe12cdcca08b337893dd215199562",
+    "dbt/tests/raw_reconciliation.sql": "1e2a44c586aae5d8675fa18fdc8dc762230c9e87c062ca2085331c2d3ed6a9cd",
+    "dbt/tests/valid_metrics.sql": "36bb4dda35d8a3d9d4baf41b62c9dabea6ec329b4874387352270d84cfe84de7",
+    "tests/fixtures/weather.json": "9b11cfb1c14929da256cf694a1638b8db92a32d3f7345d7d39ea3af96979f1fd"
+  }
+}

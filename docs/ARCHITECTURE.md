@@ -1,4 +1,4 @@
-# Architecture and interview walkthrough
+# Architecture and Interview Walkthrough
 
 `NWS / synthetic fixture -> immutable content-addressed JSON -> validated raw.weather`
 `-> dbt stg_weather -> incremental fct_weather_risk -> mart_airport_day`
@@ -21,7 +21,7 @@ No minimum observation cadence is enforced: coverage is a presence check, not pr
 24-hour completeness. Monitor observation counts and missingness before real decisions.
 Raw archive replay loader is not implemented; archives are retained for forensic recovery.
 
-## Operational boundaries
+## Operational Boundaries
 
 Local warehouse uses one writer; serialize whole ingest+dbt runs. The ETLPlus CLI runs partitions sequentially. Neither a multi-user service nor
 warehouse locking across arbitrary CLI invocations is provided. Production: separate
@@ -29,7 +29,7 @@ object storage, transactional warehouse, source SLAs, secrets management, struct
 monitoring, schema evolution and atomic mart publication. Date ranges are bounded
 at 31 days by CLI. Future dates and unavailable source history fail coverage.
 
-## Five-minute interview story
+## Five-Minute Interview Story
 
 1. State the stakeholder question: which Northeast airports had elevated weather exposure?
 2. Show `make demo`, the three mart rows and provenance. Explain proxy vs actual delays.

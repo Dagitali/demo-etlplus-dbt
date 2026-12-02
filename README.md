@@ -1,4 +1,4 @@
-# demo-etlplus-dbt
+# Demo ETLPlus dbt
 
 Northeast airport weather exposure analytics for Boston (KBOS), JFK (KJFK), and
 Newark (KEWR). ETLPlus performs HTTP extraction/retries and record projection;
@@ -6,7 +6,7 @@ Python validates and transactionally replaces a daily DuckDB partition; dbt buil
 and tests the analytics. Same source scenario, fixtures, SQL and output schema as
 `demo-airflow-dbt` and `demo-dagster-dbt`. No corporate records or actual delay claims.
 
-## Quick start
+## Quick Start
 
 Install [uv](https://docs.astral.sh/uv/) and run from this repository root:
 
@@ -57,7 +57,7 @@ Airflow and Dagster repositories demonstrate scheduler/asset features. This thir
 repository intentionally does not install those orchestrators. `make smoke` runs
 actual ETLPlus transformations, dbt builds/tests, a backfill and an idempotent replay.
 
-## Documentation and standards
+## Documentation and Standards
 
 - [Architecture and interview walkthrough](docs/ARCHITECTURE.md)
 - [Source evaluation and measurement semantics](docs/SOURCES.md)
@@ -65,7 +65,17 @@ actual ETLPlus transformations, dbt builds/tests, a backfill and an idempotent r
 - [ETLPlus integration and Dagitali reuse](docs/INTEGRATION.md)
 
 Popo consumer policy is in `pyproject.toml`; optional local check:
-`uv run --with ../popo popo check-python-policy --root "$PWD"`.
+`uv run make guardrails`.
 GitHub Actions runs frozen install, lint, pytest and the offline smoke pipeline.
 Private repository: https://github.com/Dagitali/demo-etlplus-dbt.
 No persistent service or cloud deployment.
+
+## Contributing and License
+
+See [contributing](CONTRIBUTING.md), [security](SECURITY.md),
+[changelog](CHANGELOG.md) and the [MIT license](LICENSE).
+
+## Quality and Shared Contracts
+
+Run `uv run make check-pre-push` for the complete offline gate.
+See [publication and parity policy](docs/PUBLICATION.md).

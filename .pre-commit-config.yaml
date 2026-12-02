@@ -1,0 +1,33 @@
+minimum_pre_commit_version: '4.0.0'
+default_install_hook_types: [pre-commit, pre-push]
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+      - id: detect-private-key
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+  - repo: local
+    hooks:
+      - id: popo
+        name: Repository guardrails
+        entry: make guardrails
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: python-checks
+        name: Python lint and format check
+        entry: make check-pre-commit
+        language: system
+        pass_filenames: false
+      - id: pre-push-checks
+        name: Offline quality gate
+        entry: make check-pre-push
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
