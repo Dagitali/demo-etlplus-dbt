@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Align Make architecture, target help and per-target PHONY declarations with Popo.
+
 - Validate source shapes, CLI failures, ordinary Git hooks and heading case.
 - Separate unit/integration tests and record public-release blockers.
 

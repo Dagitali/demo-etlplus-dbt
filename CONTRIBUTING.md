@@ -58,3 +58,14 @@ Use `make test-unit` for isolated contracts/CLI tests and `make test-integration
 for local database/dbt integration. `uv run make check-pre-push` adds the actual
 fixture pipeline. Runtime tests need no live API; installing dependencies needs
 network access. `make docs-check` enforces headings outside fenced examples.
+
+## Make Architecture
+
+The root Makefile follows Popo's variable/include/project-target layout. Shared
+rules live under [.make](.make/README.md). Put `.PHONY: name` directly above
+each phony target, add a `##` help description, and use overridable command/path
+variables. Keep project orchestration in the root and generic rules in includes.
+`make` runs the ordinary quality gate; `make help` lists targets. `make lint`
+checks both Ruff lint and formatting, as in Popo. Setup/hook installation are
+explicit. Use `make install` for the frozen environment and `make hooks` for the
+PATH-safe installer. `uv run make ...` remains supported for existing workflows.

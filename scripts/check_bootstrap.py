@@ -71,7 +71,7 @@ def main() -> None:
             check=True,
         )
         for command in (
-            [uv, 'sync', '--frozen'],
+            ['make', 'install'],
             ['make', 'hooks'],
             [uv, 'run', 'make', 'check'],
         ):

@@ -55,10 +55,10 @@ Issues = "https://github.com/Dagitali/demo-etlplus-dbt/issues"
 dev = ["pytest>=8,<10", "ruff>=0.14,<1", "mypy>=1.19,<3", "types-requests", "pre-commit>=4,<5", "popo @ git+https://github.com/Dagitali/popo.git@7dd7c4490ae9b1b6011f0cd997843a6a80eeace2"]
 
 [tool.popo.profiles.guardrails]
-checks = ["check-docs", "check-required-files", "check-python-source", "check-python-policy", "check-github-actions-pins", "check-guardrail-parity", "check-repository-safety"]
+checks = ["check-docs", "check-required-files", "check-python-source", "check-python-policy", "check-github-actions-pins", "check-guardrail-parity", "check-repository-safety", "check-upstream-manifests"]
 
 [tool.popo.files]
-required = ["LICENSE", "README.md", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md", "AGENTS.md", ".pre-commit-config.yaml", "uv.lock"]
+required = ["LICENSE", "README.md", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md", "AGENTS.md", ".pre-commit-config.yaml", "uv.lock", "Makefile", ".make/common.mk", ".make/python.mk", ".make/policy.mk", ".make/upstream.json"]
 
 [tool.popo.guardrails]
 job = "local-pipeline"
@@ -75,3 +75,8 @@ documentation-width = 79
 
 [tool.popo.safety]
 workflow-globs = [".github/workflows/*.yml"]
+
+[tool.popo.upstream]
+manifests = [".make/upstream.json"]
+include = [".make/*.mk"]
+require-pinned = true
