@@ -45,7 +45,7 @@ workflow-directory = ".github/workflows"
 [tool.mypy]
 python_version = "3.13"
 strict = true
-files = ["src/travel_demo/pipeline.py"]
+files = ["src/travel_demo/pipeline.py", "src/travel_demo/parity.py"]
 
 [project.urls]
 Repository = "https://github.com/Dagitali/demo-etlplus-dbt"
@@ -64,7 +64,7 @@ required = ["LICENSE", "README.md", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG
 job = "local-pipeline"
 
 [tool.popo.python-source]
-include = ["src/travel_demo/pipeline.py"]
+include = ["src/travel_demo/pipeline.py", "src/travel_demo/parity.py"]
 annotations = true
 file-overviews = true
 declaration-docs = true
