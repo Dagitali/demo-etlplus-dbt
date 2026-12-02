@@ -5,6 +5,10 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "demo-etlplus-dbt"
 version = "0.1.0"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Dagitali LLC"}]
 description = "Comparable local airport weather risk analytics with ETLPlus and dbt"
 requires-python = ">=3.13,<3.14"
 dependencies = ["duckdb>=1.4,<2", "requests>=2.32,<3", "dbt-duckdb>=1.9,<2", "pytest>=8,<10", "ruff>=0.14,<1", "etlplus==1.28.31"]
@@ -40,3 +44,7 @@ workflow-directory = ".github/workflows"
 
 [tool.mypy]
 python_version = "3.13"
+
+[project.urls]
+Repository = "https://github.com/Dagitali/demo-etlplus-dbt"
+Issues = "https://github.com/Dagitali/demo-etlplus-dbt/issues"

@@ -69,3 +69,8 @@ Popo consumer policy is in `pyproject.toml`; optional local check:
 GitHub Actions runs frozen install, lint, pytest and the offline smoke pipeline.
 Private repository: https://github.com/Dagitali/demo-etlplus-dbt.
 No persistent service or cloud deployment.
+
+## Contributing and license
+
+See [contributing](CONTRIBUTING.md), [security](SECURITY.md),
+[changelog](CHANGELOG.md) and the [MIT license](LICENSE).

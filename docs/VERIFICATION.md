@@ -71,3 +71,9 @@ Raw snapshot replay is not implemented. ETLPlus is a toolkit and this demo's run
 is sequential; Airflow/Dagster scheduling remains in the sibling repositories.
 GitHub Actions is provided but was not run remotely. No persistent service was
 started. Subsequently prepared for publication as a private Dagitali GitHub repository.
+
+## Subsequent hosted verification
+
+The initial GitHub Actions run passed after private repository publication.
+Historical local test evidence above describes the original implementation.
+See the repository Actions tab for current branch results.

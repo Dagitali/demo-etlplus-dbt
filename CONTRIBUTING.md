@@ -1,0 +1,30 @@
+# Contributing
+
+Use Python 3.13 and uv. This is a source-checkout demo, not a supported wheel.
+Run `uv sync --frozen`, `make lint`, and `make test` from the repository root.
+Use synthetic fixtures for offline work; live API access is an explicit opt-in.
+Never commit warehouse files, raw responses, credentials, environments, or logs.
+
+## Branches and review
+
+Create verb-oriented `feature/...` branches from `develop` and open pull requests
+back to `develop`. Release integration into `main` requires maintainer review.
+For stacked changes, target the preceding feature branch until it merges, then
+retarget the dependent PR to `develop`. Use Conventional Commit subjects.
+No merge, visibility change, tag, release, or deployment is implicit in a PR.
+
+## Python and documentation
+
+Use single quotes, 88-character Python lines and NumPy-style public docstrings
+with 79-character documentation lines. Describe parameters, return values,
+exceptions, UTC dates, units and side effects. Keep runtime metadata in
+`pyproject.toml`. Keep README commands synchronized with Make and CI.
+Shared contracts must match the sibling demos; orchestration details may differ.
+Record user-visible changes in CHANGELOG.md and verification with dated evidence.
+
+## Data interpretation
+
+The weather risk metric is a transparent exposure heuristic, not actual delays,
+a prediction or corporate expense data. Fixtures are explicitly synthetic weather.
+Preserve nulls, unit validation, atomic raw partition replacement and dbt tests.
+See [architecture](docs/ARCHITECTURE.md) and [sources](docs/SOURCES.md).
