@@ -1,0 +1,368 @@
+{
+  "KBOS": [
+    {
+      "id": "synthetic:KBOS:2026-11-28:0",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KBOS",
+        "timestamp": "2026-11-28T00:00:00+00:00",
+        "windSpeed": {
+          "value": 12,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": 16000,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    },
+    {
+      "id": "synthetic:KBOS:2026-11-28:1",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KBOS",
+        "timestamp": "2026-11-28T01:00:00+00:00",
+        "windSpeed": {
+          "value": 45,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": 1000,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    },
+    {
+      "id": "synthetic:KBOS:2026-11-28:2",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KBOS",
+        "timestamp": "2026-11-28T02:00:00+00:00",
+        "windSpeed": {
+          "value": null,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": null,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    },
+    {
+      "id": "synthetic:KBOS:2026-11-28:3",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KBOS",
+        "timestamp": "2026-11-28T03:00:00+00:00",
+        "windSpeed": {
+          "value": 40,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": 1600,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    },
+    {
+      "id": "synthetic:KBOS:2026-11-29:0",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KBOS",
+        "timestamp": "2026-11-29T00:00:00+00:00",
+        "windSpeed": {
+          "value": 12,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": 16000,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    },
+    {
+      "id": "synthetic:KBOS:2026-11-29:1",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KBOS",
+        "timestamp": "2026-11-29T01:00:00+00:00",
+        "windSpeed": {
+          "value": 45,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": 1000,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    },
+    {
+      "id": "synthetic:KBOS:2026-11-29:2",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KBOS",
+        "timestamp": "2026-11-29T02:00:00+00:00",
+        "windSpeed": {
+          "value": null,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": null,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    },
+    {
+      "id": "synthetic:KBOS:2026-11-29:3",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KBOS",
+        "timestamp": "2026-11-29T03:00:00+00:00",
+        "windSpeed": {
+          "value": 40,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": 1600,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    }
+  ],
+  "KJFK": [
+    {
+      "id": "synthetic:KJFK:2026-11-28:0",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KJFK",
+        "timestamp": "2026-11-28T00:00:00+00:00",
+        "windSpeed": {
+          "value": 12,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": 16000,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    },
+    {
+      "id": "synthetic:KJFK:2026-11-28:1",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KJFK",
+        "timestamp": "2026-11-28T01:00:00+00:00",
+        "windSpeed": {
+          "value": 45,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": 1000,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    },
+    {
+      "id": "synthetic:KJFK:2026-11-28:2",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KJFK",
+        "timestamp": "2026-11-28T02:00:00+00:00",
+        "windSpeed": {
+          "value": null,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": null,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    },
+    {
+      "id": "synthetic:KJFK:2026-11-28:3",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KJFK",
+        "timestamp": "2026-11-28T03:00:00+00:00",
+        "windSpeed": {
+          "value": 40,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": 1600,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    },
+    {
+      "id": "synthetic:KJFK:2026-11-29:0",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KJFK",
+        "timestamp": "2026-11-29T00:00:00+00:00",
+        "windSpeed": {
+          "value": 12,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": 16000,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    },
+    {
+      "id": "synthetic:KJFK:2026-11-29:1",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KJFK",
+        "timestamp": "2026-11-29T01:00:00+00:00",
+        "windSpeed": {
+          "value": 45,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": 1000,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    },
+    {
+      "id": "synthetic:KJFK:2026-11-29:2",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KJFK",
+        "timestamp": "2026-11-29T02:00:00+00:00",
+        "windSpeed": {
+          "value": null,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": null,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    },
+    {
+      "id": "synthetic:KJFK:2026-11-29:3",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KJFK",
+        "timestamp": "2026-11-29T03:00:00+00:00",
+        "windSpeed": {
+          "value": 40,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": 1600,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    }
+  ],
+  "KEWR": [
+    {
+      "id": "synthetic:KEWR:2026-11-28:0",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KEWR",
+        "timestamp": "2026-11-28T00:00:00+00:00",
+        "windSpeed": {
+          "value": 12,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": 16000,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    },
+    {
+      "id": "synthetic:KEWR:2026-11-28:1",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KEWR",
+        "timestamp": "2026-11-28T01:00:00+00:00",
+        "windSpeed": {
+          "value": 45,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": 1000,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    },
+    {
+      "id": "synthetic:KEWR:2026-11-28:2",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KEWR",
+        "timestamp": "2026-11-28T02:00:00+00:00",
+        "windSpeed": {
+          "value": null,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": null,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    },
+    {
+      "id": "synthetic:KEWR:2026-11-28:3",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KEWR",
+        "timestamp": "2026-11-28T03:00:00+00:00",
+        "windSpeed": {
+          "value": 40,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": 1600,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    },
+    {
+      "id": "synthetic:KEWR:2026-11-29:0",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KEWR",
+        "timestamp": "2026-11-29T00:00:00+00:00",
+        "windSpeed": {
+          "value": 12,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": 16000,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    },
+    {
+      "id": "synthetic:KEWR:2026-11-29:1",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KEWR",
+        "timestamp": "2026-11-29T01:00:00+00:00",
+        "windSpeed": {
+          "value": 45,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": 1000,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    },
+    {
+      "id": "synthetic:KEWR:2026-11-29:2",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KEWR",
+        "timestamp": "2026-11-29T02:00:00+00:00",
+        "windSpeed": {
+          "value": null,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": null,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    },
+    {
+      "id": "synthetic:KEWR:2026-11-29:3",
+      "properties": {
+        "station": "https://api.weather.gov/stations/KEWR",
+        "timestamp": "2026-11-29T03:00:00+00:00",
+        "windSpeed": {
+          "value": 40,
+          "unitCode": "wmoUnit:km_h-1"
+        },
+        "visibility": {
+          "value": 1600,
+          "unitCode": "wmoUnit:m"
+        }
+      }
+    }
+  ]
+}

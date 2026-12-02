@@ -1,0 +1,73 @@
+# Local verification — 2026-12-02
+
+Executed on macOS Apple Silicon with Python 3.13.15. Runtime uses the published
+ETLPlus distribution from PyPI, not the local source checkout. `uv sync --frozen`
+passed against the committed-to-disk `uv.lock`.
+
+## Tests
+
+- pytest: **11 passed**, including actual dbt builds and incremental SQL correction/
+  deletion reconciliation, raw partition preservation, nulls/units/deduplication,
+  real installed ETLPlus retry transport, pagination host restrictions and GeoJSON media.
+- Ruff: all checks passed.
+- Popo Python policy: PASS through the sibling Popo package using Python 3.13.
+- `make smoke`: two dates plus replay, 24 facts and six airport-day rows; three
+  dbt builds each passed three models plus 13 data tests (16 nodes per build).
+- `make backfill`: both documented fixture dates completed with 16 passing nodes each.
+- Live ETLPlus ingestion and dbt build: **244 observations for 2026-12-01** across
+  KBOS, KJFK and KEWR; all three dbt models and 13 data tests passed.
+
+## Comparison with existing demos
+
+The dbt SQL, source/model YAML, singular tests, synthetic weather fixture and
+late-correction/deletion integration test match both existing demos byte-for-byte.
+The six two-day synthetic airport mart rows match both existing DuckDB warehouses
+exactly. Ingestion differs deliberately: ETLPlus client + transform replace the
+requests-only client. Metadata such as load timestamps and audit counts is not
+claimed to match across executions. Existing sibling repositories were read only.
+
+## Current API access
+
+Direct HTTP probes on 2026-12-02:
+
+| Source | Result | Verification boundary |
+| --- | --- | --- |
+| NWS KBOS observations | HTTP 200 | GeoJSON features; full three-station day also ingested via ETLPlus |
+| Aviation Weather Center METAR | HTTP 200 | KBOS JSON observation returned |
+| OpenSky bounded states query | HTTP 200 | Anonymous Northeast aircraft states; historical/authenticated access not tested |
+| BTS September 2026 reporting-carrier ZIP | HTTP HEAD 200 | Header access only; ZIP not downloaded or parsed |
+| FAA NAS status website | Official page evaluated | JavaScript application; no supported historical REST ingestion implemented |
+
+No alternative provider is silently used as a fallback. Source evaluation and
+links are in SOURCES.md. First live attempt exposed ETLPlus's handling of NWS's
+`application/geo+json`; the explicit adapter and regression test resolved it.
+
+## Resolved versions
+
+- etlplus: 1.28.31
+- dbt-core: 1.12.8
+- dbt-duckdb: 1.11.1
+- duckdb: 1.5.6
+- requests: 2.34.2
+- pytest: 9.2.0
+- ruff: 0.17.6
+
+## Artifacts and limitations
+
+- `data/travel.duckdb`: synthetic two-day demonstration (24 observations).
+- `data/live.duckdb`: live NWS partition for 2026-12-01 (244 observations).
+- `data/raw/`: content-addressed original extracted feature snapshots.
+- `raw.ingestion_runs`: successful load audit, hashes, source mode and row counts.
+- Ignored logs: `test.log`, `lint.log`, `popo-check.log`, `smoke.log`, `backfill.log`,
+  `live-ingest.log`, `live-build.log`, `frozen-install.log`, `install.log`.
+
+NWS documents seven days of observation retention, so historical live backfills
+are limited. Null measures remain explicit and airport presence does not guarantee
+complete temporal coverage. The risk metric is weather exposure, not actual flight
+delay, a prediction, or employee spending. No corporate data is fabricated; weather
+fixtures alone are synthetic. DuckDB requires serialized writers. Raw + dbt are
+separate transactions: recover a failed dbt stage by rerunning the same date's build.
+Raw snapshot replay is not implemented. ETLPlus is a toolkit and this demo's runner
+is sequential; Airflow/Dagster scheduling remains in the sibling repositories.
+GitHub Actions is provided but was not run remotely. No persistent service was
+started. Subsequently prepared for publication as a private Dagitali GitHub repository.
