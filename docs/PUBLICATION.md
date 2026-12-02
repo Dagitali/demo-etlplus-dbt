@@ -1,4 +1,4 @@
-# Publication and CI policy
+# Publication and CI Policy
 
 The required local gate is `uv run make check-pre-push`: lint, format checks,
 strict ingestion/parity typing, Popo policies, contract hashes, offline tests and
@@ -18,7 +18,7 @@ change must update all three implementations and manifests in reviewed PRs. Neve
 regenerate hashes merely to suppress unexplained drift. The unit tests prove local
 drift and separately updated reference manifests fail the cross-clone comparison.
 
-## Maintainer review before public visibility
+## Maintainer Review Before Public Visibility
 
 - Review the MIT license and public documentation.
 - Merge stacked PRs in pass order; retarget dependent PRs to develop after each merge.

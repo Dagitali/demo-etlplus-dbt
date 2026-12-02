@@ -1,4 +1,4 @@
-# Local verification — 2026-12-02
+# Local Verification — 2026-12-02
 
 Executed on macOS Apple Silicon with Python 3.13.15. Runtime uses the published
 ETLPlus distribution from PyPI, not the local source checkout. `uv sync --frozen`
@@ -17,7 +17,7 @@ passed against the committed-to-disk `uv.lock`.
 - Live ETLPlus ingestion and dbt build: **244 observations for 2026-12-01** across
   KBOS, KJFK and KEWR; all three dbt models and 13 data tests passed.
 
-## Comparison with existing demos
+## Comparison with Existing Demos
 
 The dbt SQL, source/model YAML, singular tests, synthetic weather fixture and
 late-correction/deletion integration test match both existing demos byte-for-byte.
@@ -26,7 +26,7 @@ exactly. Ingestion differs deliberately: ETLPlus client + transform replace the
 requests-only client. Metadata such as load timestamps and audit counts is not
 claimed to match across executions. Existing sibling repositories were read only.
 
-## Current API access
+## Current API Access
 
 Direct HTTP probes on 2026-12-02:
 
@@ -42,7 +42,7 @@ No alternative provider is silently used as a fallback. Source evaluation and
 links are in SOURCES.md. First live attempt exposed ETLPlus's handling of NWS's
 `application/geo+json`; the explicit adapter and regression test resolved it.
 
-## Resolved versions
+## Resolved Versions
 
 - etlplus: 1.28.31
 - dbt-core: 1.12.8
@@ -52,7 +52,7 @@ links are in SOURCES.md. First live attempt exposed ETLPlus's handling of NWS's
 - pytest: 9.2.0
 - ruff: 0.17.6
 
-## Artifacts and limitations
+## Artifacts and Limitations
 
 - `data/travel.duckdb`: synthetic two-day demonstration (24 observations).
 - `data/live.duckdb`: live NWS partition for 2026-12-01 (244 observations).
@@ -72,13 +72,13 @@ is sequential; Airflow/Dagster scheduling remains in the sibling repositories.
 GitHub Actions is provided but was not run remotely. No persistent service was
 started. Subsequently prepared for publication as a private Dagitali GitHub repository.
 
-## Subsequent hosted verification
+## Subsequent Hosted Verification
 
 The initial GitHub Actions run passed after private repository publication.
 Historical local test evidence above describes the original implementation.
 See the repository Actions tab for current branch results.
 
-## Public-readiness PR validation — 2026-12-02
+## Public-Readiness PR Validation — 2026-12-02
 
 The three stacked review passes add MIT/public docs, local guardrails/contracts,
 and CI/parity enforcement. Final local `uv run make check-pre-push` passed:

@@ -1,4 +1,4 @@
-# Source selection and contracts
+# Source Selection and Contracts
 
 Evaluated 2026-12-02. All three demos use the same NWS airport weather scenario.
 No employee, expense, itinerary or synthetic corporate records are included.
@@ -33,7 +33,7 @@ UTC day is deliberate; local airport business dates would require timezone model
 
 Access results for this repository are recorded in VERIFICATION.md; sibling probe results are not claimed as new verification.
 
-## Documentation checked 2026-12-02
+## Documentation Checked 2026-12-02
 
 The [NWS service documentation](https://www.weather.gov/documentation/services-web-api)
 explicitly limits station observations to seven days and describes observation delays

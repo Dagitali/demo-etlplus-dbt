@@ -3,7 +3,7 @@ name: Bug report
 about: Report a reproducible issue using synthetic inputs
 ---
 
-## Expected and actual behavior
+## Expected and Actual Behavior
 
 ## Reproduction
 
