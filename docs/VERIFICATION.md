@@ -77,3 +77,14 @@ started. Subsequently prepared for publication as a private Dagitali GitHub repo
 The initial GitHub Actions run passed after private repository publication.
 Historical local test evidence above describes the original implementation.
 See the repository Actions tab for current branch results.
+
+## Public-readiness PR validation — 2026-12-02
+
+The three stacked review passes add MIT/public docs, local guardrails/contracts,
+and CI/parity enforcement. Final local `uv run make check-pre-push` passed:
+14 pytest tests, strict typing of ingestion and parity modules, Ruff lint and
+format checks, the configured Popo profile and actual fixture pipeline smoke.
+The smoke passed three dbt models and 13 data tests. All-file pre-commit hooks
+and explicit comparisons against both sibling checkouts passed before push.
+These results do not claim that hosted branch-protection rules were configured.
+Review the PR Actions checks for hosted results; repositories remain private.
