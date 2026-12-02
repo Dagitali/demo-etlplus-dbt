@@ -1,4 +1,4 @@
-## Problem and resulting behavior
+## Problem and Resulting Behavior
 
 ## Validation
 
