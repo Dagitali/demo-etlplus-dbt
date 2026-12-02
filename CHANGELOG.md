@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Validate source shapes, CLI failures, ordinary Git hooks and heading case.
+- Separate unit/integration tests and record public-release blockers.
+
 - Standardize Markdown headings on Title Case across repository documentation.
 
 - Add an MIT license and public contributor/security documentation.

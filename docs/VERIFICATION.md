@@ -69,7 +69,7 @@ fixtures alone are synthetic. DuckDB requires serialized writers. Raw + dbt are
 separate transactions: recover a failed dbt stage by rerunning the same date's build.
 Raw snapshot replay is not implemented. ETLPlus is a toolkit and this demo's runner
 is sequential; Airflow/Dagster scheduling remains in the sibling repositories.
-GitHub Actions is provided but was not run remotely. No persistent service was
+The original local run preceded hosted CI; subsequent CI evidence is below. No persistent service was
 started. Subsequently prepared for publication as a private Dagitali GitHub repository.
 
 ## Subsequent Hosted Verification

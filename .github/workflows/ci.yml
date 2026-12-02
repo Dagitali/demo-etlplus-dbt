@@ -27,3 +27,14 @@ jobs:
         run: uv run pre-commit run --all-files
       - name: Real fixture pipeline smoke
         run: uv run make smoke
+
+  bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
+        with:
+          python-version: '3.13'
+      - name: Verify Fresh Clone and Installed Hooks
+        run: uv run python scripts/check_bootstrap.py

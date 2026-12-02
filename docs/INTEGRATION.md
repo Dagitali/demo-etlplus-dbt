@@ -2,8 +2,8 @@
 
 Inspected local ETLPlus at [Dagitali/ETLPlus](https://github.com/Dagitali/ETLPlus), HEAD
 41a99fc7bf5bbdaccafba0bf8a196bacca524ef7, including its API client and ops transforms.
-The checkout has unrelated working changes; it was read only. Runtime uses published
-`etlplus==1.28.31`, not that mutable checkout. Tests verify the installed public APIs.
+Runtime uses published
+`etlplus==1.28.31`, not an inspected development checkout. Tests verify the installed public APIs.
 
 `session()` returns `etlplus.api.EndpointClient`. ETLPlus owns the session lifecycle,
 HTTP transport and HTTP/network retries (four attempts, exponential jitter). NWS's
