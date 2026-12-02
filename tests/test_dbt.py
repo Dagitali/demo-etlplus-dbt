@@ -12,7 +12,10 @@ def test_dbt_replay_corrections_and_backfill(tmp_path, monkeypatch):
     p.ingest('2026-11-29', True)
     p.dbt('build', '2026-11-29')
     with duckdb.connect(str(p.warehouse())) as con:
-        assert con.sql('select count(*) from analytics.fct_weather_risk').fetchone()[0] == 24
+        assert (
+            con.sql('select count(*) from analytics.fct_weather_risk').fetchone()[0]
+            == 24
+        )
         assert (
             con.sql(
                 'select elevated_observations from analytics.mart_airport_day limit 1'
@@ -28,7 +31,10 @@ def test_dbt_replay_corrections_and_backfill(tmp_path, monkeypatch):
     p.dbt('build', '2026-11-29')
     p.dbt('build', '2026-11-29')
     with duckdb.connect(str(p.warehouse())) as con:
-        assert con.sql('select count(*) from analytics.fct_weather_risk').fetchone()[0] == 23
+        assert (
+            con.sql('select count(*) from analytics.fct_weather_risk').fetchone()[0]
+            == 23
+        )
         assert (
             con.sql(
                 "select elevated_observations from analytics.mart_airport_day where station='KJFK' and observation_date='2026-11-29'"

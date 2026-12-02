@@ -65,7 +65,7 @@ actual ETLPlus transformations, dbt builds/tests, a backfill and an idempotent r
 - [ETLPlus integration and Dagitali reuse](docs/INTEGRATION.md)
 
 Popo consumer policy is in `pyproject.toml`; optional local check:
-`uv run --with ../popo popo check-python-policy --root "$PWD"`.
+`uv run make guardrails`.
 GitHub Actions runs frozen install, lint, pytest and the offline smoke pipeline.
 Private repository: https://github.com/Dagitali/demo-etlplus-dbt.
 No persistent service or cloud deployment.

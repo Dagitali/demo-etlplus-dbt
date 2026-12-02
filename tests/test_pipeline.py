@@ -45,7 +45,9 @@ def test_failed_partition_preserves_previous_load(isolated):
 
 def test_units_nulls_duplicates_and_midnight():
     fixture = json.loads(
-        (__import__('pathlib').Path(__file__).parent / 'fixtures/weather.json').read_text()
+        (
+            __import__('pathlib').Path(__file__).parent / 'fixtures/weather.json'
+        ).read_text()
     )['KBOS']
     assert len(p.normalize(fixture + fixture, '2026-11-29', 'KBOS')) == 4
     assert p.normalize(fixture, '2026-11-29', 'KBOS')[2][4:] == (None, None)
@@ -58,7 +60,10 @@ def test_units_nulls_duplicates_and_midnight():
 def test_pagination_and_http_failure():
     class Client:
         def get(self, *args, **kwargs):
-            return {'features': [1], 'pagination': {'next': 'https://api.weather.gov/page2'}}
+            return {
+                'features': [1],
+                'pagination': {'next': 'https://api.weather.gov/page2'},
+            }
 
     with pytest.raises(ValueError, match='cyclic'):
         p.fetch('2026-11-29', 'KBOS', Client())
