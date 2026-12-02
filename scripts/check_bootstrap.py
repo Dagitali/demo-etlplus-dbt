@@ -58,6 +58,7 @@ def main() -> None:
             'refs/tags/v0.24.1^{}',
         ],
         env=env,
+        cwd=tempfile.gettempdir(),
         text=True,
     )
     if '7dd7c4490ae9b1b6011f0cd997843a6a80eeace2' not in pin:
