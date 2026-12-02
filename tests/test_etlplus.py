@@ -41,7 +41,9 @@ def test_real_etlplus_transport_retries_and_follows_next_link():
         assert request.call_args_list[0].kwargs['timeout'] == (10, 45)
 
 
-@pytest.mark.parametrize('next_url', ['http://api.weather.gov/page2', 'https://example.com/page2'])
+@pytest.mark.parametrize(
+    'next_url', ['http://api.weather.gov/page2', 'https://example.com/page2']
+)
 def test_rejects_untrusted_pagination(next_url):
     with patch.object(
         requests.Session,
@@ -55,7 +57,10 @@ def test_rejects_untrusted_pagination(next_url):
 
 def test_invalid_payload_fails_closed():
     with patch.object(requests.Session, 'request', return_value=response(200, [])):
-        with p.session() as client, pytest.raises(ValueError, match='FeatureCollection'):
+        with (
+            p.session() as client,
+            pytest.raises(ValueError, match='FeatureCollection'),
+        ):
             p.fetch('2026-12-01', 'KBOS', client)
 
 

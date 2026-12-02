@@ -28,3 +28,17 @@ The weather risk metric is a transparent exposure heuristic, not actual delays,
 a prediction or corporate expense data. Fixtures are explicitly synthetic weather.
 Preserve nulls, unit validation, atomic raw partition replacement and dbt tests.
 See [architecture](docs/ARCHITECTURE.md) and [sources](docs/SOURCES.md).
+
+## Local guardrails
+
+Run `uv sync --frozen`, then `uv run pre-commit install` to opt into hooks.
+`uv run make check` runs lint, format, strict core typing, Popo and offline tests.
+`make format` intentionally rewrites Python; checks never intentionally rewrite it.
+`uv run make guardrails` uses pinned Popo from the local virtual environment, not a sibling
+checkout. Core ingestion contracts are enforced with NumPy documentation checks.
+Framework wrappers and test helpers remain outside strict core typing and are
+validated through integration/smoke tests. Popo's static checks do not prove prose
+accuracy or replace runtime tests. Pre-push checks require no live APIs.
+
+Run policy Make targets through `uv run make ...`, or activate `.venv` first.
+This exposes the pinned Popo CLI consistently, including on macOS Make 3.81.
