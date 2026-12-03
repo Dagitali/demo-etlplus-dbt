@@ -19,7 +19,8 @@ def main() -> None:
     OSError
         If generated hook files cannot be read or updated.
     RuntimeError
-        If pre-commit produces an unsupported hook format.
+        If no virtual environment is selected or pre-commit generates an
+        unsupported hook format.
     """
     if sys.prefix == sys.base_prefix:
         raise RuntimeError('Install hooks from the configured virtual environment')
