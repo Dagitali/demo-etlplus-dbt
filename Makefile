@@ -1,45 +1,139 @@
-.PHONY: install test lint demo live backfill
-install:
-	uv sync --frozen
-lint:
-	uv run ruff check .
-test:
-	uv run pytest
-demo:
-	uv run travel-demo run --date 2026-11-29 --fixture
-live:
-	uv run travel-demo run
-backfill:
-	uv run travel-demo backfill --date 2026-11-28 --end 2026-11-29 --fixture
+# Makefile
+# demo-etlplus-dbt
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# Stable contributor and CI entry points, following Popo's Make architecture.
+#
+# Responsibilities
+# - Select project variables and compose reusable .make modules.
+# - Keep demo workflows, partition dates and orchestration explicit.
+#
+# Maintainer Notes
+# - Ordinary checks never install tools or rewrite source.
+# - Environment setup and optional hook installation remain explicit.
+# - Preserve the literal guardrails recipe for Popo's local/CI parity check.
+# - No target publishes, deploys, changes visibility or deletes build output.
+#
+# Common Flows
+# $ make help
+# $ make install
+# $ make check
+# $ make check-pre-push
+# $ make demo
 
-.PHONY: smoke
-smoke:
-	uv run python scripts/smoke_pipeline.py
+# SECTION: VARIABLES
 
-.PHONY: check check-pre-commit check-pre-push format format-check typecheck guardrails
-check: lint format-check typecheck guardrails docs-check parity test
-check-pre-commit: lint format-check guardrails docs-check
-check-pre-push: check smoke
-format:
-	uv run ruff check --fix .
-	uv run ruff format .
-format-check:
-	uv run ruff format --check .
-typecheck:
-	uv run mypy
+### Make ###
+
+DEFAULT_TARGET ?= check
+CHECK_MAKE_FLAGS ?= --no-print-directory
+CHECK_TARGETS ?= lint typecheck self-check docs-check parity test
+FORMAT_TARGETS ?= format-python
+FORMAT_CHECK_TARGETS ?= format-python-check
+LINT_TARGETS ?= lint-python
+FIX_TARGETS ?= fix-python
+HELP_TARGET_WIDTH ?= 22
+
+### Project ###
+
+PROJECT_TOOLS_MODULE ?= popo
+SELF_CHECK_COMMAND ?= $(PROJECT_TOOLS_COMMAND) check-all --profile guardrails
+PRE_COMMIT_CHECK_TARGETS ?= lint self-check docs-check
+DEMO_DATE ?= 2026-11-29
+BACKFILL_START ?= 2026-11-28
+BACKFILL_END ?= 2026-11-29
+
+### Python ###
+
+UV ?= uv
+PYTHON_VERSION ?= 3.13
+MINIMUM_PYTHON_VERSION ?= 3.13
+MAXIMUM_PYTHON_VERSION ?= 3.14
+# Prefer the existing environment; otherwise uv can provision Python explicitly
+# during setup. Merely parsing this variable does not run uv or create files.
+PY ?= $(if $(wildcard $(VENV_PYTHON)),"$(VENV_PYTHON)",$(UV) run --no-project --python $(PYTHON_VERSION) python)
+MYPY ?= $(PYTHON) -m mypy
+TEST_ARGS ?=
+UNIT_TEST_PATH ?= tests/unit
+INTEGRATION_TEST_PATH ?= tests/integration
+PYTHON_FORMAT_PATHS ?= .
+TRAVEL_DEMO ?= $(PYTHON) -m travel_demo.pipeline
+
+### Installation ###
+
+DEV_INSTALL_COMMAND ?= UV_PROJECT_ENVIRONMENT="$(VENV_ROOT)" $(UV) sync --frozen
+DEV_CHECK_COMMAND ?= $(UV) pip check --python "$(VENV_PYTHON)"
+HOOK_INSTALL_COMMAND ?= $(PYTHON) -m travel_demo.hooks
+
+include .make/common.mk .make/python.mk .make/policy.mk
+
+# Native subprocesses such as dagster-dbt must use the selected environment too.
+PYTHON_TOOL_BIN ?= $(if $(strip $(VIRTUAL_ENV)),$(dir $(ACTIVE_ENV_PYTHON)),$(abspath $(VENV_BIN)))
+export PATH := $(PYTHON_TOOL_BIN):$(PATH)
+
+# !SECTION
+
+# SECTION: PHONY TARGETS
+
+##@ Utilities
+
+.PHONY: install
+install: dev ## Install the locked development environment without installing hooks
+
+##@ Quality
+
+.PHONY: check-pre-push
+check-pre-push: check smoke ## Run the offline quality gate and real fixture pipeline
+
+.PHONY: typecheck
+typecheck: ## Check strict core types using pyproject.toml
+	$(MYPY)
+
+## Run the shared local and CI policy profile
+.PHONY: guardrails
 guardrails:
 	popo check-all --profile guardrails
 
 .PHONY: parity
-parity:
-	uv run python -m travel_demo.parity
+parity: ## Verify shared SQL and synthetic fixture contracts
+	$(PYTHON) -m travel_demo.parity
 
-.PHONY: hooks docs-check test-unit test-integration
-hooks:
-	uv run python -m travel_demo.hooks
-docs-check:
-	uv run python -m travel_demo.markdown
-test-unit:
-	uv run pytest tests/unit
-test-integration:
-	uv run pytest tests/integration
+##@ Documentation
+
+.PHONY: docs-check
+docs-check: docs-markdown ## Validate Markdown links, anchors and Title Case headings
+	$(PYTHON) -m travel_demo.markdown
+
+##@ Testing
+
+.PHONY: test
+test: ## Run the default offline unit and integration suite
+	$(PYTEST) $(TEST_ARGS)
+
+.PHONY: test-unit
+test-unit: ## Run isolated contract, CLI, Markdown and Make tests
+	$(PYTEST) $(TEST_ARGS) "$(UNIT_TEST_PATH)"
+
+.PHONY: test-integration
+test-integration: ## Run local database, dbt and ingestion integration tests
+	$(PYTEST) $(TEST_ARGS) "$(INTEGRATION_TEST_PATH)"
+
+##@ Travel Analytics
+
+.PHONY: demo
+demo: ## Build one explicitly synthetic fixture partition
+	$(TRAVEL_DEMO) run --date "$(DEMO_DATE)" --fixture
+
+.PHONY: live
+live: ## Fetch and build the previous complete UTC day from NWS; requires network
+	$(TRAVEL_DEMO) run
+
+.PHONY: backfill
+backfill: ## Build the configured inclusive range of synthetic fixture dates
+	$(TRAVEL_DEMO) backfill --date "$(BACKFILL_START)" --end "$(BACKFILL_END)" --fixture
+
+.PHONY: smoke
+smoke: ## Execute the project's actual fixture pipeline
+	$(PYTHON) scripts/smoke_pipeline.py
+# !SECTION

@@ -13,3 +13,7 @@ SQL, fixtures and data contracts comparable across the three demos.
 
 Use Title Case for Markdown headings at every level, preserving product names
 and code identifiers. Follow the convention documented in CONTRIBUTING.md.
+
+Mirror Popo's root-variable/include/project-target Make layout. Keep reusable
+rules under `.make` and put `.PHONY` immediately above each phony target.
+Keep checks read-only and setup explicit; validate provenance on copied updates.

@@ -13,7 +13,7 @@ When reviewing shared changes, compare sibling clones explicitly:
 uv run python -m travel_demo.parity --reference ../demo-airflow-dbt --reference ../demo-dagster-dbt --reference ../demo-etlplus-dbt
 ```
 
-This verifies every clone's shared bytes and manifest. An intentional SQL/fixture
+This verifies every clone's shared SQL, fixture and Make include bytes and manifest. An intentional SQL/fixture
 change must update all three implementations and manifests in reviewed PRs. Never
 regenerate hashes merely to suppress unexplained drift. The unit tests prove local
 drift and separately updated reference manifests fail the cross-clone comparison.
