@@ -18,7 +18,7 @@
     ".make/upstream.json": "62342a227a7f661a33cac0ab0f7d10a3b045f576efa6337cf257cd629532a4f0",
     "src/travel_demo/markdown.py": "f5d418268845d34c5455d5c8cb683b00b79c9a329e5ebd0321e3570fc3e4daaf",
     "src/travel_demo/hooks.py": "7b2e6f3bf672d79e98729882c866ff481b5b9d8360dd260d0e95f2203df05581",
-    "scripts/check_bootstrap.py": "64cc69013a16c9576914c6b3e5a1440967d3b151e10844089dc5d624cc2b76f2",
-    "tests/unit/test_validation_regressions.py": "0f03c3a9ab418d58f577ea9b69a4c325af3da206654cb7e8e4c641b32ff4a211"
+    "scripts/check_bootstrap.py": "17a43cc78b8bd0f31fd4c0854ad9e21e8abb454612373bdb150531049982ae41",
+    "tests/unit/test_validation_regressions.py": "d63855aba06109451d6a80add5231c7326d417d3ce8c19d1a2cf756a2ed05032"
   }
 }

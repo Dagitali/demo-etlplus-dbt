@@ -161,3 +161,20 @@ def test_hooks_use_installing_environment(tmp_path, monkeypatch):
             check=True,
         )
         assert result.stdout.splitlines() == [str(selected), str(selected / 'bin')]
+
+
+@pytest.mark.parametrize('anchor', ['quick-start', 'missing'])
+def test_installed_popo_checks_linked_heading_anchors(tmp_path, anchor):
+    target = tmp_path / 'getting-started.md'
+    target.write_text('# Getting Started\n')
+    readme = tmp_path / 'README.md'
+    readme.write_text(f'[Jump](#{anchor})\n\n## [Quick Start](getting-started.md)\n')
+    before = readme.read_bytes()
+    result = subprocess.run(
+        [sys.executable, '-m', 'popo', 'check-docs', '--root', str(tmp_path)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == (0 if anchor == 'quick-start' else 1), result.stdout
+    assert readme.read_bytes() == before

@@ -52,7 +52,7 @@ Repository = "https://github.com/Dagitali/demo-etlplus-dbt"
 Issues = "https://github.com/Dagitali/demo-etlplus-dbt/issues"
 
 [dependency-groups]
-dev = ["pytest>=8,<10", "ruff>=0.14,<1", "mypy>=1.19,<3", "types-requests", "pre-commit>=4,<5", "markdown-it-py>=4,<5", "PyYAML>=6,<7", "popo @ git+https://github.com/Dagitali/popo.git@7dd7c4490ae9b1b6011f0cd997843a6a80eeace2"]
+dev = ["pytest>=8,<10", "ruff>=0.14,<1", "mypy>=1.19,<3", "types-requests", "pre-commit>=4,<5", "markdown-it-py>=4,<5", "PyYAML>=6,<7", "popo @ git+https://github.com/Dagitali/popo.git@e01ff006d82da5a408bafa58da4e0c69b19df7ad"]
 
 [tool.popo.profiles.guardrails]
 checks = ["check-docs", "check-required-files", "check-python-source", "check-python-policy", "check-github-actions-pins", "check-guardrail-parity", "check-repository-safety", "check-upstream-manifests"]

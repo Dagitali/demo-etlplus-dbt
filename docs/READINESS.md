@@ -35,3 +35,12 @@ for private vulnerability reporting. These historical results are not a live
 settings guarantee. Before publication, confirm plan support, required checks,
 review rules, reporting availability and a monitored private reporting contact.
 No such settings are changed by this validation-only feature pass.
+
+## Upstream Review Dependency
+
+The candidate pins Popo commit `e01ff006d82da5a408bafa58da4e0c69b19df7ad`,
+which fixes visible-label heading anchors in [Popo PR #16](https://github.com/Dagitali/popo/pull/16).
+It is an unreleased review commit, not a new published Popo version. The demos'
+Title Case parser fix lives in their own shared module. Approve the upstream fix
+before integrating this dependent candidate, or repin to a subsequently approved
+immutable release. Do not replace a commit pin with a mutable branch reference.

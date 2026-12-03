@@ -3,9 +3,11 @@ Validate a fresh source clone and ordinary Git hooks without credentials.
 """
 
 import os
+import re
 import shutil
 import subprocess
 import tempfile
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,19 +51,38 @@ def main() -> None:
             'GIT_CONFIG_VALUE_0': '',
         }
     )
-    pin = subprocess.check_output(
-        [
-            'git',
-            'ls-remote',
-            'https://github.com/Dagitali/popo.git',
-            'refs/tags/v0.24.1^{}',
-        ],
-        env=env,
-        cwd=tempfile.gettempdir(),
-        text=True,
-    )
-    if '7dd7c4490ae9b1b6011f0cd997843a6a80eeace2' not in pin:
-        raise RuntimeError('Anonymous Popo revision verification failed')
+    project = tomllib.loads((ROOT / 'pyproject.toml').read_text())
+    prefix = 'popo @ git+https://github.com/Dagitali/popo.git@'
+    pins = [
+        item.removeprefix(prefix)
+        for item in project['dependency-groups']['dev']
+        if item.startswith(prefix)
+    ]
+    if len(pins) != 1 or not re.fullmatch(r'[0-9a-f]{40}', pins[0]):
+        raise RuntimeError('Declare exactly one immutable public Popo commit')
+    with tempfile.TemporaryDirectory(prefix='popo-reference-') as source:
+        subprocess.run(
+            ['git', 'init', '--bare', '--quiet', source], env=env, check=True
+        )
+        subprocess.run(
+            [
+                'git',
+                '-C',
+                source,
+                'fetch',
+                '--depth=1',
+                '--no-tags',
+                'https://github.com/Dagitali/popo.git',
+                pins[0],
+            ],
+            env=env,
+            check=True,
+        )
+        actual = subprocess.check_output(
+            ['git', '-C', source, 'rev-parse', 'FETCH_HEAD'], env=env, text=True
+        ).strip()
+        if actual != pins[0]:
+            raise RuntimeError('Anonymous Popo revision verification failed')
     with tempfile.TemporaryDirectory(prefix='travel-bootstrap-') as directory:
         checkout = Path(directory) / 'demo'
         subprocess.run(
