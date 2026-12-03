@@ -69,7 +69,7 @@ variables. Keep project orchestration in the root and generic rules in includes.
 `make` runs the ordinary quality gate; `make help` lists targets. `make lint`
 checks both Ruff lint and formatting, as in Popo. Setup/hook installation are
 explicit. Use `make install` for the validated locked environment and `make hooks` for the
-PATH-safe installer. `uv run make ...` remains supported for existing workflows.
+PATH-safe installer. `uv run --no-sync make ...` is available if an explicit wrapper is needed.
 
 ## Locked Validation and Alternate Environments
 

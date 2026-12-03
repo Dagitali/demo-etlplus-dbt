@@ -66,7 +66,7 @@ actual ETLPlus transformations, dbt builds/tests, a backfill and an idempotent r
 
 Popo consumer policy is in `pyproject.toml`; optional local check:
 `make self-check`.
-GitHub Actions runs frozen install, lint, pytest and the offline smoke pipeline.
+GitHub Actions runs locked install, lint, pytest and the offline smoke pipeline.
 Repository: https://github.com/Dagitali/demo-etlplus-dbt.
 No persistent service or cloud deployment.
 
