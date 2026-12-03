@@ -1,7 +1,7 @@
 # Contributing
 
 Use Python 3.13 and uv. This is a source-checkout demo, not a supported wheel.
-Run `uv sync --frozen`, `make lint`, and `make test` from the repository root.
+Run `uv sync --locked`, `make lint`, and `make test` from the repository root.
 Use synthetic fixtures for offline work; live API access is an explicit opt-in.
 Never commit warehouse files, raw responses, credentials, environments, or logs.
 
@@ -31,17 +31,18 @@ See [architecture](docs/ARCHITECTURE.md) and [sources](docs/SOURCES.md).
 
 ## Local Guardrails
 
-Run `uv sync --frozen`, then `make hooks` to opt into hooks.
-`uv run make check` runs lint, format, strict core typing, Popo and offline tests.
+Run `uv sync --locked`, then `make hooks` to opt into hooks.
+`make check` runs lint, format, strict core typing, Popo and offline tests.
 `make format` intentionally rewrites Python; checks never intentionally rewrite it.
-`uv run make guardrails` uses pinned Popo from the local virtual environment, not a sibling
+`make self-check` uses pinned Popo from the local virtual environment, not a sibling
 checkout. Core ingestion contracts are enforced with NumPy documentation checks.
 Framework wrappers and test helpers remain outside strict core typing and are
 validated through integration/smoke tests. Popo's static checks do not prove prose
 accuracy or replace runtime tests. Pre-push checks require no live APIs.
 
-Run policy Make targets through `uv run make ...`, or activate `.venv` first.
-This exposes the pinned Popo CLI consistently, including on macOS Make 3.81.
+Ordinary checks use the selected environment directly; avoid plain `uv run` in
+validation commands because it can sync dependencies. Use `make self-check` for
+standalone policy checks. Installed hooks export their selected tool environment.
 
 Use Title Case for all Markdown section and subsection headings, preserving
 acronyms, product names and inline code identifiers. Code-block comments are not
@@ -49,13 +50,13 @@ headings. Keep local links and heading anchors valid after documentation edits.
 
 ## Fresh-Clone and Hook Validation
 
-Run `uv sync --frozen` followed by `make hooks`. The installer adds the clone's
+Run `uv sync --locked` followed by `make hooks`. The installer adds the clone's
 locked tool directory to each generated hook's PATH. Ordinary Git commits then
 work without activating the virtual environment. Reinstall hooks if you move
 the clone. The generated files live under Git metadata and are not committed.
 
 Use `make test-unit` for isolated contracts/CLI tests and `make test-integration`
-for local database/dbt integration. `uv run make check-pre-push` adds the actual
+for local database/dbt integration. `make check-pre-push` adds the actual
 fixture pipeline. Runtime tests need no live API; installing dependencies needs
 network access. `make docs-check` enforces headings outside fenced examples.
 
@@ -67,5 +68,21 @@ each phony target, add a `##` help description, and use overridable command/path
 variables. Keep project orchestration in the root and generic rules in includes.
 `make` runs the ordinary quality gate; `make help` lists targets. `make lint`
 checks both Ruff lint and formatting, as in Popo. Setup/hook installation are
-explicit. Use `make install` for the frozen environment and `make hooks` for the
+explicit. Use `make install` for the validated locked environment and `make hooks` for the
 PATH-safe installer. `uv run make ...` remains supported for existing workflows.
+
+## Locked Validation and Alternate Environments
+
+Dependency installation is explicit and uses `uv sync --locked`. A stale lockfile
+is an error; update it only with an intentional `uv lock`, then review the diff.
+Do not fix CI by allowing validation commands to rewrite uv.lock.
+
+For an alternate environment, pass the same VENV_DIR to `make install` and
+`make hooks`. The installer records its actual interpreter environment, not an
+assumed .venv path. Hooks run Make directly, without implicit uv synchronization.
+CI bootstrap exercises both default and alternate environments with no activated
+shell. Use `make show-venv` to inspect selection. PYTHON overrides should be paired
+with PYTHON_TOOL_BIN when native subprocess executables live elsewhere.
+
+`make lock-check` verifies current metadata offline without changing uv.lock.
+It is included in the normal gate and local commit checks.

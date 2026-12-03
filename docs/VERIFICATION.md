@@ -1,5 +1,10 @@
 # Local Verification — 2026-12-02
 
+This file contains dated execution snapshots. Earlier test counts and branch
+references are historical; use [publication policy](PUBLICATION.md) for current
+commands and review routing.
+
+
 Executed on macOS Apple Silicon with Python 3.13.15. Runtime uses the published
 ETLPlus distribution from PyPI, not the local source checkout. `uv sync --frozen`
 passed against the committed-to-disk `uv.lock`.

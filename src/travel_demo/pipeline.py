@@ -188,10 +188,6 @@ def normalize(features: list[Feature], day: str, station: str) -> list[WeatherRo
     ------
     ValueError
         If units, ranges, timestamps, station or partition coverage fail.
-    KeyError
-        If required observation fields are absent.
-    TypeError
-        If a source value has an incompatible type.
     """
     start, end = day_bounds(day)
     rows: dict[str, WeatherRow] = {}

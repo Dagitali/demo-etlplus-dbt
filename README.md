@@ -11,7 +11,7 @@ and tests the analytics. Same source scenario, fixtures, SQL and output schema a
 Install [uv](https://docs.astral.sh/uv/) and run from this repository root:
 
 ```sh
-uv sync --frozen
+make install
 make demo
 make test
 make lint
@@ -31,11 +31,11 @@ synthetic and explicitly marked `synthetic_fixture`. Live NWS data is marked
 Set `NWS_USER_AGENT` to your application/contact for sustained usage.
 
 ```sh
-uv run travel-demo run --date 2026-11-29 --fixture
-uv run travel-demo backfill --date 2026-11-28 --end 2026-11-29 --fixture
-uv run travel-demo build --date 2026-11-29  # recover a failed dbt step
-TRAVEL_WAREHOUSE="$PWD/data/live.duckdb" uv run travel-demo run
-uv run python -c "import duckdb; print(duckdb.connect('data/travel.duckdb').sql('select * from analytics.mart_airport_day order by observation_date, station'))"
+uv run --no-sync travel-demo run --date 2026-11-29 --fixture
+uv run --no-sync travel-demo backfill --date 2026-11-28 --end 2026-11-29 --fixture
+uv run --no-sync travel-demo build --date 2026-11-29  # recover a failed dbt step
+TRAVEL_WAREHOUSE="$PWD/data/live.duckdb" uv run --no-sync travel-demo run
+uv run --no-sync python -c "import duckdb; print(duckdb.connect('data/travel.duckdb').sql('select * from analytics.mart_airport_day order by observation_date, station'))"
 ```
 
 Serialize complete ingestion/build runs: DuckDB is a local single-writer warehouse.
@@ -65,9 +65,9 @@ actual ETLPlus transformations, dbt builds/tests, a backfill and an idempotent r
 - [ETLPlus integration and Dagitali reuse](docs/INTEGRATION.md)
 
 Popo consumer policy is in `pyproject.toml`; optional local check:
-`uv run make guardrails`.
+`make self-check`.
 GitHub Actions runs frozen install, lint, pytest and the offline smoke pipeline.
-Private repository: https://github.com/Dagitali/demo-etlplus-dbt.
+Repository: https://github.com/Dagitali/demo-etlplus-dbt.
 No persistent service or cloud deployment.
 
 ## Contributing and License
@@ -77,7 +77,7 @@ See [contributing](CONTRIBUTING.md), [security](SECURITY.md),
 
 ## Quality and Shared Contracts
 
-Run `uv run make check-pre-push` for the complete offline gate.
+Run `make check-pre-push` for the complete offline gate.
 See [publication and parity policy](docs/PUBLICATION.md).
 
 ## Example Data Flow

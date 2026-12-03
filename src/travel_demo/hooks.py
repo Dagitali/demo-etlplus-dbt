@@ -21,7 +21,11 @@ def main() -> None:
     RuntimeError
         If pre-commit produces an unsupported hook format.
     """
+    if sys.prefix == sys.base_prefix:
+        raise RuntimeError('Install hooks from the configured virtual environment')
     root = Path(__file__).resolve().parents[2]
+    tool_bin = Path(sys.executable).parent
+    environment = Path(sys.prefix)
     subprocess.run(
         [sys.executable, '-m', 'pre_commit', 'install'], cwd=root, check=True
     )
@@ -36,7 +40,14 @@ def main() -> None:
         content = path.read_text()
         if not content.startswith('#!/usr/bin/env bash\n'):
             raise RuntimeError('Unexpected generated hook format')
-        export = 'export PATH=' + shlex.quote(str(root / '.venv/bin')) + ':"$PATH"\n'
+        export = (
+            'export VIRTUAL_ENV='
+            + shlex.quote(str(environment))
+            + '\n'
+            + 'export PATH='
+            + shlex.quote(str(tool_bin))
+            + ':"$PATH"\n'
+        )
         path.write_text(content.replace('\n', '\n' + export, 1))
     print('Installed hooks with locked tool PATH; shell activation is optional')
 

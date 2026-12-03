@@ -396,10 +396,12 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "markdown-it-py" },
     { name = "mypy" },
     { name = "popo" },
     { name = "pre-commit" },
     { name = "pytest" },
+    { name = "pyyaml" },
     { name = "ruff" },
     { name = "types-requests" },
 ]
@@ -414,10 +416,12 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "markdown-it-py", specifier = ">=4,<5" },
     { name = "mypy", specifier = ">=1.19,<3" },
     { name = "popo", git = "https://github.com/Dagitali/popo.git?rev=7dd7c4490ae9b1b6011f0cd997843a6a80eeace2" },
     { name = "pre-commit", specifier = ">=4,<5" },
     { name = "pytest", specifier = ">=8,<10" },
+    { name = "pyyaml", specifier = ">=6,<7" },
     { name = "ruff", specifier = ">=0.14,<1" },
     { name = "types-requests" },
 ]

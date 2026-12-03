@@ -15,6 +15,10 @@
     ".make/common.mk": "0f4ebea3e7212417c3252273f0a5b9b95a64fd376d86a901168cd149b7750306",
     ".make/python.mk": "00f9a1749c2809b9a110dda31c89b3667c2ebb2b0b39bf22da000282b9166949",
     ".make/policy.mk": "64f7950709592b81763b6fef753309fdf20052894ed87fd3e3ed7544ef158d15",
-    ".make/upstream.json": "62342a227a7f661a33cac0ab0f7d10a3b045f576efa6337cf257cd629532a4f0"
+    ".make/upstream.json": "62342a227a7f661a33cac0ab0f7d10a3b045f576efa6337cf257cd629532a4f0",
+    "src/travel_demo/markdown.py": "f5d418268845d34c5455d5c8cb683b00b79c9a329e5ebd0321e3570fc3e4daaf",
+    "src/travel_demo/hooks.py": "521d21604a579f2906401baa435153a6b74942ba67e218d2679d4d705519bd15",
+    "scripts/check_bootstrap.py": "64cc69013a16c9576914c6b3e5a1440967d3b151e10844089dc5d624cc2b76f2",
+    "tests/unit/test_validation_regressions.py": "0f03c3a9ab418d58f577ea9b69a4c325af3da206654cb7e8e4c641b32ff4a211"
   }
 }

@@ -22,12 +22,12 @@ repos:
         always_run: true
       - id: python-checks
         name: Python lint and format check
-        entry: uv run make lint format-check docs-check
+        entry: make lock-check lint docs-check
         language: system
         pass_filenames: false
       - id: pre-push-checks
         name: Offline quality gate
-        entry: uv run make check-pre-push
+        entry: make check-pre-push
         language: system
         pass_filenames: false
         stages: [pre-push]
