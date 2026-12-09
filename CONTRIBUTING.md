@@ -86,3 +86,11 @@ with PYTHON_TOOL_BIN when native subprocess executables live elsewhere.
 
 `make lock-check` verifies current metadata offline without changing uv.lock.
 It is included in the normal gate and local commit checks.
+
+## Dependency Updates and Audit
+
+Run `make supply-chain` to validate locked origins and artifact hashes offline.
+Dependency updates must pass the full gate and real fixture smoke; expanding a
+major-version range alone does not establish API compatibility. The connection
+execute/fetch API supports the current DuckDB 2 lock and the declared 1.x range.
+See [dependency policy](docs/DEPENDENCIES.md) for advisory checks and exclusions.

@@ -36,11 +36,11 @@ settings guarantee. Before publication, confirm plan support, required checks,
 review rules, reporting availability and a monitored private reporting contact.
 No such settings are changed by this validation-only feature pass.
 
-## Upstream Review Dependency
+## Released Tooling Baseline
 
-The candidate pins Popo commit `e01ff006d82da5a408bafa58da4e0c69b19df7ad`,
-which fixes visible-label heading anchors in [Popo PR #16](https://github.com/Dagitali/popo/pull/16).
-It is an unreleased review commit, not a new published Popo version. The demos'
-Title Case parser fix lives in their own shared module. Approve the upstream fix
-before integrating this dependent candidate, or repin to a subsequently approved
-immutable release. Do not replace a commit pin with a mutable branch reference.
+The candidate pins the verified Popo v0.24.6 commit
+`969c013ec74effc3313a8e5bb08cb29e24bfc653`. The parser declaration requires
+markdown-it-py >=4.3.0,<5. The earlier Popo PR #16 dependency is historical;
+this candidate no longer depends on an unreleased review commit.
+
+See [dependency policy](DEPENDENCIES.md) for origin checks and advisory CI.

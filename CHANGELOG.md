@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Restore DuckDB 2 compatibility in replay/recovery assertions and smoke checks
+  through connection execution rather than the removed relation fetchone API.
+- Adopt released Popo v0.24.6, require its parser baseline, and pin hook/uv tooling.
+- Check locked dependency origins/hashes and audit all registry versions in an
+  isolated, locked CI environment with retained reports.
+
 - Reject stale locks and keep validation commands free of environment syncing.
 - Serialize checks before smoke, honor alternate hook environments, and parse
   Markdown headings without interpreting link destinations as title text.
