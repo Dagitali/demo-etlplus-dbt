@@ -4,6 +4,12 @@
 
 No additional changes recorded.
 
+## [0.1.6] - 2026-12-09
+
+- Correct stale Make adoption and Popo invocation guidance.
+- Distinguish historical integration inspections from current dependency pins.
+- Keep all data models, CLI behavior and source semantics unchanged.
+
 ## [0.1.5] - 2026-12-09
 
 ### Fixed
