@@ -28,7 +28,7 @@
 
 DEFAULT_TARGET ?= check
 CHECK_MAKE_FLAGS ?= --no-print-directory
-CHECK_TARGETS ?= lock-check supply-chain lint typecheck self-check docs-check parity test
+CHECK_TARGETS ?= lock-check supply-chain dbt-package-check lint typecheck self-check docs-check parity test
 FORMAT_TARGETS ?= format-python
 FORMAT_CHECK_TARGETS ?= format-python-check
 LINT_TARGETS ?= lint-python
@@ -39,7 +39,7 @@ HELP_TARGET_WIDTH ?= 22
 
 PROJECT_TOOLS_MODULE ?= popo
 SELF_CHECK_COMMAND ?= $(PROJECT_TOOLS_COMMAND) check-all --profile guardrails
-PRE_COMMIT_CHECK_TARGETS ?= lock-check supply-chain lint self-check docs-check
+PRE_COMMIT_CHECK_TARGETS ?= lock-check supply-chain dbt-package-check lint self-check docs-check
 DEMO_DATE ?= 2026-11-29
 BACKFILL_START ?= 2026-11-28
 BACKFILL_END ?= 2026-11-29
@@ -60,9 +60,11 @@ INTEGRATION_TEST_PATH ?= tests/integration
 PYTHON_FORMAT_PATHS ?= .
 TRAVEL_DEMO ?= $(PYTHON) -m travel_demo.pipeline
 
+DBT_INSTALL_COMMAND ?= "$(VENV_PYTHON)" scripts/install_dbt_package.py
+
 ### Installation ###
 
-DEV_INSTALL_COMMAND ?= "$(VENV_PYTHON)" scripts/check_supply_chain.py && UV_PROJECT_ENVIRONMENT="$(VENV_ROOT)" $(UV) sync --locked
+DEV_INSTALL_COMMAND ?= "$(VENV_PYTHON)" scripts/check_supply_chain.py && UV_PROJECT_ENVIRONMENT="$(VENV_ROOT)" $(UV) sync --locked && $(DBT_INSTALL_COMMAND)
 DEV_CHECK_COMMAND ?= $(UV) pip check --python "$(VENV_PYTHON)"
 HOOK_INSTALL_COMMAND ?= $(PYTHON) -m travel_demo.hooks
 
@@ -107,6 +109,14 @@ parity: ## Verify shared SQL and synthetic fixture contracts
 .PHONY: supply-chain
 supply-chain: ## Validate locked dependency origins and artifact hashes offline
 	$(PYTHON) scripts/check_supply_chain.py
+
+.PHONY: dbt-deps
+dbt-deps: ## Install the verified shared dbt package explicitly
+	$(PYTHON) scripts/install_dbt_package.py
+
+.PHONY: dbt-package-check
+dbt-package-check: ## Verify installed dbt package bytes without mutation
+	$(PYTHON) scripts/install_dbt_package.py --check
 
 ##@ Documentation
 

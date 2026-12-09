@@ -40,3 +40,8 @@ at 31 days by CLI. Future dates and unavailable source history fail coverage.
 
 
 See [integration](INTEGRATION.md) for current ETLPlus and Popo reuse decisions.
+
+## Shared Transformations
+
+Models and SQL tests now come from the pinned [shared package](SHARED_DBT.md).
+The consumer owns its profile and orchestration rather than editable SQL copies.

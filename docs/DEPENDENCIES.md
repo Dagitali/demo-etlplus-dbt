@@ -42,3 +42,9 @@ connection execute/fetch API, preserving the same row-count, replay, correction
 and recovery assertions. Do not downgrade the lock or weaken tests to hide an
 incompatible upgrade. Run `make check-pre-push` and fresh-clone bootstrap after
 dependency changes; review lock diffs and current audit results before release.
+
+## Shared dbt Source
+
+The shared model bundle has a separate immutable Git revision and SHA-256 pin.
+See [shared dbt setup](SHARED_DBT.md). Its install check rejects digest drift,
+unsafe archive paths and links; package SQL is checked after explicit setup.

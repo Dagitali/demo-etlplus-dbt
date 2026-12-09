@@ -4,6 +4,12 @@
 
 No additional changes recorded.
 
+## [0.2.0] - 2026-12-09
+
+- Consume the shared dbt package at a reviewed commit with verified source bytes.
+- Keep setup explicit and private CI independent of sibling credentials/clones.
+- Move Dagster-specific source mappings into its own integration layer.
+
 ## [0.1.6] - 2026-12-09
 
 - Correct stale Make adoption and Popo invocation guidance.

@@ -24,10 +24,12 @@ jobs:
       - run: uv sync --locked
       - name: Expose locked tools
         run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+      - name: Install Pinned Shared dbt Source
+        run: make dbt-deps
       - id: popo
         run: make guardrails
       - name: Offline quality and contract checks
-        run: make supply-chain lint typecheck docs-check parity test
+        run: make supply-chain dbt-package-check lint typecheck docs-check parity test
       - name: Real fixture pipeline smoke
         run: make smoke
 

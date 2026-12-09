@@ -1,0 +1,4 @@
+packages:
+  - local: vendor/travel_analytics
+    name: travel_analytics
+sha1_hash: 7cfe64ffb64ac1eee2ff9615a6eb5979191b1dbf

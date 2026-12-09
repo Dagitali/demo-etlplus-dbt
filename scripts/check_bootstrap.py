@@ -92,7 +92,7 @@ def main() -> None:
         )
         baseline = {
             name: (checkout / name).read_bytes()
-            for name in ('uv.lock', 'pyproject.toml')
+            for name in ('uv.lock', 'pyproject.toml', 'dbt/package-lock.yml')
         }
         for environment in (checkout / '.venv', Path(directory) / 'alternate-env'):
             options = [f'VENV_DIR={environment}']
