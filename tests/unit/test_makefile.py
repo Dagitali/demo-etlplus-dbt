@@ -47,7 +47,7 @@ def test_default_gate_does_not_install_or_rewrite():
     result = make('-n')
     assert result.returncode == 0, result.stderr
     for forbidden in (
-        'sync --frozen',
+        'sync --locked',
         'pip install',
         'ruff check --fix',
         'pre_commit install',
@@ -69,10 +69,10 @@ def test_date_overrides_reach_project_workflows():
     assert '--date "2026-11-29" --end "2026-11-29" --fixture' in backfill.stdout
 
 
-def test_explicit_setup_reuses_the_frozen_lockfile():
+def test_explicit_setup_validates_the_lockfile():
     result = make('-n', 'install')
     assert result.returncode == 0, result.stderr
-    assert 'sync --frozen' in result.stdout
+    assert 'sync --locked' in result.stdout
     assert '-m travel_demo.hooks' not in result.stdout
 
 

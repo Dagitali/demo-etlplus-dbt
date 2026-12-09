@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Reject stale locks and keep validation commands free of environment syncing.
+- Serialize checks before smoke, honor alternate hook environments, and parse
+  Markdown headings without interpreting link destinations as title text.
+
 - Align Make architecture, target help and per-target PHONY declarations with Popo.
 
 - Validate source shapes, CLI failures, ordinary Git hooks and heading case.

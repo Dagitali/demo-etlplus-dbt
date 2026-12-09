@@ -11,7 +11,12 @@ license-files = ["LICENSE"]
 authors = [{name = "Dagitali LLC"}]
 description = "Comparable local airport weather risk analytics with ETLPlus and dbt"
 requires-python = ">=3.13,<3.14"
-dependencies = ["duckdb>=1.4,<3", "requests>=2.32,<3", "dbt-duckdb>=1.9,<2", "etlplus==1.28.31"]
+dependencies = [
+  "duckdb>=1.4,<3",
+  "requests>=2.32,<3",
+  "dbt-duckdb>=1.9,<2",
+  "etlplus==1.28.31",
+]
 
 [project.scripts]
 travel-demo = "travel_demo.pipeline:main"
@@ -45,26 +50,71 @@ workflow-directory = ".github/workflows"
 [tool.mypy]
 python_version = "3.13"
 strict = true
-files = ["src/travel_demo/pipeline.py", "src/travel_demo/parity.py", "src/travel_demo/contracts.py", "src/travel_demo/hooks.py", "src/travel_demo/markdown.py"]
+files = [
+  "src/travel_demo/pipeline.py",
+  "src/travel_demo/parity.py",
+  "src/travel_demo/contracts.py",
+  "src/travel_demo/hooks.py",
+  "src/travel_demo/markdown.py",
+]
 
 [project.urls]
 Repository = "https://github.com/Dagitali/demo-etlplus-dbt"
 Issues = "https://github.com/Dagitali/demo-etlplus-dbt/issues"
 
 [dependency-groups]
-dev = ["pytest>=8,<10", "ruff>=0.14,<1", "mypy>=1.19,<3", "types-requests", "pre-commit>=4,<5", "popo @ git+https://github.com/Dagitali/popo.git@7dd7c4490ae9b1b6011f0cd997843a6a80eeace2"]
+dev = [
+  "pytest>=8,<10",
+  "ruff>=0.14,<1",
+  "mypy>=1.19,<3",
+  "types-requests",
+  "pre-commit>=4,<5",
+  "markdown-it-py>=4,<5",
+  "PyYAML>=6,<7",
+  "popo @ git+https://github.com/Dagitali/popo.git@e01ff006d82da5a408bafa58da4e0c69b19df7ad",
+]
 
 [tool.popo.profiles.guardrails]
-checks = ["check-docs", "check-required-files", "check-python-source", "check-python-policy", "check-github-actions-pins", "check-guardrail-parity", "check-repository-safety", "check-upstream-manifests"]
+checks = [
+  "check-docs",
+  "check-required-files",
+  "check-python-source",
+  "check-python-policy",
+  "check-github-actions-pins",
+  "check-guardrail-parity",
+  "check-repository-safety",
+  "check-upstream-manifests",
+]
 
 [tool.popo.files]
-required = ["LICENSE", "README.md", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md", "AGENTS.md", ".pre-commit-config.yaml", "uv.lock", "Makefile", ".make/common.mk", ".make/python.mk", ".make/policy.mk", ".make/upstream.json"]
+required = [
+  "LICENSE",
+  "README.md",
+  "CONTRIBUTING.md",
+  "SECURITY.md",
+  "CHANGELOG.md",
+  "AGENTS.md",
+  ".pre-commit-config.yaml",
+  "uv.lock",
+  "Makefile",
+  ".make/common.mk",
+  ".make/python.mk",
+  ".make/policy.mk",
+  ".make/upstream.json",
+]
 
 [tool.popo.guardrails]
 job = "local-pipeline"
 
 [tool.popo.python-source]
-include = ["src/travel_demo/pipeline.py", "src/travel_demo/parity.py", "src/travel_demo/contracts.py", "src/travel_demo/hooks.py", "src/travel_demo/markdown.py", "scripts/*.py"]
+include = [
+  "src/travel_demo/pipeline.py",
+  "src/travel_demo/parity.py",
+  "src/travel_demo/contracts.py",
+  "src/travel_demo/hooks.py",
+  "src/travel_demo/markdown.py",
+  "scripts/*.py",
+]
 annotations = true
 file-overviews = true
 declaration-docs = true

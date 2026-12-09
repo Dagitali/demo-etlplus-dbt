@@ -68,7 +68,7 @@ def main() -> None:
         failures.extend(verify(root, reference))
     if failures:
         parser.exit(1, '\n'.join(failures) + '\n')
-    print('PASS: shared SQL, fixture and Make include contracts match')
+    print('PASS: shared data, tooling and Make contracts match')
 
 
 if __name__ == '__main__':

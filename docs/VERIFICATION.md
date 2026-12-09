@@ -1,5 +1,10 @@
 # Local Verification — 2026-12-02
 
+This file contains dated execution snapshots. Earlier test counts and branch
+references are historical; use [publication policy](PUBLICATION.md) for current
+commands and review routing.
+
+
 Executed on macOS Apple Silicon with Python 3.13.15. Runtime uses the published
 ETLPlus distribution from PyPI, not the local source checkout. `uv sync --frozen`
 passed against the committed-to-disk `uv.lock`.
@@ -106,3 +111,29 @@ checks, date overrides, setup lock usage, rejected unsafe environments, adjacent
 PHONY declarations and failure propagation. Shared Make includes and manifests
 match across all three demos. Local upstream checks also verified the source bytes
 against Popo's recorded Git revision. CI validates local provenance offline.
+
+## Validation Consistency Pass — 2026-12-03
+
+The candidate passed 59 tests and its real fixture/dbt smoke pipeline.
+Fresh-clone bootstrap passed the full gate in both default and alternate virtual
+environments, all-file hooks and ordinary hook-protected commits. It asserted
+that uv.lock and pyproject.toml remained unchanged. Anonymous Git access verified
+the exact declared Popo commit rather than assuming a release tag.
+
+Regressions prove stale locks fail without rewrites, parallel Make waits for
+checks and suppresses smoke after failure, and hook paths follow the installing
+environment. CommonMark tests cover linked/reference/Setext headings, emphasis,
+fences, metadata and genuinely lowercase text. Installed Popo checks accept the
+valid linked-heading anchor and still reject a nonexistent one.
+
+The Title Case defect was in the demos. A separate linked-heading anchor defect
+was also reproduced and fixed in Popo PR #16. This candidate pins its exact
+unreleased commit; approve that upstream fix before integrating the dependent
+consumer PRs. Popo source quality (3,386 tests), distribution checks (2 tests),
+focused wheel/sdist console/module checks (20 tests) and lowest-dependency Markdown
+checks (126 tests) passed locally. The unrelated full platform E2E suite was not
+completed; no such result is claimed. See current PR checks for hosted evidence.
+
+Shared SQL/fixtures/Make includes and the corrected validation tooling match
+across all three candidates. No application data source, visibility, repository
+rules, package publication or PR integration was changed by this pass.
