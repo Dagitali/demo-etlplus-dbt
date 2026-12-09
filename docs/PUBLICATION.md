@@ -13,7 +13,7 @@ When reviewing shared changes, compare sibling clones explicitly:
 uv run python -m travel_demo.parity --reference ../demo-airflow-dbt --reference ../demo-dagster-dbt --reference ../demo-etlplus-dbt
 ```
 
-This verifies every clone's shared bytes and manifest. An intentional SQL/fixture
+This verifies every clone's shared SQL, fixture and Make include bytes and manifest. An intentional SQL/fixture
 change must update all three implementations and manifests in reviewed PRs. Never
 regenerate hashes merely to suppress unexplained drift. The unit tests prove local
 drift and separately updated reference manifests fail the cross-clone comparison.
@@ -32,3 +32,29 @@ Dependency update configuration covers uv.lock, Actions and pre-commit. Immutabl
 Popo Git revisions require reviewed updates. Dependabot configuration does not prove
 that repository-level security alerts or review rules are enabled. This demo stays
 a source-checkout application; package distribution and automated CD are not added.
+
+## Hosted Settings Blocked While Private
+
+On 2026-12-02, GitHub rejected branch-protection requests for these private
+repositories with HTTP 403 and an upgrade-or-public-visibility requirement.
+No settings were weakened and no visibility changes were made. The intended
+policy for main/develop is pull requests, strict required local-pipeline and
+bootstrap checks, resolved conversations, no force pushes and no deletion.
+There is currently one administrator. A second reviewer must be designated
+before enforcing an independent approving-review requirement.
+
+GitHub private vulnerability reporting is available for public repositories.
+Enable and verify it at publication; the private endpoint currently returns 404.
+No monitored organization reporting email is listed. SECURITY.md records this
+unresolved contact requirement explicitly. Publication remains blocked until
+maintainers choose a supported protection plan/visibility and reporting route.
+
+## Source and Installation Boundaries
+
+`uv run python scripts/check_bootstrap.py` disables Git credential helpers,
+verifies the immutable public Popo reference anonymously, clones the local
+committed tree to a new temporary directory, installs a fresh virtual environment,
+runs the offline quality gate, installs hooks and makes an ordinary Git commit
+with no activated environment. Dependency caches may be reused; this is not a
+claim that every dependency was downloaded without caches. The source repo stays
+private, so anonymous cloning of the demos themselves is deferred until publication.

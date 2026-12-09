@@ -69,7 +69,7 @@ fixtures alone are synthetic. DuckDB requires serialized writers. Raw + dbt are
 separate transactions: recover a failed dbt stage by rerunning the same date's build.
 Raw snapshot replay is not implemented. ETLPlus is a toolkit and this demo's runner
 is sequential; Airflow/Dagster scheduling remains in the sibling repositories.
-GitHub Actions is provided but was not run remotely. No persistent service was
+The original local run preceded hosted CI; subsequent CI evidence is below. No persistent service was
 started. Subsequently prepared for publication as a private Dagitali GitHub repository.
 
 ## Subsequent Hosted Verification
@@ -88,3 +88,21 @@ The smoke passed three dbt models and 13 data tests. All-file pre-commit hooks
 and explicit comparisons against both sibling checkouts passed before push.
 These results do not claim that hosted branch-protection rules were configured.
 Review the PR Actions checks for hosted results; repositories remain private.
+
+## Popo Make Architecture Validation — 2026-12-02
+
+The root now follows Popo's variables/include/project-target layout. Reusable
+rules live in `.make/common.mk`, `.make/python.mk` and `.make/policy.mk`.
+Each phony target has its own adjacent PHONY declaration and help description.
+Common/policy files are unchanged copies; Python exposes three root-configurable
+commands for frozen uv setup, dependency checking and PATH-safe hook installation.
+Pinned source/adopted hashes and the adaptation are in `.make/upstream.json`.
+
+A fresh clone passed `make install`, the quality gate with 42 tests, and an
+ordinary commit through installed hooks. The actual fixture pipeline passed;
+Dagster was explicitly checked without uv run after aligning subprocess PATH with
+the managed environment. Focused Make tests cover help discovery, default read-only
+checks, date overrides, setup lock usage, rejected unsafe environments, adjacent
+PHONY declarations and failure propagation. Shared Make includes and manifests
+match across all three demos. Local upstream checks also verified the source bytes
+against Popo's recorded Git revision. CI validates local provenance offline.

@@ -11,6 +11,10 @@
     "dbt/tests/partition_coverage.sql": "9bdfcea50c3e7118260e5565d47fb64a1d8fe12cdcca08b337893dd215199562",
     "dbt/tests/raw_reconciliation.sql": "1e2a44c586aae5d8675fa18fdc8dc762230c9e87c062ca2085331c2d3ed6a9cd",
     "dbt/tests/valid_metrics.sql": "36bb4dda35d8a3d9d4baf41b62c9dabea6ec329b4874387352270d84cfe84de7",
-    "tests/fixtures/weather.json": "9b11cfb1c14929da256cf694a1638b8db92a32d3f7345d7d39ea3af96979f1fd"
+    "tests/fixtures/weather.json": "9b11cfb1c14929da256cf694a1638b8db92a32d3f7345d7d39ea3af96979f1fd",
+    ".make/common.mk": "0f4ebea3e7212417c3252273f0a5b9b95a64fd376d86a901168cd149b7750306",
+    ".make/python.mk": "00f9a1749c2809b9a110dda31c89b3667c2ebb2b0b39bf22da000282b9166949",
+    ".make/policy.mk": "64f7950709592b81763b6fef753309fdf20052894ed87fd3e3ed7544ef158d15",
+    ".make/upstream.json": "62342a227a7f661a33cac0ab0f7d10a3b045f576efa6337cf257cd629532a4f0"
   }
 }
