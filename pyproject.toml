@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "demo-etlplus-dbt"
-version = "0.1.0"
+version = "0.1.5"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -63,15 +63,16 @@ Repository = "https://github.com/Dagitali/demo-etlplus-dbt"
 Issues = "https://github.com/Dagitali/demo-etlplus-dbt/issues"
 
 [dependency-groups]
+audit = ["pip-audit==2.10.1"]
 dev = [
   "pytest>=8,<10",
   "ruff>=0.14,<1",
   "mypy>=1.19,<3",
   "types-requests",
   "pre-commit>=4,<5",
-  "markdown-it-py>=4,<5",
+  "markdown-it-py>=4.3.0,<5",
   "PyYAML>=6,<7",
-  "popo @ git+https://github.com/Dagitali/popo.git@e01ff006d82da5a408bafa58da4e0c69b19df7ad",
+  "popo @ git+https://github.com/Dagitali/popo.git@969c013ec74effc3313a8e5bb08cb29e24bfc653",
 ]
 
 [tool.popo.profiles.guardrails]
@@ -96,6 +97,9 @@ required = [
   "AGENTS.md",
   ".pre-commit-config.yaml",
   "uv.lock",
+  "scripts/check_supply_chain.py",
+  ".github/workflows/dependencies.yml",
+  "docs/DEPENDENCIES.md",
   "Makefile",
   ".make/common.mk",
   ".make/python.mk",

@@ -17,14 +17,17 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
         with:
+          version: '0.13.13'
           python-version: '3.13'
+      - name: Validate Dependency Sources Before Installation
+        run: uv run --no-project --python 3.13 python scripts/check_supply_chain.py
       - run: uv sync --locked
       - name: Expose locked tools
         run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
       - id: popo
         run: make guardrails
       - name: Offline quality and contract checks
-        run: make lint typecheck docs-check parity test
+        run: make supply-chain lint typecheck docs-check parity test
       - name: Real fixture pipeline smoke
         run: make smoke
 
@@ -37,6 +40,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
         with:
+          version: '0.13.13'
           python-version: '3.13'
       - name: Verify Fresh Clone and Installed Hooks
         run: uv run --no-project --python 3.13 python scripts/check_bootstrap.py

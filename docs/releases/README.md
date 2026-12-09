@@ -1,0 +1,8 @@
+# Release Records
+
+These records distinguish prepared candidates from completed delivery.
+A versioned document does not establish a tag, release publication or deployment.
+
+- [0.1.5 Candidate](v0.1.5.md): patch compatibility and dependency hardening.
+
+See the [publication policy](../PUBLICATION.md) for authorization and routing.

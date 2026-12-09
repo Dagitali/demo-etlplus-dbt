@@ -93,3 +93,8 @@ flowchart LR
 The fixture produces 4 observations per airport/day: 2 elevated, 1 unknown and
 1 normal. The elevated observation percentage is 50%; it is not a flight-delay
 rate. `make demo` demonstrates one day and `make backfill` demonstrates two.
+
+See [dependency policy and advisory checks](docs/DEPENDENCIES.md).
+
+The prepared [0.1.5 release](docs/releases/v0.1.5.md) awaits maintainer review;
+this record does not indicate a published release.
