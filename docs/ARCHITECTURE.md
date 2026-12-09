@@ -39,4 +39,4 @@ at 31 days by CLI. Future dates and unavailable source history fail coverage.
 6. Discuss single-writer local tradeoff and moving dbt SQL to an enterprise warehouse.
 
 
-See INTEGRATION.md for the concrete ETLPlus and Popo reuse decisions.
+See [integration](INTEGRATION.md) for current ETLPlus and Popo reuse decisions.

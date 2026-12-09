@@ -21,13 +21,14 @@ aggregation. We do not pretend ETLPlus supplies a persistent scheduler or that i
 owns the SQL tests. The broad ETLPlus dependency set is accepted to demonstrate its
 published integration surface; uv.lock captures its database/format dependencies.
 
-Reviewed sibling `demo-airflow-dbt`, `demo-dagster-dbt`, shared `.make`, and Popo
-revision 8723b2a1d32aee380e1f378ce2629e0c2a3f0c1e. Adopted source layout, canonical
-pyproject metadata, Python 3.13, Ruff single quotes, pytest, Make entry points, pinned
-CI actions and explicit Popo Python policy. Shared make fragments were not copied
-wholesale. dbt models/tests and fixtures are copied verbatim to keep output comparison
-honest. Existing sibling repositories are unchanged. Comparison smoke uses the same
-fixture inputs; source live counts can change with upstream corrections.
+## Current Shared Tooling
+
+Popo v0.24.6 is installed at the immutable commit declared in pyproject.toml;
+run `make self-check` rather than invoking a sibling checkout. Shared Make
+fragments are adopted under `.make`, with pinned provenance and reviewed
+adaptations in `.make/upstream.json`. See the [Make guide](../.make/README.md).
+The dbt SQL/tests and synthetic fixtures currently match the other demos.
+Inspection revisions above are historical context, not runtime dependency pins.
 
 Interview sequence: run `make demo`, query the mart, show the ETLPlus adapter, replay
 a date, show late-correction/deletion tests, run `make backfill`, then contrast a
