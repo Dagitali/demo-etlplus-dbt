@@ -65,7 +65,9 @@ def package_files(root: Path) -> dict[str, bytes]:
                     'Shared dbt archive must contain bounded regular files'
                 )
             name = str(Path(*path.parts[1:]))
-            if name != 'dbt_project.yml' and not name.startswith(('models/', 'tests/')):
+            if name not in ('dbt_project.yml', 'LICENSE') and not name.startswith(
+                ('models/', 'tests/')
+            ):
                 raise ValueError('Unexpected shared package source path')
             if name in files:
                 raise ValueError('Duplicate shared dbt archive member')
@@ -73,7 +75,7 @@ def package_files(root: Path) -> dict[str, bytes]:
             if stream is None:
                 raise ValueError('Unreadable shared dbt archive member')
             files[name] = stream.read()
-    if 'dbt_project.yml' not in files:
+    if 'dbt_project.yml' not in files or 'LICENSE' not in files:
         raise ValueError('Missing shared dbt project')
     return files
 

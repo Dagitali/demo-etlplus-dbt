@@ -20,6 +20,7 @@ SPEC.loader.exec_module(MODULE)
 
 def test_real_package_is_neutral_and_pinned():
     files = MODULE.package_files(ROOT)
+    assert 'LICENSE' in files
     assert 'models/fct_weather_risk.sql' in files
     assert b'dagster:' not in files['models/schema.yml']
 

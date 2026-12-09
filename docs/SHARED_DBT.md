@@ -5,7 +5,7 @@
 Models and SQL tests are owned by the private demo-travel-dbt repository.
 The revision and source archive SHA-256 are in config/dbt-package.json. The
 committed source bundle is generated from that immutable Git tree; it contains
-only dbt_project.yml, models and SQL tests. Consumers keep profiles and orchestration.
+LICENSE, dbt_project.yml, models and SQL tests. Consumers keep profiles and orchestration.
 `make install` verifies and installs it, then resolves the local dbt dependency.
 `make dbt-package-check` compares installed bytes without installing or syncing.
 No adjacent clone or cross-repository credential is required by CI.
