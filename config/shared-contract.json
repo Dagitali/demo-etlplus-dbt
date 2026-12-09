@@ -18,7 +18,7 @@
     "docs/DEPENDENCIES.md": "d9f649118f65d250dcf632c88921784e379f06f9af2359c5909690454f2b58e7",
     "tests/integration/test_dbt.py": "637327f8c438145e69737c56f84580c1a27730efaf69ca313aedee98f0f00717",
     "tests/integration/test_recovery.py": "4eb1389a17b9a89286c0ea5e4d6c8bd3690143daa0421ee5441a10a635093339",
-    "docs/releases/README.md": "c0993de532afa7f16920b4a9fe71f606a29c22feeff3953fde17927bf292025a",
+    "docs/releases/README.md": "6b7f8325c77c86ae031245f224e58aa34b8d9f22c93162c4a4f9a7a5583d23a8",
     "docs/releases/v0.1.5.md": "4c481763d26455455ed109e9d7b7625499e649dd26881bb3f0aa09189de06761",
     "dbt/packages.yml": "df2ecc4efab084a47debd7e7129a43bd3de20a3d79cf116eb73ae314672f2bb5",
     "dbt/travel-analytics.tar.gz": "bda6bcfe583b132d31b09d477ef7d4004047a5a6e37b5f04dbe6747d710d0ddf",
@@ -29,6 +29,9 @@
     "tests/unit/test_package.py": "fabfec24b0be475444132b5a088b8ac263d7a62cc0f3bb8862b2f96b1a720090",
     "src/travel_demo/archive.py": "d0639d3771724022af211cbb4db9cf68acfc956958a011cd8ed2707d58aa8a55",
     "src/travel_demo/locking.py": "981a440a0d4ae8daf94d6647dabde49d296838e7278c7f2b2a0cd36313c2be77",
-    "tests/unit/test_locking.py": "2728bc84a335348dcee07b75f5634064e6598b10e67c2ec2f139e3fd260e1323"
+    "tests/unit/test_locking.py": "2728bc84a335348dcee07b75f5634064e6598b10e67c2ec2f139e3fd260e1323",
+    "tests/unit/test_replay.py": "cba323a07679d5e09a57bd8f3247d49fb02ecc2983b46bcadf79df621953ec30",
+    "tests/integration/test_archive_replay.py": "719066a5ff54018435323635c0c765cee1065bb14be1178554cc7ef7cb7f522b",
+    "docs/REPLAY.md": "c2d197735b8b5f2f9bc9ab3697cc7e111c7c5f7bf4b09e5d956a110727ec919d"
   }
 }

@@ -96,7 +96,9 @@ rate. `make demo` demonstrates one day and `make backfill` demonstrates two.
 
 See [dependency policy and advisory checks](docs/DEPENDENCIES.md).
 
-The prepared [0.1.5 release](docs/releases/v0.1.5.md) awaits maintainer review;
-this record does not indicate a published release.
+See [release records](docs/releases/README.md) for historical preparation and
+current candidate scope. Candidate records do not authorize publication.
 
 See [shared dbt ownership and setup](docs/SHARED_DBT.md).
+
+See [offline archive replay and writer locking](docs/REPLAY.md).
