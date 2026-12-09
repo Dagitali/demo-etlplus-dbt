@@ -28,7 +28,7 @@
 
 DEFAULT_TARGET ?= check
 CHECK_MAKE_FLAGS ?= --no-print-directory
-CHECK_TARGETS ?= lint typecheck self-check docs-check parity test
+CHECK_TARGETS ?= lock-check lint typecheck self-check docs-check parity test
 FORMAT_TARGETS ?= format-python
 FORMAT_CHECK_TARGETS ?= format-python-check
 LINT_TARGETS ?= lint-python
@@ -39,7 +39,7 @@ HELP_TARGET_WIDTH ?= 22
 
 PROJECT_TOOLS_MODULE ?= popo
 SELF_CHECK_COMMAND ?= $(PROJECT_TOOLS_COMMAND) check-all --profile guardrails
-PRE_COMMIT_CHECK_TARGETS ?= lint self-check docs-check
+PRE_COMMIT_CHECK_TARGETS ?= lock-check lint self-check docs-check
 DEMO_DATE ?= 2026-11-29
 BACKFILL_START ?= 2026-11-28
 BACKFILL_END ?= 2026-11-29
@@ -62,7 +62,7 @@ TRAVEL_DEMO ?= $(PYTHON) -m travel_demo.pipeline
 
 ### Installation ###
 
-DEV_INSTALL_COMMAND ?= UV_PROJECT_ENVIRONMENT="$(VENV_ROOT)" $(UV) sync --frozen
+DEV_INSTALL_COMMAND ?= UV_PROJECT_ENVIRONMENT="$(VENV_ROOT)" $(UV) sync --locked
 DEV_CHECK_COMMAND ?= $(UV) pip check --python "$(VENV_PYTHON)"
 HOOK_INSTALL_COMMAND ?= $(PYTHON) -m travel_demo.hooks
 
@@ -83,8 +83,13 @@ install: dev ## Install the locked development environment without installing ho
 
 ##@ Quality
 
+.PHONY: lock-check
+lock-check: ## Reject stale project locks offline without modifying them
+	$(UV) lock --check --offline
+
 .PHONY: check-pre-push
-check-pre-push: check smoke ## Run the offline quality gate and real fixture pipeline
+check-pre-push: check ## Run smoke only after the offline quality gate succeeds
+	+$(MAKE) $(CHECK_MAKE_FLAGS) smoke
 
 .PHONY: typecheck
 typecheck: ## Check strict core types using pyproject.toml

@@ -6,6 +6,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from markdown_it import MarkdownIt
+
 MINOR = {
     'a',
     'an',
@@ -38,7 +40,7 @@ def heading_errors(text: str) -> list[int]:
     Parameters
     ----------
     text : str
-        Markdown with ATX or Setext headings and optional fenced examples.
+        CommonMark text, with optional bounded key-value YAML frontmatter.
 
     Returns
     -------
@@ -46,41 +48,42 @@ def heading_errors(text: str) -> list[int]:
         One-based invalid heading lines; inline code and product names are
         exempt.
     """
-    lines = text.splitlines()
-    errors = []
-    fence = ''
-    frontmatter = bool(lines and lines[0].strip() == '---')
-    for index, line in enumerate(lines):
-        if frontmatter:
-            if index and line.strip() == '---':
-                frontmatter = False
-            continue
-        marker = re.match(r'^\s{0,3}(`{3,}|~{3,})', line)
-        if marker:
-            token = marker.group(1)
-            if not fence:
-                fence = token
-            elif token[0] == fence[0] and len(token) >= len(fence):
-                fence = ''
-            continue
-        if fence:
-            continue
-        atx = re.match(r'^\s{0,3}#{1,6}\s+(.+?)(?:\s+#+)?$', line)
-        setext = index + 1 < len(lines) and bool(
-            re.fullmatch(r'\s{0,3}(?:=+|-+)\s*', lines[index + 1])
+    lines = text.splitlines(keepends=True)
+    # Only skip a bounded, key-value metadata header; an opening horizontal
+    # rule or unterminated header must not hide the rest of the document.
+    if lines and lines[0].strip() == '---':
+        closing = next(
+            (i for i in range(1, len(lines)) if lines[i].strip() in ('---', '...')),
+            None,
         )
-        if not atx and not (setext and line.strip()):
+        if closing is not None and any(
+            re.match(r'^[A-Za-z_][\w-]*\s*:', line) for line in lines[1:closing]
+        ):
+            text = '\n' * (closing + 1) + ''.join(lines[closing + 1 :])
+    tokens = MarkdownIt('commonmark').parse(text)
+    errors = []
+    for index, token in enumerate(tokens):
+        if token.type != 'heading_open' or token.map is None:
             continue
-        heading = atx.group(1) if atx else line
-        heading = re.sub(r'`+[^`]*`+', '', heading)
-        words = re.findall(r'[A-Za-z0-9]+', heading)
+        inline = tokens[index + 1]
+        # Keep code as a position placeholder, without inspecting identifiers.
+        # Link destinations never become text tokens, unlike regex extraction.
+        visible = ''.join(
+            '0'
+            if child.type == 'code_inline'
+            else child.content
+            if child.type in ('text', 'image')
+            else ''
+            for child in (inline.children or [])
+        )
+        words = re.findall(r'[A-Za-z0-9]+', visible)
         for position, word in enumerate(words):
             if word.isdigit() or word in BRANDS or word.isupper():
                 continue
             if word in MINOR and position not in (0, len(words) - 1):
                 continue
             if not word[0].isupper():
-                errors.append(index + 1)
+                errors.append(token.map[0] + 1)
                 break
     return errors
 

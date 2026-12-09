@@ -1,60 +1,56 @@
 # Publication and CI Policy
 
-The required local gate is `uv run make check-pre-push`: lint, format checks,
-strict ingestion/parity typing, Popo policies, contract hashes, offline tests and
-an actual fixture pipeline run. CI uses these same components. No live API,
-production secrets, publishing tokens, release tags or deployment is required.
+## Quality Gates
 
-CI verifies each clone against its committed shared-contract.json. Independently
-editable manifests do not prove cross-repository synchronization by themselves.
-When reviewing shared changes, compare sibling clones explicitly:
+`make check` runs lint/format validation, strict core typing, repository policy,
+Markdown heading/link checks, shared-contract parity and unit/integration tests.
+`make check-pre-push` then runs the actual fixture pipeline. Its recipe serializes
+smoke after successful checks under both ordinary and parallel Make.
+
+CI validates the lockfile with `uv sync --locked` during explicit setup. Later
+quality commands use installed tools directly. Its dedicated Popo step is followed
+by the remaining quality components; it does not repeat the full policy profile.
+Bootstrap CI installs fresh default and alternate environments, verifies all-file
+hooks and ordinary Git commits, and asserts metadata/lock bytes stay unchanged.
+Dependency downloads and public Git access belong to setup/bootstrap; application
+tests and fixture smoke require no live travel/weather API.
+
+## Shared Contracts
+
+Each clone verifies SQL, fixtures, shared validation tooling and Make includes against its committed manifest.
+Independent manifests alone cannot prove synchronization across repositories.
+Compare actual sibling clones before integrating shared changes:
 
 ```sh
-uv run python -m travel_demo.parity --reference ../demo-airflow-dbt --reference ../demo-dagster-dbt --reference ../demo-etlplus-dbt
+.venv/bin/python -m travel_demo.parity --reference ../demo-airflow-dbt --reference ../demo-dagster-dbt --reference ../demo-etlplus-dbt
 ```
 
-This verifies every clone's shared SQL, fixture and Make include bytes and manifest. An intentional SQL/fixture
-change must update all three implementations and manifests in reviewed PRs. Never
-regenerate hashes merely to suppress unexplained drift. The unit tests prove local
-drift and separately updated reference manifests fail the cross-clone comparison.
+Intentional shared changes must update all implementations and manifests through
+reviewed PRs. Do not regenerate hashes to suppress unexplained drift.
 
-## Maintainer Review Before Public Visibility
+## Environments and Hooks
 
-- Review the MIT license and public documentation.
-- Merge stacked PRs in pass order; retarget dependent PRs to develop after each merge.
-- Configure required `local-pipeline` CI checks and review rules on develop/main.
-- Enable private vulnerability reporting if available and verify organization contact.
-- Review repository content and history for unintended private material.
-- Confirm all final hosted smoke/quality runs pass.
-- Change visibility only after explicit approval; none of these PRs changes it.
+Default setup uses .venv. `make install VENV_DIR=/absolute/path/to/env` selects an
+alternate managed environment; `make hooks` must use that same VENV_DIR. Hooks
+record the installing interpreter's environment, export its VIRTUAL_ENV and put
+its bin directory first on PATH. Moving the environment requires reinstallation.
+Checks honor an active VIRTUAL_ENV. If overriding PYTHON with another command,
+also set PYTHON_TOOL_BIN for native subprocesses such as dbt. This is explicit
+because PYTHON can be a command prefix, not merely an executable pathname.
 
-Dependency update configuration covers uv.lock, Actions and pre-commit. Immutable
-Popo Git revisions require reviewed updates. Dependabot configuration does not prove
-that repository-level security alerts or review rules are enabled. This demo stays
-a source-checkout application; package distribution and automated CD are not added.
+## Maintainer Checklist
 
-## Hosted Settings Blocked While Private
+- Review feature PRs into develop, then review release integration into main.
+- Confirm license, current default-branch docs and relevant hosted CI results.
+- Verify supported branch protections, required checks and review rules.
+- Verify private vulnerability reporting and a monitored reporting contact.
+- Review tracked content and history for unintended private material.
+- Change visibility only after explicit approval; no Make target publishes.
 
-On 2026-12-02, GitHub rejected branch-protection requests for these private
-repositories with HTTP 403 and an upgrade-or-public-visibility requirement.
-No settings were weakened and no visibility changes were made. The intended
-policy for main/develop is pull requests, strict required local-pipeline and
-bootstrap checks, resolved conversations, no force pushes and no deletion.
-There is currently one administrator. A second reviewer must be designated
-before enforcing an independent approving-review requirement.
+The 2026-12-02 hosted audit recorded private-plan protection/reporting restrictions.
+Recheck those settings at publication. Proposed settings remain reviewable in
+`config/branch-protection.json`; the file does not establish hosted enforcement.
+See SECURITY.md for the reporting boundary and VERIFICATION.md for dated evidence.
 
-GitHub private vulnerability reporting is available for public repositories.
-Enable and verify it at publication; the private endpoint currently returns 404.
-No monitored organization reporting email is listed. SECURITY.md records this
-unresolved contact requirement explicitly. Publication remains blocked until
-maintainers choose a supported protection plan/visibility and reporting route.
-
-## Source and Installation Boundaries
-
-`uv run python scripts/check_bootstrap.py` disables Git credential helpers,
-verifies the immutable public Popo reference anonymously, clones the local
-committed tree to a new temporary directory, installs a fresh virtual environment,
-runs the offline quality gate, installs hooks and makes an ordinary Git commit
-with no activated environment. Dependency caches may be reused; this is not a
-claim that every dependency was downloaded without caches. The source repo stays
-private, so anonymous cloning of the demos themselves is deferred until publication.
+This is a source-checkout demo. Distribution publishing and automated deployment
+are intentionally outside its quality/release contract.
