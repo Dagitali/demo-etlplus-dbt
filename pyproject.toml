@@ -56,6 +56,8 @@ files = [
   "src/travel_demo/contracts.py",
   "src/travel_demo/hooks.py",
   "src/travel_demo/markdown.py",
+  "src/travel_demo/archive.py",
+  "src/travel_demo/locking.py",
 ]
 
 [project.urls]
@@ -117,6 +119,8 @@ include = [
   "src/travel_demo/contracts.py",
   "src/travel_demo/hooks.py",
   "src/travel_demo/markdown.py",
+  "src/travel_demo/archive.py",
+  "src/travel_demo/locking.py",
   "scripts/*.py",
 ]
 annotations = true

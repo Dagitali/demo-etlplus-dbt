@@ -24,7 +24,7 @@ def test_real_package_is_neutral_and_pinned():
     assert b'dagster:' not in files['models/schema.yml']
 
 
-@pytest.mark.parametrize('attack', ['digest', 'revision', 'path', 'symlink'])
+@pytest.mark.parametrize('attack', ['digest', 'revision', 'commit', 'path', 'symlink'])
 def test_modified_and_unsafe_packages_fail(tmp_path, attack):
     (tmp_path / 'config').mkdir()
     (tmp_path / 'dbt').mkdir()
@@ -32,7 +32,9 @@ def test_modified_and_unsafe_packages_fail(tmp_path, attack):
     content = (ROOT / 'dbt/travel-analytics.tar.gz').read_bytes()
     if attack in ('path', 'symlink'):
         stream = io.BytesIO()
-        with tarfile.open(fileobj=stream, mode='w:gz') as archive:
+        with tarfile.open(
+            fileobj=stream, mode='w:gz', pax_headers={'comment': pin['revision']}
+        ) as archive:
             member = tarfile.TarInfo(
                 'travel_analytics/../escape'
                 if attack == 'path'
@@ -46,6 +48,8 @@ def test_modified_and_unsafe_packages_fail(tmp_path, attack):
         pin['sha256'] = hashlib.sha256(content).hexdigest()
     if attack == 'digest':
         content += b'tampered'
+    if attack == 'commit':
+        pin['revision'] = 'a' * 40
     if attack == 'revision':
         pin['revision'] = 'main'
     (tmp_path / 'dbt/travel-analytics.tar.gz').write_bytes(content)

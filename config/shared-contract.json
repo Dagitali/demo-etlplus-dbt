@@ -23,9 +23,12 @@
     "dbt/packages.yml": "df2ecc4efab084a47debd7e7129a43bd3de20a3d79cf116eb73ae314672f2bb5",
     "dbt/travel-analytics.tar.gz": "bda6bcfe583b132d31b09d477ef7d4004047a5a6e37b5f04dbe6747d710d0ddf",
     "config/dbt-package.json": "dc6f64403f104a40d3f3a4f665344817e92ed23b5437fc23bea4e3a7ba145dc4",
-    "scripts/install_dbt_package.py": "06db8fc3281492f105cd1c0b9dd7968d6bf7ec0cdb9c81b10e9395eddc7b96bc",
+    "scripts/install_dbt_package.py": "ea9dc627bf7b63a2afe44e55c48f76790c292dc52f027a961ae7ccf077744189",
     "docs/SHARED_DBT.md": "dd052c90a6e90d3db7bc7bbedc902465ae57c6b4a171d7d3c135d60d72ade70a",
     "dbt/package-lock.yml": "31c001e33fa9aec2ac4bfa2d1ada2bef6ece1b045d15fff7677c7fbaf064e515",
-    "tests/unit/test_package.py": "278db00a3fa8bc6e044a20b38ee437f81b183b1fbb6f34524bc7be31d5ee445e"
+    "tests/unit/test_package.py": "fabfec24b0be475444132b5a088b8ac263d7a62cc0f3bb8862b2f96b1a720090",
+    "src/travel_demo/archive.py": "d0639d3771724022af211cbb4db9cf68acfc956958a011cd8ed2707d58aa8a55",
+    "src/travel_demo/locking.py": "981a440a0d4ae8daf94d6647dabde49d296838e7278c7f2b2a0cd36313c2be77",
+    "tests/unit/test_locking.py": "2728bc84a335348dcee07b75f5634064e6598b10e67c2ec2f139e3fd260e1323"
   }
 }

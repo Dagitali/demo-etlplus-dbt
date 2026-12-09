@@ -6,6 +6,8 @@ No additional changes recorded.
 
 ## [0.2.0] - 2026-12-09
 
+- Serialize warehouse operations across CLI and schedulers with bounded waits.
+- Stage immutable snapshots and publish raw/dbt under one reentrant writer lock.
 - Consume the shared dbt package at a reviewed commit with verified source bytes.
 - Keep setup explicit and private CI independent of sibling credentials/clones.
 - Move Dagster-specific source mappings into its own integration layer.

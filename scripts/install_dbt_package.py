@@ -47,10 +47,13 @@ def package_files(root: Path) -> dict[str, bytes]:
         raise ValueError('Shared dbt source digest mismatch')
     files = {}
     with tarfile.open(fileobj=io.BytesIO(content), mode='r:gz') as archive:
+        if archive.pax_headers.get('comment') != pin['revision']:
+            raise ValueError('Archive Git revision differs from its source pin')
         for member in archive.getmembers():
             path = Path(member.name)
             if (
-                path.is_absolute()
+                not path.parts
+                or path.is_absolute()
                 or '..' in path.parts
                 or path.parts[0] != 'travel_analytics'
             ):
@@ -62,6 +65,8 @@ def package_files(root: Path) -> dict[str, bytes]:
                     'Shared dbt archive must contain bounded regular files'
                 )
             name = str(Path(*path.parts[1:]))
+            if name != 'dbt_project.yml' and not name.startswith(('models/', 'tests/')):
+                raise ValueError('Unexpected shared package source path')
             if name in files:
                 raise ValueError('Duplicate shared dbt archive member')
             stream = archive.extractfile(member)

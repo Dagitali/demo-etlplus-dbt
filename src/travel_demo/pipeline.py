@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import subprocess
@@ -11,12 +10,14 @@ import sys
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
+from uuid import uuid4
 
 import duckdb
 import requests
 from etlplus.api import EndpointClient
 from etlplus.ops.transform import transform
 
+from travel_demo import archive
 from travel_demo.contracts import (
     Feature,
     LoadResult,
@@ -24,6 +25,7 @@ from travel_demo.contracts import (
     next_page,
     parse_features,
 )
+from travel_demo.locking import writer_lock
 
 ROOT = Path(__file__).resolve().parents[2]
 STATIONS = ('KBOS', 'KJFK', 'KEWR')
@@ -234,8 +236,129 @@ def normalize(features: list[Feature], day: str, station: str) -> list[WeatherRo
     return list(rows.values())
 
 
+def stage(day: str, fixture: bool = False) -> Path:
+    """Capture validated station snapshots without opening the warehouse.
+
+    Parameters
+    ----------
+    day : str
+        ISO UTC partition to capture.
+    fixture : bool, optional
+        Select explicitly synthetic source observations.
+
+    Returns
+    -------
+    Path
+        Portable immutable capture manifest.
+
+    Raises
+    ------
+    ValueError, OSError
+        If source validation or snapshot persistence fails.
+
+    Notes
+    -----
+    Transport failures propagate. No warehouse relation or audit is changed.
+    """
+    day_bounds(day)
+    fixture_data = (
+        json.loads((ROOT / 'tests/fixtures/weather.json').read_text())
+        if fixture
+        else None
+    )
+    records = {}
+    with session() as client:
+        for station in STATIONS:
+            features = (
+                parse_features(fixture_data[station])
+                if fixture_data is not None
+                else fetch(day, station, client)
+            )
+            normalize(features, day, station)
+            records[station] = features
+    return archive.capture(
+        ROOT, day, 'synthetic_fixture' if fixture else 'nws_live', records
+    )
+
+
+def restore(manifest: Path) -> LoadResult:
+    """Validate and load one captured partition under the writer lock.
+
+    Parameters
+    ----------
+    manifest : Path
+        Capture manifest with original source mode and station checksums.
+
+    Returns
+    -------
+    LoadResult
+        Loaded partition provenance and capture path.
+
+    Raises
+    ------
+    ValueError, OSError, TimeoutError, duckdb.Error
+        If validation, locking or transactional loading fails.
+    """
+    with writer_lock(warehouse()):
+        day, mode, records, snapshots = archive.read(manifest)
+        day_bounds(day)
+        rows = [
+            row
+            for station in STATIONS
+            for row in normalize(records[station], day, station)
+        ]
+        with duckdb.connect(str(warehouse())) as con:
+            con.execute('CREATE SCHEMA IF NOT EXISTS raw')
+            con.execute("""CREATE TABLE IF NOT EXISTS raw.weather (
+                observation_id VARCHAR PRIMARY KEY, station VARCHAR,
+                observed_at TIMESTAMPTZ, observation_date DATE,
+                wind_kmh DOUBLE, visibility_m DOUBLE,
+                source_mode VARCHAR, loaded_at TIMESTAMPTZ)""")
+            con.execute("""CREATE TABLE IF NOT EXISTS raw.ingestion_runs (
+                partition_date DATE, completed_at TIMESTAMPTZ, row_count INTEGER,
+                source_mode VARCHAR, snapshots JSON)""")
+            con.execute(
+                'ALTER TABLE raw.ingestion_runs '
+                'ADD COLUMN IF NOT EXISTS manifest VARCHAR'
+            )
+            con.execute('BEGIN TRANSACTION')
+            try:
+                con.execute('DELETE FROM raw.weather WHERE observation_date = ?', [day])
+                now = datetime.now(UTC)
+                con.executemany(
+                    'INSERT INTO raw.weather VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+                    [(*row, mode, now) for row in rows],
+                )
+                con.execute(
+                    """INSERT INTO raw.ingestion_runs
+                    (partition_date, completed_at, row_count, source_mode,
+                     snapshots, manifest)
+                    VALUES (?, ?, ?, ?, ?, ?)""",
+                    [
+                        day,
+                        now,
+                        len(rows),
+                        mode,
+                        json.dumps(snapshots),
+                        str(manifest.resolve()),
+                    ],
+                )
+                con.execute('COMMIT')
+            except Exception:
+                con.execute('ROLLBACK')
+                raise
+        result: LoadResult = {
+            'day': day,
+            'rows': len(rows),
+            'source_mode': mode,
+            'manifest': str(manifest.resolve()),
+        }
+        print(json.dumps(result))
+        return result
+
+
 def ingest(day: str, fixture: bool = False) -> LoadResult:
-    """Validate all airports before transactionally replacing a day.
+    """Capture and transactionally replace one partition under the writer lock.
 
     Parameters
     ----------
@@ -247,77 +370,41 @@ def ingest(day: str, fixture: bool = False) -> LoadResult:
     Returns
     -------
     LoadResult
-        Partition date, loaded row count and explicit source mode.
+        Partition, count, original source mode and replayable manifest.
 
     Raises
     ------
-    ValueError
-        If source fields or partition coverage fail validation.
-    OSError
-        If fixture or archive files cannot be accessed.
-    duckdb.Error
-        If a database operation fails. Raw writes and the audit roll back.
-
-    Notes
-    -----
-    Transport errors propagate from fetch. Errors caught inside the database
-    transaction are rolled back and re-raised; they are not diagnostics.
+    ValueError, OSError, TimeoutError, duckdb.Error
+        If capture, validation, locking or storage fails.
     """
-    day_bounds(day)
-    rows: list[WeatherRow] = []
-    snapshots: list[dict[str, str]] = []
-    fixture_data = (
-        json.loads((ROOT / 'tests/fixtures/weather.json').read_text())
-        if fixture
-        else None
-    )
-    with session() as client:
-        for station in STATIONS:
-            features = (
-                parse_features(fixture_data[station])
-                if fixture_data is not None
-                else fetch(day, station, client)
-            )
-            rows.extend(normalize(features, day, station))
-            content = json.dumps(features, sort_keys=True).encode()
-            digest = hashlib.sha256(content).hexdigest()
-            archive = ROOT / 'data/raw' / day / f'{station}-{digest}.json'
-            archive.parent.mkdir(parents=True, exist_ok=True)
-            archive.write_bytes(content)
-            snapshots.append(
-                {'station': station, 'sha256': digest, 'path': str(archive)}
-            )
-    mode = 'synthetic_fixture' if fixture else 'nws_live'
-    # Validate all stations before one transaction replaces the day.
-    with duckdb.connect(str(warehouse())) as con:
-        con.execute('CREATE SCHEMA IF NOT EXISTS raw')
-        con.execute("""CREATE TABLE IF NOT EXISTS raw.weather (
-            observation_id VARCHAR PRIMARY KEY, station VARCHAR,
-            observed_at TIMESTAMPTZ,
-            observation_date DATE, wind_kmh DOUBLE, visibility_m DOUBLE,
-            source_mode VARCHAR, loaded_at TIMESTAMPTZ)""")
-        con.execute("""CREATE TABLE IF NOT EXISTS raw.ingestion_runs (
-            partition_date DATE, completed_at TIMESTAMPTZ, row_count INTEGER,
-            source_mode VARCHAR, snapshots JSON)""")
-        con.execute('BEGIN TRANSACTION')
-        try:
-            con.execute('DELETE FROM raw.weather WHERE observation_date = ?', [day])
-            now = datetime.now(UTC)
-            con.executemany(
-                'INSERT INTO raw.weather VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-                [(*row, mode, now) for row in rows],
-            )
-            con.execute(
-                'INSERT INTO raw.ingestion_runs VALUES (?, ?, ?, ?, ?)',
-                [day, now, len(rows), mode, json.dumps(snapshots)],
-            )
-            con.execute('COMMIT')
-        except Exception:
-            con.execute('ROLLBACK')
-            raise
-    result: LoadResult = {'day': day, 'rows': len(rows), 'source_mode': mode}
-    print(json.dumps(result))
-    return result
+    with writer_lock(warehouse()):
+        return restore(stage(day, fixture))
+
+
+def publish(manifest: Path) -> LoadResult:
+    """Hold the writer lock across captured raw replacement and dbt build.
+
+    Parameters
+    ----------
+    manifest : Path
+        Previously validated capture, revalidated before any database mutation.
+
+    Returns
+    -------
+    LoadResult
+        Source-preserving load metadata after the model build succeeds.
+
+    Raises
+    ------
+    ValueError, OSError, TimeoutError, duckdb.Error
+        If capture validation, locking or storage fails.
+    subprocess.CalledProcessError
+        If dbt fails after the raw transaction commits.
+    """
+    with writer_lock(warehouse()):
+        result = restore(manifest)
+        dbt('build', result['day'])
+        return result
 
 
 def dbt(command: str, day: str) -> None:
@@ -339,27 +426,33 @@ def dbt(command: str, day: str) -> None:
     OSError
         If the executable cannot be started.
     """
-    day_bounds(day)  # Validate before embedding date in dbt vars / SQL hooks.
-    env = {
-        **os.environ,
-        'TRAVEL_WAREHOUSE': str(warehouse()),
-        'DBT_SEND_ANONYMOUS_USAGE_STATS': 'false',
-    }
-    subprocess.run(
-        [
-            str(Path(sys.executable).with_name('dbt')),
-            command,
-            '--project-dir',
-            str(ROOT / 'dbt'),
-            '--profiles-dir',
-            str(ROOT / 'dbt'),
-            '--vars',
-            json.dumps({'partition_date': day}),
-        ],
-        cwd=ROOT,
-        env=env,
-        check=True,
-    )
+    with writer_lock(warehouse()):
+        day_bounds(day)  # Validate before embedding date in dbt vars / SQL hooks.
+        env = {
+            **os.environ,
+            'TRAVEL_WAREHOUSE': str(warehouse()),
+            'DBT_SEND_ANONYMOUS_USAGE_STATS': 'false',
+        }
+        subprocess.run(
+            [
+                str(Path(sys.executable).with_name('dbt')),
+                command,
+                *(
+                    ['--target-path', str(ROOT / 'dbt/target/runs' / uuid4().hex)]
+                    if command != 'parse'
+                    else []
+                ),
+                '--project-dir',
+                str(ROOT / 'dbt'),
+                '--profiles-dir',
+                str(ROOT / 'dbt'),
+                '--vars',
+                json.dumps({'partition_date': day}),
+            ],
+            cwd=ROOT,
+            env=env,
+            check=True,
+        )
 
 
 def main() -> None:
@@ -369,7 +462,7 @@ def main() -> None:
     ------
     SystemExit
         If arguments are invalid or command-line help is requested.
-    ValueError, OSError, duckdb.Error
+    ValueError, OSError, TimeoutError, duckdb.Error
         If ingestion fails; see ingest for its side-effect contract.
     subprocess.CalledProcessError
         If dbt fails. A build for the same date can recover after correction.
@@ -398,12 +491,15 @@ def main() -> None:
     if args.command == 'parse':
         dbt('parse', args.date)
         return
-    for offset in range((end - start).days + 1 if args.command == 'backfill' else 1):
-        day = (start + timedelta(days=offset)).isoformat()
-        if args.command in ('ingest', 'run', 'backfill'):
-            ingest(day, args.fixture)
-        if args.command in ('build', 'run', 'backfill'):
-            dbt('build', day)
+    with writer_lock(warehouse()):
+        for offset in range(
+            (end - start).days + 1 if args.command == 'backfill' else 1
+        ):
+            day = (start + timedelta(days=offset)).isoformat()
+            if args.command in ('ingest', 'run', 'backfill'):
+                ingest(day, args.fixture)
+            if args.command in ('build', 'run', 'backfill'):
+                dbt('build', day)
 
 
 if __name__ == '__main__':
