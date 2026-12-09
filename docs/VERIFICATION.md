@@ -137,3 +137,29 @@ completed; no such result is claimed. See current PR checks for hosted evidence.
 Shared SQL/fixtures/Make includes and the corrected validation tooling match
 across all three candidates. No application data source, visibility, repository
 rules, package publication or PR integration was changed by this pass.
+
+## CI and Dependency Repair — 2026-12-09
+
+The develop CI failure was reproduced with DuckDB 2.0.1: relation fetchone raises
+AttributeError, while connection execute/fetch returns the expected row. Updated
+all affected replay/recovery assertions and the ETLPlus smoke queries to use the
+connection API, preserving the same assertions and the current DuckDB lock.
+
+`make check-pre-push` passed 71 tests, lint/format, strict core typing, Popo
+v0.24.6 policy, Markdown checks, parity and the actual fixture pipeline smoke.
+The source/hash policy rejects unapproved registries, unexpected local/Git
+sources, mutable Popo revisions and missing artifact hashes. Its regression
+suite includes legitimate hashed artifacts and alternate tampering cases. Two
+additional setup cases prove preflight permits legitimate installation and
+rejects an unapproved source before invoking the installer.
+
+pip-audit 2.10.1 found no known vulnerabilities in the before or after registry
+inventories. The final inventory contains 127 unique locked registry versions,
+including tools and platform variants. This is an advisory-service snapshot,
+not proof of absence of vulnerabilities. Git Popo is checked as an immutable
+source separately; no registry advisory clearance is claimed for it.
+
+Fresh-clone/bootstrap and hosted results belong to the associated feature PR;
+this local record alone does not establish those results. The dedicated audit
+workflow fails on advisory findings or lookup errors and retains JSON evidence.
+No visibility, rule, tag, deployment or release publication was changed.

@@ -28,8 +28,8 @@ def test_replay_and_backfill_preserve_other_day(isolated):
     p.ingest('2026-11-29', True)
     p.ingest('2026-11-29', True)
     with duckdb.connect(str(p.warehouse())) as con:
-        assert con.sql('select count(*) from raw.weather').fetchone()[0] == 24
-        assert con.sql('select count(*) from raw.ingestion_runs').fetchone()[0] == 3
+        assert con.execute('select count(*) from raw.weather').fetchone()[0] == 24
+        assert con.execute('select count(*) from raw.ingestion_runs').fetchone()[0] == 3
 
 
 def test_failed_partition_preserves_previous_load(isolated):
@@ -41,8 +41,8 @@ def test_failed_partition_preserves_previous_load(isolated):
     with pytest.raises(ValueError, match='No observations'):
         p.ingest('2026-11-29', True)
     with duckdb.connect(str(p.warehouse())) as con:
-        assert con.sql('select count(*) from raw.weather').fetchone()[0] == 12
-        assert con.sql('select count(*) from raw.ingestion_runs').fetchone()[0] == 1
+        assert con.execute('select count(*) from raw.weather').fetchone()[0] == 12
+        assert con.execute('select count(*) from raw.ingestion_runs').fetchone()[0] == 1
 
 
 def test_units_nulls_duplicates_and_midnight():

@@ -23,15 +23,15 @@ def test_failed_build_recovers_without_duplicate_facts(tmp_path, monkeypatch):
     with pytest.raises(subprocess.CalledProcessError):
         p.main()
     with duckdb.connect(str(p.warehouse())) as con:
-        assert con.sql('select count(*) from raw.weather').fetchone()[0] == 12
-        assert con.sql('select count(*) from raw.ingestion_runs').fetchone()[0] == 1
+        assert con.execute('select count(*) from raw.weather').fetchone()[0] == 12
+        assert con.execute('select count(*) from raw.ingestion_runs').fetchone()[0] == 1
     monkeypatch.setattr(p, 'dbt', original)
     monkeypatch.setattr(sys, 'argv', ['travel-demo', 'build', '--date', '2026-11-29'])
     p.main()
     p.main()
     with duckdb.connect(str(p.warehouse())) as con:
         assert (
-            con.sql('select count(*) from analytics.fct_weather_risk').fetchone()[0]
+            con.execute('select count(*) from analytics.fct_weather_risk').fetchone()[0]
             == 12
         )
-        assert con.sql('select count(*) from raw.ingestion_runs').fetchone()[0] == 1
+        assert con.execute('select count(*) from raw.ingestion_runs').fetchone()[0] == 1

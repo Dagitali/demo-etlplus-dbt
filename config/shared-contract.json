@@ -19,6 +19,12 @@
     "src/travel_demo/markdown.py": "f5d418268845d34c5455d5c8cb683b00b79c9a329e5ebd0321e3570fc3e4daaf",
     "src/travel_demo/hooks.py": "7b2e6f3bf672d79e98729882c866ff481b5b9d8360dd260d0e95f2203df05581",
     "scripts/check_bootstrap.py": "17a43cc78b8bd0f31fd4c0854ad9e21e8abb454612373bdb150531049982ae41",
-    "tests/unit/test_validation_regressions.py": "d63855aba06109451d6a80add5231c7326d417d3ce8c19d1a2cf756a2ed05032"
+    "tests/unit/test_validation_regressions.py": "d63855aba06109451d6a80add5231c7326d417d3ce8c19d1a2cf756a2ed05032",
+    "scripts/check_supply_chain.py": "50c6f10e075cdf45e715d44a7cf3b6fb670c8640039f372d429a1a8c5083171d",
+    "tests/unit/test_supply_chain.py": "48d704c6cb3b1f2459625e83afbd0630862dcc84665ff5158f4fba035e9ad77b",
+    ".github/workflows/dependencies.yml": "e219e44c04349aec794be816bb7856550165b24995ae4ca5391d887275992560",
+    "docs/DEPENDENCIES.md": "dff5ac62714c62d8914e86f816b0c3a3e194551360a78a03296d04f43dcb6011",
+    "tests/integration/test_dbt.py": "02d06ffa051e95657f3cc050d97925d078d4abb1f4a78a7e4432c9e4d9a66d2e",
+    "tests/integration/test_recovery.py": "4eb1389a17b9a89286c0ea5e4d6c8bd3690143daa0421ee5441a10a635093339"
   }
 }
