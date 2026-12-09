@@ -12,7 +12,7 @@ authors = [{name = "Dagitali LLC"}]
 description = "Comparable local airport weather risk analytics with ETLPlus and dbt"
 requires-python = ">=3.13,<3.14"
 dependencies = [
-  "duckdb>=1.4,<2",
+  "duckdb>=1.4,<3",
   "requests>=2.32,<3",
   "dbt-duckdb>=1.9,<2",
   "etlplus==1.28.31",
