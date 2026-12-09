@@ -54,3 +54,16 @@ See SECURITY.md for the reporting boundary and VERIFICATION.md for dated evidenc
 
 This is a source-checkout demo. Distribution publishing and automated deployment
 are intentionally outside its quality/release contract.
+
+## GitFlow Release Preparation
+
+Start `release/0.1.5` from the reviewed develop baseline and open a release PR
+into main. Keep release work limited to approved patch fixes, version metadata,
+changelog entries and release evidence. The version-specific record is
+[release 0.1.5](releases/v0.1.5.md).
+
+Review and successful CI do not authorize merging, tagging, publication or a
+visibility change. Each action requires explicit maintainer authorization.
+After an authorized main integration, synchronize the approved release changes
+back into develop through a reviewed PR. Do not finish the GitFlow release or
+create a tag while the candidate is awaiting review.

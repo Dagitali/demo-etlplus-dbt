@@ -2,11 +2,40 @@
 
 ## Unreleased
 
-- Restore DuckDB 2 compatibility in replay/recovery assertions and smoke checks
-  through connection execution rather than the removed relation fetchone API.
-- Adopt released Popo v0.24.6, require its parser baseline, and pin hook/uv tooling.
-- Check locked dependency origins/hashes and audit all registry versions in an
-  isolated, locked CI environment with retained reports.
+No additional changes recorded.
+
+## [0.1.5] - 2026-12-09
+
+### Fixed
+
+- Restore DuckDB 2.0.1 compatibility in replay, correction and recovery tests
+  using connection execute/fetch instead of the removed relation fetchone API.
+- Apply the same correction to the ETLPlus fixture smoke runner.
+
+### Dependency and CI Hardening
+
+- Adopt the verified Popo v0.24.6 commit and require markdown-it-py >=4.3.0,<5.
+- Pin the pre-commit hook revision and CI uv version explicitly.
+- Validate dependency origins and artifact hashes before installation and in
+  ordinary quality gates, with negative and legitimate-control regressions.
+- Audit every locked registry version in an isolated, locked tool environment;
+  retain advisory reports and fail on findings or lookup errors.
+- Keep shared policy, tests and dependency documentation aligned across demos.
+
+### Release Preparation
+
+- Align Python distribution metadata, the local project lock entry and dbt
+  project metadata at 0.1.5; previous tagged metadata still reported 0.1.0/1.0.0.
+- Add a review-only release record and the GitFlow release integration procedure.
+- Preserve CLI commands, warehouse/data contracts, models and risk interpretation.
+
+This entry describes a prepared candidate, not an existing tag or publication.
+See [release preparation](docs/releases/v0.1.5.md).
+
+## 0.1.4 and Earlier
+
+These notes were already present in the v0.1.4 tag. They are retained as the
+historical baseline and are not newly introduced by 0.1.5.
 
 - Reject stale locks and keep validation commands free of environment syncing.
 - Serialize checks before smoke, honor alternate hook environments, and parse

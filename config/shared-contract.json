@@ -1,7 +1,7 @@
 {
   "version": 1,
   "files": {
-    "dbt/dbt_project.yml": "e4cf72398fef1979c4145659dac62f8883f5ccab5f67193d9d5923c7f56d81d4",
+    "dbt/dbt_project.yml": "b8ad48f721de9021676a05fd423b113b198336b6be972ef87dd0660eb958256a",
     "dbt/models/fct_weather_risk.sql": "ac890ff7ced567e6dcce2a53764c69d43d915bfc13c147930bc5f1b684d162bc",
     "dbt/models/mart_airport_day.sql": "b71baf1417cf41a3a4744b871b3fede1d5ad31b462b81e21b2585e95f764ea38",
     "dbt/models/schema.yml": "e18be328b699978a88cbca8fb884c3736cee770d1498952bdb8593cad0620d01",
@@ -25,6 +25,8 @@
     ".github/workflows/dependencies.yml": "e219e44c04349aec794be816bb7856550165b24995ae4ca5391d887275992560",
     "docs/DEPENDENCIES.md": "dff5ac62714c62d8914e86f816b0c3a3e194551360a78a03296d04f43dcb6011",
     "tests/integration/test_dbt.py": "02d06ffa051e95657f3cc050d97925d078d4abb1f4a78a7e4432c9e4d9a66d2e",
-    "tests/integration/test_recovery.py": "4eb1389a17b9a89286c0ea5e4d6c8bd3690143daa0421ee5441a10a635093339"
+    "tests/integration/test_recovery.py": "4eb1389a17b9a89286c0ea5e4d6c8bd3690143daa0421ee5441a10a635093339",
+    "docs/releases/README.md": "d8971eed71641ce3040d8c4bb76b4b086b3bf85b48491ad5dcfc98ff8b88ce1b",
+    "docs/releases/v0.1.5.md": "4c481763d26455455ed109e9d7b7625499e649dd26881bb3f0aa09189de06761"
   }
 }
