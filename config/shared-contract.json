@@ -1,6 +1,7 @@
 {
   "version": 1,
   "files": {
+    "scripts/check_dbt_package.py": "4acf5a1207ec0a8b8c78b70d0b6bd92d433970f850dd75f5517c9a92dfc6ffb4",
     "dbt/dbt_project.yml": "626d865080d0dfb0b2d400aa533000e81137955e586c14e2016d22bb812ca158",
     "dbt/profiles.yml": "39ecf35079e733172cd347b5374e4ca6ec3dd093c04a9e1307765117640207d2",
     "tests/fixtures/weather.json": "9b11cfb1c14929da256cf694a1638b8db92a32d3f7345d7d39ea3af96979f1fd",
@@ -27,7 +28,6 @@
     "tests/unit/test_package.py": "7c8cf45336899fa5de12e709825f84a8c2e211122b4cd0fd9e88d7bbf1f9336f",
     "src/travel_demo/archive.py": "d0639d3771724022af211cbb4db9cf68acfc956958a011cd8ed2707d58aa8a55",
     "src/travel_demo/locking.py": "981a440a0d4ae8daf94d6647dabde49d296838e7278c7f2b2a0cd36313c2be77",
-    "tests/unit/test_locking.py": "2728bc84a335348dcee07b75f5634064e6598b10e67c2ec2f139e3fd260e1323",
-    "scripts/check_dbt_package.py": "4acf5a1207ec0a8b8c78b70d0b6bd92d433970f850dd75f5517c9a92dfc6ffb4"
+    "tests/unit/test_locking.py": "2728bc84a335348dcee07b75f5634064e6598b10e67c2ec2f139e3fd260e1323"
   }
 }
