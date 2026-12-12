@@ -1,5 +1,9 @@
 # Demo ETLPlus dbt
 
+Models and SQL tests come from public `demo-dbt-travel` v0.1.5 through a
+commit-pinned Git package. `make install` downloads it explicitly; no sibling
+clone or GitHub token is required. See [shared dbt setup](docs/SHARED_DBT.md).
+
 Northeast airport weather exposure analytics for Boston (KBOS), JFK (KJFK), and
 Newark (KEWR). ETLPlus performs HTTP extraction/retries and record projection;
 Python validates and transactionally replaces a daily DuckDB partition; dbt builds
@@ -99,6 +103,4 @@ See [dependency policy and advisory checks](docs/DEPENDENCIES.md).
 The prepared [0.1.5 release](docs/releases/v0.1.5.md) awaits maintainer review;
 this record does not indicate a published release.
 
-Models and SQL tests come from public `demo-dbt-travel` v0.1.5 through a
-commit-pinned Git package. `make install` downloads it explicitly; no sibling
-clone or GitHub token is required. See [shared dbt setup](docs/SHARED_DBT.md).
+See [shared dbt ownership and setup](docs/SHARED_DBT.md).
