@@ -42,3 +42,11 @@ connection execute/fetch API, preserving the same row-count, replay, correction
 and recovery assertions. Do not downgrade the lock or weaken tests to hide an
 incompatible upgrade. Run `make check-pre-push` and fresh-clone bootstrap after
 dependency changes; review lock diffs and current audit results before release.
+
+## Shared dbt Source
+
+The shared SQL package is a separate immutable Git dependency on public
+demo-dbt-travel v0.1.5. The committed dbt lockfile and reviewed per-file SHA-256
+hashes are verified offline. Explicit setup resolves the Git package; ordinary
+checks reject metadata or installed-source drift without fetching or writing.
+See [shared dbt setup](SHARED_DBT.md) for the intentional update procedure.

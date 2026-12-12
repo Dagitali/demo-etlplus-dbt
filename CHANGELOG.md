@@ -4,6 +4,14 @@
 
 No additional changes recorded.
 
+## [0.2.0] - 2026-12-09
+
+- Consume the shared dbt package at a reviewed commit with verified source bytes.
+- Source public demo-dbt-travel v0.1.5 through a commit-pinned Git dependency.
+- Verify dependency locks and installed SQL hashes offline without mutation.
+- Keep setup explicit and CI independent of sibling credentials/clones.
+- Move Dagster-specific source mappings into its own integration layer.
+
 ## [0.1.6] - 2026-12-09
 
 - Correct stale Make adoption and Popo invocation guidance.

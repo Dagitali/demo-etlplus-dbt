@@ -1,0 +1,18 @@
+{
+  "repository": "https://github.com/Dagitali/demo-dbt-travel.git",
+  "revision": "e8aaaa1b13e1b6f54c65e890a96c2577401cd3a2",
+  "version": "0.1.5",
+  "lock_sha256": "ba3147b695656a3a28c51fea776a4c8682a1de908915e1ea151826735d5a855b",
+  "files": {
+    "LICENSE": "8e947e8be646e9f11adaea71ad88d42d98c47903c4f95e5598869366a3775b57",
+    "dbt_project.yml": "7d6a71c4f79e5466f30c9da387584dd4544ed437977546dbb13d5dc3bef991af",
+    "models/fct_weather_risk.sql": "c270706b7fd41dbccb4b7a06ff4c99f600f73c05015a9c2c7e775360eb028709",
+    "models/mart_airport_day.sql": "044de7f83ebbb0505f7041153be5aff1985dc0815b1b59d990973a1e7e4b2d47",
+    "models/schema.yml": "a32c334231c014a5844cd5f68775c249ed3fc0316a00f7974968c26924d2845e",
+    "models/stg_weather.sql": "ce85d70d95d48a2e617d16953c316c488a278bcc4f61183a65d39be739f0ec8c",
+    "tests/mart_grain.sql": "265172cc3aaa1b3fe5635b3557caea80b4a5956a411de05848632ada878f188f",
+    "tests/partition_coverage.sql": "5088ff204858149bafae22b32fa39dcd6d852907df2caccfeb0126ff6cf13f9f",
+    "tests/raw_reconciliation.sql": "95198916d34695840a89722b3cd32d04ee26becd2ec0f0c06012b9e817d7b78c",
+    "tests/valid_metrics.sql": "d8f78a6116063016a763f0c9823f55914f280a1eb404e35aa929cbc51c8c13cd"
+  }
+}
