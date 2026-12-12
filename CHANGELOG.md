@@ -6,6 +6,8 @@ No additional changes recorded.
 
 ## [0.2.0] - 2026-12-09
 
+- Serialize warehouse operations across CLI and schedulers with bounded waits.
+- Stage immutable snapshots and publish raw/dbt under one reentrant writer lock.
 - Consume the shared dbt package at a reviewed commit with verified source bytes.
 - Source public demo-dbt-travel v0.1.5 through a commit-pinned Git dependency.
 - Verify dependency locks and installed SQL hashes offline without mutation.

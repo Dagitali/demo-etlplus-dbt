@@ -19,15 +19,24 @@ Quality: unit/range/station/time contracts before load, PK uniqueness, explicit 
 measures, per-date airport coverage, mart grain and metric bounds, full raw/fact reconciliation.
 No minimum observation cadence is enforced: coverage is a presence check, not proof of
 24-hour completeness. Monitor observation counts and missingness before real decisions.
-Raw archive replay loader is not implemented; archives are retained for forensic recovery.
+Captured manifests can now be validated and restored internally; the public replay CLI follows in the next feature PR.
 
 ## Operational Boundaries
 
-Local warehouse uses one writer; serialize whole ingest+dbt runs. The ETLPlus CLI runs partitions sequentially. Neither a multi-user service nor
-warehouse locking across arbitrary CLI invocations is provided. Production: separate
-object storage, transactional warehouse, source SLAs, secrets management, structured
-monitoring, schema evolution and atomic mart publication. Date ranges are bounded
-at 31 days by CLI. Future dates and unavailable source history fail coverage.
+POSIX advisory locks serialize complete ingest/build operations across all
+cooperating local CLI and orchestrator entry points. The lock is warehouse-scoped,
+reentrant in one thread and released by the kernel on process exit. Set
+TRAVEL_LOCK_TIMEOUT to a finite nonnegative number of seconds (default 30).
+Linux/macOS local filesystems are supported; Windows, distributed workers without
+a shared local filesystem, network lock semantics and non-cooperating writers
+are outside this demo's contract. Lock files remain in place to preserve inode
+identity. Raw and dbt transactions are still separate; dbt failure requires a
+retry, not an automatic claim of atomic publication.
+
+Schedulers stage immutable snapshots without opening DuckDB, then hold one lock
+across snapshot validation, raw replacement and the complete dbt invocation.
+Retries republish the captured input without another network request. Different
+warehouses use independent locks; CLI build targets use unique artifact paths.
 
 ## Five-Minute Interview Story
 
