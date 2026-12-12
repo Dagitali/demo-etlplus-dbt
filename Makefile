@@ -61,7 +61,7 @@ INTEGRATION_TEST_PATH ?= tests/integration
 PYTHON_FORMAT_PATHS ?= .
 TRAVEL_DEMO ?= $(PYTHON) -m travel_demo.pipeline
 
-DBT_INSTALL_COMMAND ?= "$(VENV_PYTHON)" scripts/install_dbt_package.py
+DBT_INSTALL_COMMAND ?= $(PYTHON) scripts/check_dbt_package.py --metadata-only && "$(PYTHON_TOOL_BIN)/dbt" deps --project-dir dbt && $(PYTHON) scripts/check_dbt_package.py
 
 ### Installation ###
 
@@ -113,11 +113,11 @@ supply-chain: ## Validate locked dependency origins and artifact hashes offline
 
 .PHONY: dbt-deps
 dbt-deps: ## Install the verified shared dbt package explicitly
-	$(PYTHON) scripts/install_dbt_package.py
+	$(DBT_INSTALL_COMMAND)
 
 .PHONY: dbt-package-check
 dbt-package-check: ## Verify installed dbt package bytes without mutation
-	$(PYTHON) scripts/install_dbt_package.py --check
+	$(PYTHON) scripts/check_dbt_package.py
 
 ##@ Documentation
 

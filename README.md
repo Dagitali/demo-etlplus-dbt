@@ -99,6 +99,8 @@ See [dependency policy and advisory checks](docs/DEPENDENCIES.md).
 See [release records](docs/releases/README.md) for historical preparation and
 current candidate scope. Candidate records do not authorize publication.
 
-See [shared dbt ownership and setup](docs/SHARED_DBT.md).
+Models and SQL tests come from public `demo-dbt-travel` v0.1.5 through a
+commit-pinned Git package. `make install` downloads it explicitly; no sibling
+clone or GitHub token is required. See [shared dbt setup](docs/SHARED_DBT.md).
 
 See [offline archive replay and writer locking](docs/REPLAY.md).

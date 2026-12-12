@@ -1,5 +1,32 @@
 # Local Verification — 2026-12-02
 
+## Shared dbt Git Package Verification
+
+On 2026-12-11, all three consumers passed their offline quality gates and actual
+fixture smoke pipelines against public demo-dbt-travel v0.1.5 at commit
+`e8aaaa1b13e1b6f54c65e890a96c2577401cd3a2`.
+
+| Feature Stage | Airflow Tests | Dagster Tests | ETLPlus Tests |
+| --- | --- | --- | --- |
+| Shared Package Integration | 84 | 84 | 90 |
+| Writer Locking | 88 | 88 | 94 |
+| Archive Replay | 106 | 106 | 112 |
+
+Anonymous Git installation succeeded with credentials disabled. The extraction
+stage also passed default and alternate clean-clone environments, full gates,
+all-file hooks, ordinary commits and metadata/lock immutability checks. All
+consumers use identical package declarations, locks and reviewed source hashes.
+Regressions cover pin/lock drift, altered source, symlinks, unexpected macros,
+ignore files, incremental corrections/deletions, writer locking and replay.
+
+These are local execution results. Hosted CI and dependency audit results belong
+to each feature PR and must be reviewed separately before integration or release.
+Earlier snapshots below describe their execution date, including the old bundle
+transport; current setup and ownership are in [shared dbt setup](SHARED_DBT.md).
+
+
+## Historical Execution Snapshots
+
 This file contains dated execution snapshots. Earlier test counts and branch
 references are historical; use [publication policy](PUBLICATION.md) for current
 commands and review routing.

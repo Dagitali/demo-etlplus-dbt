@@ -11,7 +11,9 @@ No additional changes recorded.
 - Serialize warehouse operations across CLI and schedulers with bounded waits.
 - Stage immutable snapshots and publish raw/dbt under one reentrant writer lock.
 - Consume the shared dbt package at a reviewed commit with verified source bytes.
-- Keep setup explicit and private CI independent of sibling credentials/clones.
+- Source public demo-dbt-travel v0.1.5 through a commit-pinned Git dependency.
+- Verify dependency locks and installed SQL hashes offline without mutation.
+- Keep setup explicit and CI independent of sibling credentials/clones.
 - Move Dagster-specific source mappings into its own integration layer.
 
 ## [0.1.6] - 2026-12-09
