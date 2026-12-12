@@ -45,6 +45,8 @@ dependency changes; review lock diffs and current audit results before release.
 
 ## Shared dbt Source
 
-The shared model bundle has a separate immutable Git revision and SHA-256 pin.
-See [shared dbt setup](SHARED_DBT.md). Its install check rejects digest drift,
-unsafe archive paths and links; package SQL is checked after explicit setup.
+The shared SQL package is a separate immutable Git dependency on public
+demo-dbt-travel v0.1.5. The committed dbt lockfile and reviewed per-file SHA-256
+hashes are verified offline. Explicit setup resolves the Git package; ordinary
+checks reject metadata or installed-source drift without fetching or writing.
+See [shared dbt setup](SHARED_DBT.md) for the intentional update procedure.

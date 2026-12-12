@@ -24,7 +24,7 @@ jobs:
       - run: uv sync --locked
       - name: Expose locked tools
         run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
-      - name: Install Pinned Shared dbt Source
+      - name: Install and Verify Pinned Git dbt Package
         run: make dbt-deps
       - id: popo
         run: make guardrails

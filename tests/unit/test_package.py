@@ -1,54 +1,114 @@
-"""Reject modified source bundles and unsafe dbt package members."""
+"""Reject dependency pin drift and altered installed source offline."""
 
-import hashlib
 import importlib.util
-import io
 import json
-import tarfile
+import shutil
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = importlib.util.spec_from_file_location(
-    'package_install', ROOT / 'scripts/install_dbt_package.py'
+    'package_check', ROOT / 'scripts/check_dbt_package.py'
 )
 assert SPEC and SPEC.loader
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 
 
+@pytest.fixture
+def package(tmp_path):
+    for name in ('config/dbt-package.json', 'dbt/packages.yml', 'dbt/package-lock.yml'):
+        target = tmp_path / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / name, target)
+    shutil.copytree(
+        ROOT / 'dbt/dbt_packages/travel_analytics',
+        tmp_path / 'dbt/dbt_packages/travel_analytics',
+        ignore=shutil.ignore_patterns('.git', '.venv', '__pycache__'),
+    )
+    return tmp_path
+
+
 def test_real_package_is_neutral_and_pinned():
-    files = MODULE.package_files(ROOT)
-    assert 'models/fct_weather_risk.sql' in files
-    assert b'dagster:' not in files['models/schema.yml']
+    MODULE.verify(ROOT)
+    project = ROOT / 'dbt/dbt_packages/travel_analytics'
+    assert b'dagster:' not in (project / 'models/schema.yml').read_bytes()
+    assert not (ROOT / 'dbt/models').exists()
+    assert not (ROOT / 'dbt/tests').exists()
 
 
-@pytest.mark.parametrize('attack', ['digest', 'revision', 'path', 'symlink'])
-def test_modified_and_unsafe_packages_fail(tmp_path, attack):
-    (tmp_path / 'config').mkdir()
-    (tmp_path / 'dbt').mkdir()
-    pin = json.loads((ROOT / 'config/dbt-package.json').read_text())
-    content = (ROOT / 'dbt/travel-analytics.tar.gz').read_bytes()
-    if attack in ('path', 'symlink'):
-        stream = io.BytesIO()
-        with tarfile.open(fileobj=stream, mode='w:gz') as archive:
-            member = tarfile.TarInfo(
-                'travel_analytics/../escape'
-                if attack == 'path'
-                else 'travel_analytics/link'
-            )
-            if attack == 'symlink':
-                member.type = tarfile.SYMTYPE
-                member.linkname = '/tmp/escape'
-            archive.addfile(member)
-        content = stream.getvalue()
-        pin['sha256'] = hashlib.sha256(content).hexdigest()
-    if attack == 'digest':
-        content += b'tampered'
-    if attack == 'revision':
+def test_verification_never_writes(package):
+    before = {p: p.read_bytes() for p in package.rglob('*') if p.is_file()}
+    MODULE.verify(package)
+    assert {p: p.read_bytes() for p in package.rglob('*') if p.is_file()} == before
+
+
+@pytest.mark.parametrize(
+    'attack',
+    [
+        'repository',
+        'revision',
+        'declaration',
+        'lock',
+        'lock_hash',
+        'hash_path',
+        'source',
+        'missing',
+        'extra',
+        'macro',
+        'ignore',
+        'symlink',
+        'destination_link',
+        'version',
+    ],
+)
+def test_metadata_and_source_drift_fail(package, attack):
+    pin_path = package / 'config/dbt-package.json'
+    pin = json.loads(pin_path.read_text())
+    source = package / 'dbt/dbt_packages/travel_analytics'
+    sql = source / 'models/fct_weather_risk.sql'
+    if attack == 'repository':
+        pin['repository'] = 'https://example.com/unreviewed.git'
+    elif attack == 'revision':
         pin['revision'] = 'main'
-    (tmp_path / 'dbt/travel-analytics.tar.gz').write_bytes(content)
-    (tmp_path / 'config/dbt-package.json').write_text(json.dumps(pin))
+    elif attack == 'declaration':
+        (package / 'dbt/packages.yml').write_text('packages: []\n')
+    elif attack == 'lock':
+        path = package / 'dbt/package-lock.yml'
+        path.write_text(path.read_text().replace(pin['revision'], '0' * 40))
+    elif attack == 'lock_hash':
+        with (package / 'dbt/package-lock.yml').open('a') as stream:
+            stream.write('# changed\n')
+    elif attack == 'hash_path':
+        pin['files']['models/../../escape'] = '0' * 64
+    elif attack == 'source':
+        sql.write_text('select 1\n')
+    elif attack == 'missing':
+        sql.unlink()
+    elif attack == 'extra':
+        (source / 'models/unreviewed.sql').write_text('select 1\n')
+    elif attack == 'macro':
+        (source / 'macros').mkdir()
+        (source / 'macros/unreviewed.sql').write_text('select 1\n')
+    elif attack == 'ignore':
+        (source / '.dbtignore').write_text('models/*\n')
+    elif attack == 'symlink':
+        sql.unlink()
+        sql.symlink_to(source / 'models/stg_weather.sql')
+    elif attack == 'destination_link':
+        renamed = source.with_name('other')
+        source.rename(renamed)
+        source.symlink_to(renamed, target_is_directory=True)
+    elif attack == 'version':
+        pin['version'] = '0.0.0'
+    pin_path.write_text(json.dumps(pin))
     with pytest.raises(ValueError):
-        MODULE.package_files(tmp_path)
+        MODULE.verify(package)
+
+
+def test_preflight_needs_no_installed_package(package):
+    shutil.rmtree(package / 'dbt/dbt_packages')
+    MODULE.verify(package, metadata_only=True)
+    with pytest.raises(ValueError, match='make dbt-deps'):
+        MODULE.verify(package)
