@@ -1,4 +1,5 @@
 packages:
-  - local: vendor/travel_analytics
+  - git: https://github.com/Dagitali/demo-dbt-travel.git
     name: travel_analytics
-sha1_hash: 7cfe64ffb64ac1eee2ff9615a6eb5979191b1dbf
+    revision: e8aaaa1b13e1b6f54c65e890a96c2577401cd3a2
+sha1_hash: 9cdb7ebae0a8db384e1a9bae6e35fcfb0d98f52b

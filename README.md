@@ -99,4 +99,6 @@ See [dependency policy and advisory checks](docs/DEPENDENCIES.md).
 The prepared [0.1.5 release](docs/releases/v0.1.5.md) awaits maintainer review;
 this record does not indicate a published release.
 
-See [shared dbt ownership and setup](docs/SHARED_DBT.md).
+Models and SQL tests come from public `demo-dbt-travel` v0.1.5 through a
+commit-pinned Git package. `make install` downloads it explicitly; no sibling
+clone or GitHub token is required. See [shared dbt setup](docs/SHARED_DBT.md).

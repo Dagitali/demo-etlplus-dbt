@@ -163,3 +163,14 @@ Fresh-clone/bootstrap and hosted results belong to the associated feature PR;
 this local record alone does not establish those results. The dedicated audit
 workflow fails on advisory findings or lookup errors and retains JSON evidence.
 No visibility, rule, tag, deployment or release publication was changed.
+
+## Shared dbt Git Package Verification
+
+On 2026-12-11, the writer-locking feature branch passed `make check`
+(94 tests) and the actual `make smoke` fixture pipeline against
+demo-dbt-travel v0.1.5 at commit
+`e8aaaa1b13e1b6f54c65e890a96c2577401cd3a2`.
+The same package declaration, lock and source hashes are used by all demos.
+Process/thread/fork exclusion and incremental correction/deletion tests pass.
+Default and alternate clean-clone setup and hooks passed on the extraction
+stage; hosted checks independently validate each updated branch.

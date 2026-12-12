@@ -1,7 +1,7 @@
 # Contributing
 
 Use Python 3.13 and uv. This is a source-checkout demo, not a supported wheel.
-Run `uv sync --locked`, `make lint`, and `make test` from the repository root.
+Run `make install`, `make lint`, and `make test` from the repository root.
 Use synthetic fixtures for offline work; live API access is an explicit opt-in.
 Never commit warehouse files, raw responses, credentials, environments, or logs.
 
@@ -31,7 +31,7 @@ See [architecture](docs/ARCHITECTURE.md) and [sources](docs/SOURCES.md).
 
 ## Local Guardrails
 
-Run `uv sync --locked`, then `make hooks` to opt into hooks.
+Run `make install`, then `make hooks` to opt into hooks.
 `make check` runs lint, format, strict core typing, Popo and offline tests.
 `make format` intentionally rewrites Python; checks never intentionally rewrite it.
 `make self-check` uses pinned Popo from the local virtual environment, not a sibling
@@ -50,7 +50,7 @@ headings. Keep local links and heading anchors valid after documentation edits.
 
 ## Fresh-Clone and Hook Validation
 
-Run `uv sync --locked` followed by `make hooks`. The installer adds the clone's
+Run `make install` followed by `make hooks`. The installer adds the clone's
 locked tool directory to each generated hook's PATH. Ordinary Git commits then
 work without activating the virtual environment. Reinstall hooks if you move
 the clone. The generated files live under Git metadata and are not committed.
