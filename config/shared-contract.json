@@ -1,7 +1,6 @@
 {
   "version": 1,
   "files": {
-    "scripts/check_dbt_package.py": "4acf5a1207ec0a8b8c78b70d0b6bd92d433970f850dd75f5517c9a92dfc6ffb4",
     "dbt/dbt_project.yml": "626d865080d0dfb0b2d400aa533000e81137955e586c14e2016d22bb812ca158",
     "dbt/profiles.yml": "39ecf35079e733172cd347b5374e4ca6ec3dd093c04a9e1307765117640207d2",
     "tests/fixtures/weather.json": "9b11cfb1c14929da256cf694a1638b8db92a32d3f7345d7d39ea3af96979f1fd",
@@ -25,6 +24,7 @@
     "config/dbt-package.json": "d78c6c93b3b99f20d2b48663f4f307109d54d3578f0451b455d7bfb8209b4c29",
     "docs/SHARED_DBT.md": "932a29efe48f1331fb25025eac46432d62ccb1c4db097adad75aa68e6e9a9cad",
     "dbt/package-lock.yml": "ba3147b695656a3a28c51fea776a4c8682a1de908915e1ea151826735d5a855b",
-    "tests/unit/test_package.py": "7c8cf45336899fa5de12e709825f84a8c2e211122b4cd0fd9e88d7bbf1f9336f"
+    "tests/unit/test_package.py": "7c8cf45336899fa5de12e709825f84a8c2e211122b4cd0fd9e88d7bbf1f9336f",
+    "scripts/check_dbt_package.py": "4acf5a1207ec0a8b8c78b70d0b6bd92d433970f850dd75f5517c9a92dfc6ffb4"
   }
 }
