@@ -45,6 +45,7 @@ class LoadResult(TypedDict):
     rows: int
     source_mode: str
     manifest: NotRequired[str]
+    replayed: NotRequired[bool]
 
 
 def parse_features(value: object) -> list[Feature]:

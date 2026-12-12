@@ -281,13 +281,15 @@ def stage(day: str, fixture: bool = False) -> Path:
     )
 
 
-def restore(manifest: Path) -> LoadResult:
+def restore(manifest: Path, *, replayed: bool = False) -> LoadResult:
     """Validate and load one captured partition under the writer lock.
 
     Parameters
     ----------
     manifest : Path
         Capture manifest with original source mode and station checksums.
+    replayed : bool, optional
+        Mark an explicit archive replay in the append-only audit.
 
     Returns
     -------
@@ -321,6 +323,10 @@ def restore(manifest: Path) -> LoadResult:
                 'ALTER TABLE raw.ingestion_runs '
                 'ADD COLUMN IF NOT EXISTS manifest VARCHAR'
             )
+            con.execute(
+                'ALTER TABLE raw.ingestion_runs '
+                'ADD COLUMN IF NOT EXISTS replayed BOOLEAN DEFAULT false'
+            )
             con.execute('BEGIN TRANSACTION')
             try:
                 con.execute('DELETE FROM raw.weather WHERE observation_date = ?', [day])
@@ -332,8 +338,8 @@ def restore(manifest: Path) -> LoadResult:
                 con.execute(
                     """INSERT INTO raw.ingestion_runs
                     (partition_date, completed_at, row_count, source_mode,
-                     snapshots, manifest)
-                    VALUES (?, ?, ?, ?, ?, ?)""",
+                     snapshots, manifest, replayed)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)""",
                     [
                         day,
                         now,
@@ -341,6 +347,7 @@ def restore(manifest: Path) -> LoadResult:
                         mode,
                         json.dumps(snapshots),
                         str(manifest.resolve()),
+                        replayed,
                     ],
                 )
                 con.execute('COMMIT')
@@ -352,6 +359,7 @@ def restore(manifest: Path) -> LoadResult:
             'rows': len(rows),
             'source_mode': mode,
             'manifest': str(manifest.resolve()),
+            'replayed': replayed,
         }
         print(json.dumps(result))
         return result
@@ -381,13 +389,15 @@ def ingest(day: str, fixture: bool = False) -> LoadResult:
         return restore(stage(day, fixture))
 
 
-def publish(manifest: Path) -> LoadResult:
+def publish(manifest: Path, *, replayed: bool = False) -> LoadResult:
     """Hold the writer lock across captured raw replacement and dbt build.
 
     Parameters
     ----------
     manifest : Path
         Previously validated capture, revalidated before any database mutation.
+    replayed : bool, optional
+        Mark an explicit archive replay while preserving original source mode.
 
     Returns
     -------
@@ -402,7 +412,7 @@ def publish(manifest: Path) -> LoadResult:
         If dbt fails after the raw transaction commits.
     """
     with writer_lock(warehouse()):
-        result = restore(manifest)
+        result = restore(manifest, replayed=replayed)
         dbt('build', result['day'])
         return result
 
@@ -455,6 +465,63 @@ def dbt(command: str, day: str) -> None:
         )
 
 
+def recorded_capture(day: str) -> Path:
+    """Export the latest successful local audit, including legacy archives.
+
+    Parameters
+    ----------
+    day : str
+        ISO UTC partition selecting the latest successful raw audit.
+
+    Returns
+    -------
+    Path
+        Validated portable manifest using the existing station snapshot files.
+
+    Raises
+    ------
+    ValueError, OSError, TimeoutError, duckdb.Error
+        If the audit, source files, provenance or checksums are unavailable.
+    """
+    day_bounds(day)
+    with writer_lock(warehouse()):
+        with duckdb.connect(str(warehouse()), read_only=True) as con:
+            row = con.execute(
+                'select source_mode, snapshots from raw.ingestion_runs '
+                'where partition_date = ? '
+                'order by completed_at desc, rowid desc limit 1',
+                [day],
+            ).fetchone()
+        if row is None:
+            raise ValueError('No successful archived ingestion for this date')
+        entries = json.loads(row[1])
+        if not isinstance(entries, list) or any(
+            not isinstance(item, dict) for item in entries
+        ):
+            raise ValueError('Invalid archived audit metadata')
+        snapshots = [
+            {
+                'station': item['station'],
+                'sha256': item['sha256'],
+                'path': Path(item['path']).name,
+            }
+            for item in entries
+        ]
+        manifest = ROOT / 'data/raw' / day / f'capture-legacy-{uuid4().hex}.json'
+        manifest.write_text(
+            json.dumps(
+                {
+                    'version': 1,
+                    'day': day,
+                    'source_mode': row[0],
+                    'snapshots': snapshots,
+                }
+            )
+        )
+        archive.read(manifest)
+        return manifest.resolve()
+
+
 def main() -> None:
     """Execute the sequential command-line ingestion and dbt workflow.
 
@@ -469,25 +536,53 @@ def main() -> None:
     """
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        'command', choices=['ingest', 'build', 'run', 'backfill', 'parse']
+        'command',
+        choices=['ingest', 'build', 'run', 'backfill', 'parse', 'stage', 'replay'],
     )
-    parser.add_argument(
-        '--date', default=(datetime.now(UTC).date() - timedelta(days=1)).isoformat()
-    )
+    parser.add_argument('--date', default=None)
     parser.add_argument('--end', help='Inclusive end for backfill')
     parser.add_argument(
         '--fixture', action='store_true', help='Synthetic weather, 2026-11-28/29 only'
     )
+    parser.add_argument(
+        '--manifest', type=Path, help='Portable capture manifest for replay'
+    )
+    parser.add_argument(
+        '--raw-only', action='store_true', help='Replay raw data without building dbt'
+    )
     args = parser.parse_args()
+    if args.command == 'replay':
+        if args.fixture or args.end or bool(args.manifest) == bool(args.date):
+            parser.error('Replay needs --manifest or --date, without --fixture/--end')
+        if args.date:
+            try:
+                date.fromisoformat(args.date)
+            except ValueError:
+                parser.error('Replay date must use YYYY-MM-DD')
+        with writer_lock(warehouse()):
+            manifest = args.manifest or recorded_capture(args.date)
+            if args.raw_only:
+                restore(manifest, replayed=True)
+            else:
+                publish(manifest, replayed=True)
+        return
+    if args.manifest or args.raw_only:
+        parser.error('--manifest and --raw-only apply only to replay')
     try:
-        start = date.fromisoformat(args.date)
-        end = date.fromisoformat(args.end or args.date)
+        start = date.fromisoformat(
+            args.date or (datetime.now(UTC).date() - timedelta(days=1)).isoformat()
+        )
+        end = date.fromisoformat(args.end or start.isoformat())
     except ValueError:
         parser.error('Dates must use valid YYYY-MM-DD calendar values')
     if args.end and args.command != 'backfill':
         parser.error('--end is only supported for backfill')
     if end < start or (end - start).days > 30:
         parser.error('Backfill must span 1–31 days')
+    args.date = start.isoformat()
+    if args.command == 'stage':
+        print(json.dumps({'manifest': str(stage(args.date, args.fixture))}))
+        return
     if args.command == 'parse':
         dbt('parse', args.date)
         return

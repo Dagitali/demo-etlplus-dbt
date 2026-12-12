@@ -40,6 +40,7 @@ HELP_TARGET_WIDTH ?= 22
 PROJECT_TOOLS_MODULE ?= popo
 SELF_CHECK_COMMAND ?= $(PROJECT_TOOLS_COMMAND) check-all --profile guardrails
 PRE_COMMIT_CHECK_TARGETS ?= lock-check supply-chain dbt-package-check lint self-check docs-check
+REPLAY_MANIFEST ?=
 DEMO_DATE ?= 2026-11-29
 BACKFILL_START ?= 2026-11-28
 BACKFILL_END ?= 2026-11-29
@@ -155,4 +156,12 @@ backfill: ## Build the configured inclusive range of synthetic fixture dates
 .PHONY: smoke
 smoke: ## Execute the project's actual fixture pipeline
 	$(PYTHON) scripts/smoke_pipeline.py
+.PHONY: stage
+stage: ## Capture one synthetic partition without warehouse writes
+	$(TRAVEL_DEMO) stage --date "$(DEMO_DATE)" --fixture
+
+.PHONY: replay
+replay: ## Replay a verified manifest (REPLAY_MANIFEST=/absolute/path)
+	@test -n "$(strip $(REPLAY_MANIFEST))" || (echo "REPLAY_MANIFEST is required" >&2; exit 2)
+	$(TRAVEL_DEMO) replay --manifest "$(REPLAY_MANIFEST)"
 # !SECTION

@@ -190,3 +190,25 @@ Fresh-clone/bootstrap and hosted results belong to the associated feature PR;
 this local record alone does not establish those results. The dedicated audit
 workflow fails on advisory findings or lookup errors and retains JSON evidence.
 No visibility, rule, tag, deployment or release publication was changed.
+
+## Shared dbt, Locking and Replay — 2026-12-09
+
+The feature sequence follows the pending 0.1.6 documentation PR. Local
+`make check-pre-push` passed 101 tests, strict core types, NumPy source policy,
+lint/format, headings, package integrity, parity and the actual fixture pipeline.
+The fact relation is explicitly verified to remain an incremental table after
+package extraction. Synthetic outputs retain 24 facts and six airport-day rows
+across two dates; correction/deletion tests retain their existing assertions.
+
+New regressions cover package commit/digest/path/link tampering, process/thread/
+fork exclusion, timeout and crash release, complete CLI operation ordering,
+portable replay, missing/corrupt archives, legacy audits and raw-only recovery.
+Real dbt replay preserves another date and completes the same 13 SQL tests.
+No source HTTP client is used during replay. Locking supports cooperating local
+Linux/macOS processes, not distributed or non-cooperating writers. Checksums
+verify bytes, not external authorship of a supplied manifest.
+
+Fresh-clone and hosted results are recorded in the feature PRs. All changes
+remain candidates for review into develop; no merge, tag or publication follows
+from these local results. The shared bundle pins its exact review commit;
+review the upstream shared-package PR before its consumers.
