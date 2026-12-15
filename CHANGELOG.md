@@ -16,6 +16,7 @@ Maintainer Notes
 Use the [reading guide] to interpret release records, preparation history and evidence boundaries.
 
 - [Unreleased](#unreleased)
+- [\[0.2.1\] - 2026-12-15](#021---2026-12-15)
 - [\[0.2.0\] - 2026-12-15](#020---2026-12-15)
 - [\[0.1.6\] - 2026-12-09](#016---2026-12-09)
 - [\[0.1.5\] - 2026-12-09](#015---2026-12-09)
@@ -27,6 +28,14 @@ Use the [reading guide] to interpret release records, preparation history and ev
 ## Unreleased
 
 No changes recorded.
+
+## [0.2.1] - 2026-12-15
+
+- Correct the recorded release-index checksum after Markdown line wrapping, restoring the shared
+  contract parity gate without weakening byte-integrity checks.
+- Align Python distribution metadata, the local lock entry and the dbt consumer wrapper at 0.2.1.
+- Add patch-specific upgrade, rollback and validation records; retain runtime behavior, dependency
+  selections and the independently versioned demo-dbt-travel 0.1.5 package.
 
 ## [0.2.0] - 2026-12-15
 
