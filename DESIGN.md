@@ -28,7 +28,7 @@ preserve when changing or reusing those components.
 Keep acquisition, validation, local storage, shared transformations and orchestration separately
 owned.  Provide deterministic fixture examples alongside explicit live acquisition, with incremental
 partition replacement, append-only successful-load evidence and recoverable processing.  Shared SQL
-has an immutable external owner; consumers retain ingestion and scheduler integration.
+has an immutable external owner; consumers retain ingestion and execution integration.
 
 The application is a source-checkout reference implementation.  It does not establish a production
 travel service, a flight-delay prediction, distributed storage or a configurable source-plugin
@@ -48,9 +48,9 @@ provenance and cooperating-writer limits explicit when changing this boundary.
 ## Configuration Strategy
 
 The [configuration reference] identifies existing CLI, environment, Make and adapter settings.
-Runtime overrides do not change the committed station contract, schema or schedule.  Add a new
-setting only with an implementation and compatibility review; do not imply a general configuration
-mechanism or source adapter simply by documenting a variable.
+Runtime overrides select documented settings within the committed data and execution contracts.  Add
+a new setting only with an implementation and compatibility review; do not imply a general
+configuration mechanism or source adapter simply by documenting a variable.
 
 Dependency installation and generated SQL acquisition are explicit setup operations.  Ordinary
 validation uses the selected installed tools and verifies recorded hashes without synchronization.
@@ -73,7 +73,7 @@ tradeoff, selected scope and evidence.  Keep current decisions distinct from sup
 and version-specific history.  Reuse [learnings] for diagnosed patterns while retaining private
 incident evidence in appropriate storage.
 
-Preserve intentional differences between scheduler adapters.  A common contract does not require
+Preserve intentional differences between execution adapters.  A common contract does not require
 identical framework wrappers or unsupported features.  Follow the [release policy] for candidate
 classification and separately authorized integration, tagging and publication.
 

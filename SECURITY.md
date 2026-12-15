@@ -39,10 +39,10 @@ the agreed private channel.
 
 ## Security Model
 
-This source-checkout application executes Python, orchestrator code and an external dbt package, and
-writes local warehouse and archive files.  The [architecture] explains component ownership and
-recovery boundaries.  Only explicit live-source operations require travel/weather API access;
-dependency setup and advisory checks have separate network requirements.
+This source-checkout application executes Python, ETLPlus client/transform code and an external dbt
+package, and writes local warehouse and archive files.  The [architecture] explains component
+ownership and recovery boundaries.  Only explicit live-source operations require travel/weather API
+access; dependency setup and advisory checks have separate network requirements.
 
 Pinned dependency origins, artifact hashes, immutable dbt source selection and advisory checks
 provide evidence rather than a security certification.  Read-only quality checks do not provide an
