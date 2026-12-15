@@ -1,7 +1,7 @@
 {
   "version": 1,
   "files": {
-    "dbt/dbt_project.yml": "626d865080d0dfb0b2d400aa533000e81137955e586c14e2016d22bb812ca158",
+    "dbt/dbt_project.yml": "a0f0d79154e95bcb2f6c7f045431bfa8d95a8df925ae7be7cf9988636e460155",
     "dbt/profiles.yml": "39ecf35079e733172cd347b5374e4ca6ec3dd093c04a9e1307765117640207d2",
     "tests/fixtures/weather.json": "9b11cfb1c14929da256cf694a1638b8db92a32d3f7345d7d39ea3af96979f1fd",
     "src/travel_demo/archive.py": "d0639d3771724022af211cbb4db9cf68acfc956958a011cd8ed2707d58aa8a55",
@@ -24,7 +24,7 @@
     "docs/DEPENDENCIES.md": "1c48616548f9cdabbf15bfc9eb7073ad544094cc2da8cece1423f313e96a2544",
     "tests/integration/test_dbt.py": "637327f8c438145e69737c56f84580c1a27730efaf69ca313aedee98f0f00717",
     "tests/integration/test_recovery.py": "4eb1389a17b9a89286c0ea5e4d6c8bd3690143daa0421ee5441a10a635093339",
-    "docs/releases/README.md": "4fe7a381b849f92ca491555ebd40494bbbbad6c2b3146cd8a1d1667395fb70df",
+    "docs/releases/README.md": "a8971de5029dc6244e364718da66b004dd646323694068b6cb9f55c0089aa1d7",
     "docs/releases/v0.1.5.md": "baf52831780aa58926c59f7fa2972c392b9be209526c27b64e2ce7ccee7c3991",
     "dbt/packages.yml": "3988c4d1b6451f3b8982b7d7a395c21ac6eb4f885fff9ed1b2d6e86f6c844df2",
     "config/dbt-package.json": "d78c6c93b3b99f20d2b48663f4f307109d54d3578f0451b455d7bfb8209b4c29",
