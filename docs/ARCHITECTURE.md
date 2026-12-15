@@ -4,7 +4,7 @@ demo-etlplus-dbt/docs
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-Maintained project guidance and reference navigation.
+Scenario Architecture and Interview Walkthrough.
 
 Maintainer Notes
 - Verify claims against executable sources and preserve historical evidence.
@@ -13,7 +13,7 @@ Maintainer Notes
 
 # Scenario Architecture and Interview Walkthrough
 
-See [architecture] for reusable component ownership.
+See [architecture] for the reusable layer boundaries.
 
 `NWS / synthetic fixture -> immutable content-addressed JSON -> validated raw.weather`
 `-> dbt stg_weather -> incremental fct_weather_risk -> mart_airport_day`
@@ -37,6 +37,7 @@ public replay CLI, portable manifests and raw-only recovery.
 
 - [Operational Boundaries](#operational-boundaries)
 - [Five-Minute Interview Story](#five-minute-interview-story)
+- [Current Dagitali Reuse](#current-dagitali-reuse)
 - [Shared Transformations](#shared-transformations)
 
 ## Operational Boundaries
@@ -63,15 +64,20 @@ application does not start a persistent scheduler.
 5. Show ETLPlus client/retry configuration, dbt lineage and partition semantics.
 6. Discuss single-writer local tradeoff and moving dbt SQL to an enterprise warehouse.
 
+## Current Dagitali Reuse
 
-See [integration] for current ETLPlus and Popo reuse decisions.
+See [integration] for current ETLPlus and Popo reuse decisions.  Use the [Make guide] for adopted
+rule provenance and reviewed customizations, and [shared dbt setup] for external SQL ownership.
+Current dependency selections belong in committed metadata; inspection revisions remain historical
+context.  Each consumer verifies its fixture and data contracts in its own checkout.
 
 ## Shared Transformations
 
-Models and SQL tests now come from the pinned [shared package].  The consumer owns its profile and
+Models and SQL tests now come from the pinned [shared dbt setup].  The consumer owns its profile and
 orchestration rather than editable SQL copies.
 
+[Make guide]: ../.make/README.md
 [architecture]: ../ARCHITECTURE.md
 [integration]: INTEGRATION.md
 [archive replay]: REPLAY.md
-[shared package]: SHARED_DBT.md
+[shared dbt setup]: SHARED_DBT.md
