@@ -158,31 +158,45 @@ candidate review.  Automated contributors follow the [agent instructions].
 
 ### User Documentation
 
-- [Documentation index]: Maintained guides and local validation.
-- [Configuration reference]: Environment settings, flags and path resolution.
-- [Architecture] and [Design]: Components, interfaces and compatibility constraints.
+- [Documentation index]: Maintained guides, scope and documentation validation.
+- [Configuration reference]: Environment settings, command flags and path rules.
+- [Architecture] and [Design]: Component ownership, interfaces and compatibility tradeoffs.
 - [ETLPlus integration]: Published client/transform behavior and media compatibility.
-- [scenario walkthrough] and [source evaluation]: Data grain, units and source limits.
-- [shared dbt setup] and [archive replay]: SQL ownership, retained inputs and recovery.
-- [References]: Shared technical background.
+- [scenario walkthrough]: Data grain, units and interpretation.
+- [source evaluation]: Provider access, retention and source limitations.
+- [shared dbt setup]: External SQL ownership, installation and verification.
+- [archive replay]: Recovery from retained inputs.
+- [References]: Shared background and canonical tooling sources.
 
 ### Community Health
 
-- [Contributing guide]: Setup, style and review expectations.
-- [Security policy]: Sensitive reporting and execution responsibilities.
-- [Support guide]: Supported surfaces and reproducible reports.
+- [Contributing guide]: Development workflow, quality gates, and review expectations.
+- [Security policy]: Sensitive reporting and validation limits.
+- [Support guide]: Supported surfaces, maintenance boundaries, and reproducible reports.
+
+Keep credentials, private records and vulnerability details out of public reports.  This project's
+support and security policies define the applicable reporting channels.
 
 ### Maintainer Docs
 
-Use [engineering guidance] for shared procedures and local ownership boundaries.
+Shared engineering procedures and blank templates live in Dagitali Engineering; see the
+[engineering guidance] for shared sources and retained local authority.
 
-- [Developer onboarding]: Shared orientation, applied through this project's setup.
-- [Test layout] and [Testing guide]: Discovery, reusable test design and evidence selection.
-- [Agent instructions] and [Workflow map]: Contributor and automation boundaries.
-- [Learnings]: Shared diagnosis and recovery patterns.
-- [Branch protection], [Release policy] and [Release checklist]: Review and delivery requirements.
-- [Changelog] and [Release archive]: Version-specific scope and dated evidence.
-- [Release playbook]: Shared preparation and closeout guidance.
+- [Developer onboarding]: Shared orientation; apply this project's setup in the
+  [contributing guide].
+- [Test layout]: Test discovery, fixtures and artifact boundaries.
+- [Testing guide]: Reusable testing procedures; use the [project testing guide] for local commands.
+- [Agent instructions]: Repository rules for automated contributors.
+- [Workflow map]: CI responsibilities, triggers and publication boundaries.
+- [Learnings]: Shared tooling diagnosis and recovery guidance.
+- [Branch protection]: Integration routing and hosted-setting boundaries.
+- [Changelog]: Version-specific change history.
+- [Release archive]: Scope, upgrades and evidence for each recorded version.
+- [Release policy]: Candidate validation and GitFlow routing.
+- [Release checklist]: Preparation and separately authorized delivery operations.
+- [Release playbook]: Reusable release evidence and closeout guidance.
+
+Current package pins belong in committed metadata rather than copied setup policy.
 
 [Python support]: #requirements
 [agent instructions]: AGENTS.md
@@ -205,6 +219,7 @@ Use [engineering guidance] for shared procedures and local ownership boundaries.
 [archive replay]: docs/REPLAY.md
 [shared dbt setup]: docs/SHARED_DBT.md
 [source evaluation]: docs/SOURCES.md
+[project testing guide]: docs/TESTING.md
 [engineering guidance]: docs/engineering.md
 [release archive]: docs/releases/README.md
 [uv]: https://docs.astral.sh/uv/

@@ -38,15 +38,15 @@ establish compatibility with every platform or promise maintenance of older rele
 ## Where to Get Help
 
 - Start with the [README], [documentation index] and shared [learnings].
-- Review the [release archive] for version-specific scope and compatibility context.
+- Review the [release archive] for version-specific changes and compatibility notes.
 - Use the [issue forms] for reproducible bugs, concrete feature requests or documentation
   corrections.
 - Follow the [security policy] for sensitive vulnerabilities; request a private channel before
   sharing confidential evidence.
 
 After pulling dependency changes, run `make install` before validation: Git does not install
-generated dependencies.  Use the [testing guide] to select checks.  Shared troubleshooting patterns
-supplement this project's commands and contracts.
+generated dependencies.  The [testing guide] explains gate selection.  Shared troubleshooting
+patterns supplement this project's commands and contracts; they do not replace them.
 
 ## What to Include
 
