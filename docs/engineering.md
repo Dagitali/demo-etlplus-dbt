@@ -55,7 +55,7 @@ project links them rather than copying their content or adopting their repositor
 ## Retained Local Authority
 
 The [agent instructions] and [contributing] guide own repository behavior and explicit task
-authorization.  Architecture, configuration, scheduler integration, source/data interpretation,
+authorization.  Architecture, configuration, execution integration, source/data interpretation,
 warehouse recovery and shared SQL selection remain beside their implementation.  Community-health
 files, licensing, test discovery, Make commands and versioned evidence retain their local authority.
 

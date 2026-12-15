@@ -7,7 +7,7 @@ Copyright © 2026 Dagitali LLC. All rights reserved.
 Configuration sources, environment settings, and command boundaries.
 
 Maintainer Notes
-- Verify defaults and validation against the CLI, locking, scheduler, and Make sources.
+- Verify defaults and validation against the CLI, locking, ETLPlus integration, and Make sources.
 - Keep source-specific interpretation separate from reusable execution settings.
 -->
 

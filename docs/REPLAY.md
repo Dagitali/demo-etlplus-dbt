@@ -51,11 +51,10 @@ date.  Raw-only intentionally skips dbt.
 
 ## Local Writer Coordination
 
-CLI run/backfill/build/ingest and scheduler publications cooperate through a warehouse-scoped POSIX
-lock.  Publication holds it through raw replacement and dbt execution.  TRAVEL_LOCK_TIMEOUT selects
-a finite nonnegative wait in seconds; the default is 30.  Lock files are persistent and must not be
-removed while writers may be waiting.  Process exit releases the kernel lock automatically.
-Linux/macOS local filesystems are supported.  Readers, external non-cooperating writers, distributed
-execution and network-filesystem guarantees are outside the lock contract.  Raw/dbt remain separate
-transactions, not an atomic reader snapshot.  Scheduler integrations stage immutable captures before
-locked publication.
+The supported CLI operations cooperate through a warehouse-scoped POSIX lock.  Publication holds it
+through raw replacement and dbt execution.  TRAVEL_LOCK_TIMEOUT selects a finite nonnegative wait in
+seconds; the default is 30.  Lock files are persistent and must not be removed while writers may be
+waiting.  Process exit releases the kernel lock automatically.  Linux/macOS local filesystems are
+supported.  Readers, external non-cooperating writers, distributed execution and network-filesystem
+guarantees are outside the lock contract.  Raw/dbt remain separate transactions, not an atomic
+reader snapshot.  The sequential workflow stages immutable captures before locked publication.
