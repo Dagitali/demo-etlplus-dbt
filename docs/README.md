@@ -43,11 +43,11 @@ metrics.  The [Agent instructions] and [Contributing] describe contributor oblig
 | Understand component ownership and compatibility | [architecture] and [Design guidance] |
 | Review client, transform or media handling | [ETLPlus integration] |
 | Set up development | [Developer onboarding], [Development setup] and [Contributing] |
-| Select tests and quality gates | [project testing guide] and [Tests overview] |
+| Choose tests and quality gates | [project testing guide] and [Tests overview] |
 | Scope implementation or interface changes | [agent workflow], [task templates] and [Interface evolution] |
-| Diagnose CI or coordinate check changes | [Incident response], [workflow map] and [Update required checks] |
+| Diagnose CI failures or coordinate check changes | [Incident response], [workflow map] and [Update required checks] |
 | Prepare a release | [Release playbook] and [release policy] |
-| Inspect version-specific scope and evidence | [Changelog], [release archive] and [verification history] |
+| Inspect version-specific changes and evidence | [Changelog], [release archive] and [verification history] |
 
 ## Validate Documentation
 
@@ -57,14 +57,14 @@ After installing the locked development environment, run from the repository roo
 make docs-check
 ```
 
-This checks local Markdown destinations and heading anchors through Popo, then checks Title Case
-headings through the project checker.  Popo validates inline links/images and single-line reference
+This checks local Markdown destinations and heading anchors through Popo, then enforces Title Case
+headings through the project checker.  Popo checks inline links/images and single-line reference
 definitions, including unused definitions, and rejects undefined full/collapsed references and
 conflicting destinations.  Shortcut references and nested or escaped link syntax are not fully
 parsed; review those uses separately.
 
-Keep reference definitions together at the bottom, sorted by destination then label, using the
-corresponding Popo names.  Review external availability, prose accuracy and confidential content
+Keep reference definitions together at the bottom, sorted by destination then label, and reuse the
+corresponding Popo labels.  Review prose accuracy, external availability and confidential content
 separately.  Follow [Documentation synchronization] when commands or contracts change.
 
 ## Guides
