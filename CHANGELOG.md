@@ -13,10 +13,12 @@ Maintainer Notes
 
 # Changelog
 
+Use the [reading guide] to interpret preparation records and their evidence boundaries.
+
 - [Unreleased](#unreleased)
-- [[0.2.0] - 2026-12-09](#020---2026-12-09)
-- [[0.1.6] - 2026-12-09](#016---2026-12-09)
-- [[0.1.5] - 2026-12-09](#015---2026-12-09)
+- [\[0.2.0\] - 2026-12-09](#020---2026-12-09)
+- [\[0.1.6\] - 2026-12-09](#016---2026-12-09)
+- [\[0.1.5\] - 2026-12-09](#015---2026-12-09)
   - [Fixed](#fixed)
   - [Dependency and CI Hardening](#dependency-and-ci-hardening)
   - [Release Preparation](#release-preparation)
@@ -101,4 +103,6 @@ historical baseline and are not newly introduced by 0.1.5.
 - Add pinned local guardrails and typed NumPy ingestion contracts.
 - Enforce offline CI, dependency updates and shared contract drift checks.
 
+[release notes archive]: docs/releases/README.md
+[reading guide]: docs/releases/README.md#reading-the-records
 [release preparation]: docs/releases/v0.1.5.md
