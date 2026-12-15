@@ -57,7 +57,7 @@ GeoJSON media handling.  The fixture smoke executes the sequential Python/ETLPlu
 Keep each test focused on an observable contract: validation failures, idempotency, partition
 preservation, locking, recovery or tool behavior.  Unit tests isolate external processes where
 appropriate; integration tests exercise the actual installed local database and dbt tooling.
-Fixture smoke exercises the orchestrator separately from default pytest discovery.
+Fixture smoke runs separately from default pytest discovery.
 
 ## Common Commands
 
