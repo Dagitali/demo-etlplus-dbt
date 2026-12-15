@@ -4,17 +4,18 @@ demo-etlplus-dbt/docs/releases
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-Maintained project guidance and reference navigation.
+Release-aligned scope, provenance and review guidance.
 
 Maintainer Notes
-- Verify claims against executable sources and preserve historical evidence.
-- Keep reference definitions at the bottom, sorted by destination and label.
+- Preserve tag provenance and revision-specific evidence limits.
+- Keep references at the bottom, sorted by destination and then label.
 -->
 
 # Release Notes Archive
 
-Use the [changelog] for concise history, the [release policy] for routing and the shared
-[release notes template] with local [release record requirements] for new records.
+Use the [changelog] for concise history, the [release policy] for review/delivery routing, and the
+[release notes template] and local [release record requirements] for new version records.  A
+versioned document alone does not establish publication or deployment.
 
 - [0.2 Series](#02-series)
 - [0.1 Series](#01-series)
@@ -42,19 +43,29 @@ check or publication.  Current validation must not be assigned to an older recor
 
 ### Release Operations
 
-Use the [release policy] for this project's commands, routing and authorization.  The shared
-[release playbook] provides reusable preparation and closeout guidance.  Preserve historical tags;
-record integration, tagging and publication as separate operations with their actual evidence.
+Use the [release policy] for this project's authorization and routing, and the shared
+[release playbook] for general preparation and closeout.  A record does not authorize a release
+branch, PR, merge, tag or publication.  Preserve historical tags and record outcomes separately.
 
 ## Maintaining the Archive
 
 1. Draft an agreed candidate using the shared [release notes template] and local
-   [release record requirements].  Reconcile metadata, scope, compatibility and upgrade/recovery
-   steps.
-2. Use the template's section order for new records.  Preserve useful original sections and outcomes
-   when maintaining historical preparation records.
-3. Index records newest first with explicit dates/status where verified; do not infer publication.
-4. Run `make docs-check parity` and the separately required release gates.
+   [release record requirements]; reconcile scope with metadata and the changelog.
+2. Use the project's main sections in order: Highlights, Change Scope, Compatibility and
+   Configuration, Support Boundary, Validation, Deployment and Rollback, and Known Limitations and
+   Follow-Up.  Include Breaking Changes and Deprecations under Compatibility and Configuration;
+   retain useful version-specific subsections and keep the contents list aligned.  Record actual
+   upgrade/recovery boundaries, completed checks and pending work.
+3. Add the record here newest first with a verified date and explicit status; do not invent
+   evidence.
+4. Preserve historical facts.  Correct factual errors with provenance rather than silently importing
+   current behavior into old records.  Retain useful original sections and preparation outcomes when
+   maintaining historical records.
+5. Run `make docs-check parity` and complete the separate gates in the [release policy].
+
+No workflow automatically publishes these records.  Keep any separately authorized published notes
+consistent with the reviewed record.  Changes after a prepared candidate belong in `Unreleased`
+until the next candidate scope is agreed.
 
 [changelog]: ../../CHANGELOG.md
 [release policy]: ../../CONTRIBUTING.md#release-policy
