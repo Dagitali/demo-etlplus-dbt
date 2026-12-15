@@ -18,6 +18,7 @@ locked environment.  See [contributing guide] for hook installation and alternat
 ordinary checks do not synchronize dependencies or install the shared dbt package.
 
 - [Validation Layers](#validation-layers)
+- [Guardrail Scope](#guardrail-scope)
 - [Recording Evidence](#recording-evidence)
 - [Verification Boundaries](#verification-boundaries)
 
@@ -36,6 +37,40 @@ Fixture validation requires no live travel/weather API.  The [workflow map] expl
 fresh-clone/bootstrap and network-dependent advisory checks.  Read `make help` and the Make recipes
 for current target composition.  Use `make docs-check` for focused documentation feedback; complete
 the normal commit and pre-push hooks before requesting integration review.
+
+## Guardrail Scope
+
+`make guardrails` runs the eight-check Popo profile declared in `pyproject.toml`.  The same profile
+is selected by `make self-check`; inspect the configuration rather than assuming that every
+available Popo check runs.  The configured checks cover:
+
+| Check | Configured Responsibility |
+| --- | --- |
+| `check-docs` | Local Markdown destinations and anchors |
+| `check-required-files` | Required repository files |
+| `check-python-source` | Annotations, file overviews and declaration/parameter/return/raises documentation in selected Python paths |
+| `check-python-policy` | Python policy configuration |
+| `check-github-actions-pins` | Immutable remote action references |
+| `check-guardrail-parity` | Local/CI guardrail wiring |
+| `check-repository-safety` | Configured repository and workflow safety rules |
+| `check-upstream-manifests` | Pinned copied-file provenance and recorded bytes |
+
+Python source inspection follows the configured include list; it does not establish coverage of all
+Python files.  Ruff, core type checking, dependency verification and runtime tests are separate
+checks.  `make parity` checks reviewed shared data/tooling contracts and recorded hashes; the
+profile's guardrail-wiring check does not replace it.
+
+`make docs-check` combines Popo link/anchor validation with the project's Title Case checker.
+Reference-label reuse, bottom-of-file placement and destination/label ordering remain review
+obligations; a passing check does not establish those conventions.  See the documentation style
+rules in the [contributing guide] and the parser limits in the [documentation index].
+
+The repository-policy hook always runs `make guardrails`.  The separate Python hook runs the lock,
+supply-chain, shared-package, lint and documentation checks declared in `.pre-commit-config.yaml`;
+its display name does not describe its complete scope.  The pre-push hook runs
+`make check-pre-push`, including tests and fixture smoke.  Installed hooks capture the selected
+Python and uv paths, but do not install missing dependencies.  Framework-specific exceptions from
+another demo are not requirements for this consumer.
 
 ## Recording Evidence
 
@@ -57,5 +92,6 @@ hosted branch protections.
 [workflow map]: ../CI-CD-WORKFLOWS.md
 [contributing guide]: ../CONTRIBUTING.md
 [shared contracts]: ../CONTRIBUTING.md#shared-contracts
+[documentation index]: README.md
 [verification history]: VERIFICATION.md
 [release notes template]: https://github.com/Dagitali/engineering/blob/main/templates/releases/python-package.md
