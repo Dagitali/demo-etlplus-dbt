@@ -13,10 +13,10 @@ Maintainer Notes
 
 # Changelog
 
-Use the [reading guide] to interpret preparation records and their evidence boundaries.
+Use the [reading guide] to interpret release records, preparation history and evidence boundaries.
 
 - [Unreleased](#unreleased)
-- [\[0.2.0\] - 2026-12-09](#020---2026-12-09)
+- [\[0.2.0\] - 2026-12-15](#020---2026-12-15)
 - [\[0.1.6\] - 2026-12-09](#016---2026-12-09)
 - [\[0.1.5\] - 2026-12-09](#015---2026-12-09)
   - [Fixed](#fixed)
@@ -26,6 +26,18 @@ Use the [reading guide] to interpret preparation records and their evidence boun
 
 ## Unreleased
 
+No changes recorded.
+
+## [0.2.0] - 2026-12-15
+
+- Add checksum-verified, source-preserving offline replay and legacy audit export.
+- Expose stage/replay CLI commands, raw-only recovery and portable manifests.
+- Serialize cooperating local warehouse writers with bounded waits.
+- Stage immutable snapshots and publish raw/dbt under one reentrant writer lock.
+- Consume the shared dbt package at a reviewed commit with verified source bytes.
+- Source public demo-dbt-travel v0.1.5 through a commit-pinned Git dependency.
+- Verify dependency locks and installed SQL hashes offline without mutation.
+- Keep setup explicit and CI independent of sibling credentials/clones.
 - Adopt the immutable Popo v0.24.8 revision for GitHub-compatible heading separators, with installed
   checker regressions that accept valid double-hyphen fragments and reject missing anchors.
 - Capture Python and uv tool paths in installed Git hooks; verify ordinary minimal-PATH commits in
@@ -34,18 +46,6 @@ Use the [reading guide] to interpret preparation records and their evidence boun
   reference links, shared Engineering navigation and project-owned operating contracts.
 - Add configuration, design, support, workflow and testing guides; correct stale replay and
   scheduler-specific wording while preserving historical release evidence.
-
-## [0.2.0] - 2026-12-09
-
-- Add checksum-verified, source-preserving offline replay and legacy audit export.
-- Expose stage/replay CLI commands, raw-only recovery and portable manifests.
-- Serialize warehouse operations across CLI and schedulers with bounded waits.
-- Stage immutable snapshots and publish raw/dbt under one reentrant writer lock.
-- Consume the shared dbt package at a reviewed commit with verified source bytes.
-- Source public demo-dbt-travel v0.1.5 through a commit-pinned Git dependency.
-- Verify dependency locks and installed SQL hashes offline without mutation.
-- Keep setup explicit and CI independent of sibling credentials/clones.
-- Move Dagster-specific source mappings into its own integration layer.
 
 ## [0.1.6] - 2026-12-09
 

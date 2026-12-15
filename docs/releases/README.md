@@ -26,7 +26,8 @@ versioned document alone does not establish publication or deployment.
 
 ## 0.2 Series
 
-- [v0.2.0] — prepared candidate: shared dbt ownership, writer locking and archive replay.
+- [v0.2.0] — 2026-12-15: Shared dbt ownership, serialized writers, verified archive replay, GUI-safe
+  hooks and reusable documentation/guardrails.
 
 ## 0.1 Series
 
@@ -37,7 +38,7 @@ versioned document alone does not establish publication or deployment.
 
 ### Evidence Boundaries
 
-These documents retain their original preparation narratives, review instructions and evidence
+Older documents retain their original preparation narratives, review instructions and evidence
 limits.  A document or dated changelog entry does not establish an existing tag, successful hosted
 check or publication.  Current validation must not be assigned to an older record.
 
