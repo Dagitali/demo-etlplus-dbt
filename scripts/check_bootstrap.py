@@ -137,6 +137,8 @@ def main() -> None:
             subprocess.run(
                 ['git', 'add', 'CHANGELOG.md'], cwd=checkout, env=env, check=True
             )
+            # GUI Git processes may inherit neither the tool environment nor uv's path.
+            hook_env = {**env, 'PATH': os.defpath}
             subprocess.run(
                 [
                     'git',
@@ -149,10 +151,10 @@ def main() -> None:
                     'test: verify installed hooks in ' + environment.name,
                 ],
                 cwd=checkout,
-                env=env,
+                env=hook_env,
                 check=True,
             )
-    print('PASS: anonymous Popo, locked validation and both hook environments')
+    print('PASS: anonymous Popo, locked validation and GUI-safe hook environments')
 
 
 if __name__ == '__main__':
