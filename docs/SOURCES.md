@@ -4,7 +4,7 @@ demo-etlplus-dbt/docs
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-Maintained project guidance and reference navigation.
+Source Selection and Contracts.
 
 Maintainer Notes
 - Verify claims against executable sources and preserve historical evidence.
@@ -13,10 +13,10 @@ Maintainer Notes
 
 # Source Selection and Contracts
 
-Evaluated 2026-12-02.  All three demos use the same NWS airport weather scenario.  No employee,
-expense, itinerary or synthetic corporate records are included.  The committed test weather is
-deliberately synthetic and marked `synthetic_fixture`.  Live rows are marked `nws_live`; replaying a
-date replaces its provenance along with its rows.
+Evaluated 2026-12-02.  Related demos share the NWS airport-weather contract.  No employee, expense,
+itinerary or synthetic corporate records are included.  The committed test weather is deliberately
+synthetic and marked `synthetic_fixture`.  Live rows are marked `nws_live`; replaying a date
+replaces its provenance along with its rows.
 
 | Source | Suitability | Decision |
 | --- | --- | --- |
@@ -43,8 +43,8 @@ ASOS special reports can bias them.  UTC day is deliberate; local airport busine
 require timezone modeling.
 
 
-Access results for this repository are recorded in VERIFICATION.md; sibling probe results are not
-claimed as new verification.
+Access results for this repository are recorded in [verification history].  Sibling probe results
+retain their own dates and scope; they are not new verification for this checkout.
 
 - [Documentation Checked 2026-12-02](#documentation-checked-2026-12-02)
 
@@ -57,6 +57,7 @@ and retention.  The [OpenSky FAQ] states that aircraft tracking does not supply 
 schedules, cancellations or delays.  Public flight movement is not a substitute for corporate
 traveler/expense data.
 
+[verification history]: VERIFICATION.md
 [Aviation Weather Center]: https://aviationweather.gov/data/api/
 [OpenSky FAQ]: https://dev.opensky-network.org/about/faq
 [FAA airport status]: https://nasstatus.faa.gov/
