@@ -141,11 +141,18 @@ def test_hooks_use_installing_environment(tmp_path, monkeypatch):
     for name in ('pre-commit', 'pre-push'):
         (directory / name).write_text(
             '#!/usr/bin/env bash\nprintf "%s\\n" "$VIRTUAL_ENV" "${PATH%%:*}"\n'
+            'uv --version\n'
         )
     selected = tmp_path / 'alternate environment'
+    uv_bin = tmp_path / "uv tools' bin"
+    uv_bin.mkdir()
+    uv = uv_bin / 'uv'
+    uv.write_text('#!/bin/sh\nprintf "%s\\n" "captured uv"\n')
+    uv.chmod(0o755)
     monkeypatch.setattr(hooks, '__file__', str(root / 'src/travel_demo/hooks.py'))
     monkeypatch.setattr(sys, 'prefix', str(selected))
     monkeypatch.setattr(sys, 'executable', str(selected / 'bin/python'))
+    monkeypatch.setattr(shutil, 'which', lambda name: str(uv))
     execute = subprocess.run
     monkeypatch.setattr(hooks.subprocess, 'run', lambda *a, **k: None)
     monkeypatch.setattr(
@@ -160,7 +167,23 @@ def test_hooks_use_installing_environment(tmp_path, monkeypatch):
             text=True,
             check=True,
         )
-        assert result.stdout.splitlines() == [str(selected), str(selected / 'bin')]
+        assert result.stdout.splitlines() == [
+            str(selected),
+            str(selected / 'bin'),
+            'captured uv',
+        ]
+
+
+def test_hooks_require_uv_before_installation(tmp_path, monkeypatch):
+    monkeypatch.setattr(sys, 'prefix', str(tmp_path / 'environment'))
+    monkeypatch.setattr(shutil, 'which', lambda name: None)
+    monkeypatch.setattr(
+        hooks.subprocess,
+        'run',
+        lambda *a, **k: pytest.fail('Hook installation must wait for uv discovery'),
+    )
+    with pytest.raises(RuntimeError, match='uv'):
+        hooks.main()
 
 
 @pytest.mark.parametrize('anchor', ['quick-start', 'missing'])
@@ -178,3 +201,23 @@ def test_installed_popo_checks_linked_heading_anchors(tmp_path, anchor):
     )
     assert result.returncode == (0 if anchor == 'quick-start' else 1), result.stdout
     assert readme.read_bytes() == before
+
+
+@pytest.mark.parametrize(
+    ('heading', 'anchor'),
+    [
+        ('Review — 2026-12-14', 'review--2026-12-14'),
+        ('Review  Notes', 'review--notes'),
+    ],
+)
+def test_installed_popo_preserves_heading_separators(tmp_path, heading, anchor):
+    readme = tmp_path / 'README.md'
+    command = [sys.executable, '-m', 'popo', 'check-docs', '--root', str(tmp_path)]
+    for selected, valid in [(anchor, True), (anchor + '-missing', False)]:
+        readme.write_text(f'[Jump](#{selected})\n\n## {heading}\n')
+        before = readme.read_bytes()
+        result = subprocess.run(command, capture_output=True, text=True, check=False)
+        assert (result.returncode == 0) is valid, result.stdout + result.stderr
+        if not valid:
+            assert 'anchor does not exist' in result.stdout + result.stderr
+        assert readme.read_bytes() == before

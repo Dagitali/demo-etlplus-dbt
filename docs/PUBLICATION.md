@@ -1,69 +1,60 @@
+<!--
+PUBLICATION.md
+demo-etlplus-dbt/docs
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+Quality gates, GitFlow authorization, and publication safeguards.
+
+Maintainer Notes
+- Verify behavior against executable sources before updating this guide.
+- Link canonical procedures; retain explicit support and authorization boundaries.
+-->
+
 # Publication and CI Policy
+
+This navigation page preserves the publication guide's existing entry points.  The maintained
+[release policy] and [release preparation] now live in the contributing guide, following Popo's
+organization.  Current workflow files and Make recipes remain authoritative for automation.
+
+- [Quality Gates](#quality-gates)
+- [Shared Contracts](#shared-contracts)
+- [Environments and Hooks](#environments-and-hooks)
+- [Maintainer Checklist](#maintainer-checklist)
+- [GitFlow Release Preparation](#gitflow-release-preparation)
 
 ## Quality Gates
 
-`make check` runs lint/format validation, strict core typing, repository policy,
-Markdown heading/link checks, shared-contract parity and unit/integration tests.
-`make check-pre-push` then runs the actual fixture pipeline. Its recipe serializes
-smoke after successful checks under both ordinary and parallel Make.
-
-CI validates the lockfile with `uv sync --locked` during explicit setup. Later
-quality commands use installed tools directly. Its dedicated Popo step is followed
-by the remaining quality components; it does not repeat the full policy profile.
-Bootstrap CI installs fresh default and alternate environments, verifies all-file
-hooks and ordinary Git commits, and asserts metadata/lock bytes stay unchanged.
-Dependency downloads and public Git access belong to setup/bootstrap; application
-tests and fixture smoke require no live travel/weather API.
+Use the [local quality gates] for command contracts, the [workflow map] for hosted automation and
+the [testing guide] for selecting checks and recording evidence.
 
 ## Shared Contracts
 
-Each clone verifies SQL, fixtures, shared validation tooling and Make includes against its committed manifest.
-Independent manifests alone cannot prove synchronization across repositories.
-Compare actual sibling clones before integrating shared changes:
-
-```sh
-.venv/bin/python -m travel_demo.parity --reference ../demo-airflow-dbt --reference ../demo-dagster-dbt --reference ../demo-etlplus-dbt
-```
-
-Intentional shared changes must update all implementations and manifests through
-reviewed PRs. Do not regenerate hashes to suppress unexplained drift.
+Use the [shared contracts] procedure to compare reviewed checkouts and maintain intentional shared
+changes.  Independent manifests do not establish cross-repository synchronization; do not regenerate
+hashes to conceal unexplained drift.
 
 ## Environments and Hooks
 
-Default setup uses .venv. `make install VENV_DIR=/absolute/path/to/env` selects an
-alternate managed environment; `make hooks` must use that same VENV_DIR. Hooks
-record the installing interpreter's environment, export its VIRTUAL_ENV and put
-its bin directory first on PATH. Moving the environment requires reinstallation.
-Checks honor an active VIRTUAL_ENV. If overriding PYTHON with another command,
-also set PYTHON_TOOL_BIN for native subprocesses such as dbt. This is explicit
-because PYTHON can be a command prefix, not merely an executable pathname.
+Follow the [development setup] and [environment and hook instructions].  Setup and hook installation
+are explicit; validation uses the selected installed tools without implicit synchronization.
 
 ## Maintainer Checklist
 
-- Review feature PRs into develop, then review release integration into main.
-- Confirm license, current default-branch docs and relevant hosted CI results.
-- Verify supported branch protections, required checks and review rules.
-- Verify private vulnerability reporting and a monitored reporting contact.
-- Review tracked content and history for unintended private material.
-- Change visibility only after explicit approval; no Make target publishes.
-
-The 2026-12-02 hosted audit recorded private-plan protection/reporting restrictions.
-Recheck those settings at publication. Proposed settings remain reviewable in
-`config/branch-protection.json`; the file does not establish hosted enforcement.
-See SECURITY.md for the reporting boundary and VERIFICATION.md for dated evidence.
-
-This is a source-checkout demo. Distribution publishing and automated deployment
-are intentionally outside its quality/release contract.
+Follow the [release policy] for integration, hosted-setting verification, disclosure and publication
+boundaries.  Documentation and checked-in configuration do not establish live enforcement.
 
 ## GitFlow Release Preparation
 
-Start `release/0.1.5` from the reviewed develop baseline and open a release PR
-into main. Keep release work limited to approved patch fixes, version metadata,
-changelog entries and release evidence. The version-specific record is
-[release 0.1.5](releases/v0.1.5.md).
+Follow the [release preparation] procedure only after the maintainer authorizes a candidate.  The
+[release policy] keeps integration, finishing, tagging and publication separately authorized.
+Preparing documentation does not authorize a release branch or PR.
 
-Review and successful CI do not authorize merging, tagging, publication or a
-visibility change. Each action requires explicit maintainer authorization.
-After an authorized main integration, synchronize the approved release changes
-back into develop through a reviewed PR. Do not finish the GitFlow release or
-create a tag while the candidate is awaiting review.
+[workflow map]: ../CI-CD-WORKFLOWS.md
+[development setup]: ../CONTRIBUTING.md#development-setup
+[local quality gates]: ../CONTRIBUTING.md#local-quality-gates
+[environment and hook instructions]: ../CONTRIBUTING.md#locked-validation-and-alternate-environments
+[release policy]: ../CONTRIBUTING.md#release-policy
+[release preparation]: ../CONTRIBUTING.md#release-preparation
+[shared contracts]: ../CONTRIBUTING.md#shared-contracts
+[testing guide]: TESTING.md

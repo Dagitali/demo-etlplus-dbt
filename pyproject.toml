@@ -74,7 +74,7 @@ dev = [
   "pre-commit>=4,<5",
   "markdown-it-py>=4.3.0,<5",
   "PyYAML>=6,<7",
-  "popo @ git+https://github.com/Dagitali/popo.git@969c013ec74effc3313a8e5bb08cb29e24bfc653",
+  "popo @ git+https://github.com/Dagitali/popo.git@a5da5ed3619afc365b2aded93330dea84778d2c2",
 ]
 
 [tool.popo.profiles.guardrails]
