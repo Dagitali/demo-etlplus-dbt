@@ -36,15 +36,36 @@ metrics.  The [Agent instructions] and [Contributing] describe contributor oblig
 
 ## Start Here
 
-Use the [Project overview] for installation and execution, the [architecture] for component
-ownership and the [release archive] with the [Changelog] for version-specific changes.  Choose the
-guide for your task below.
+| Need | Document |
+| --- | --- |
+| Install and run the application | [Project overview] and [Quick Start] |
+| Configure runtime paths and command flags | [Configuration reference] |
+| Understand component ownership and compatibility | [architecture] and [Design guidance] |
+| Review client, transform or media handling | [ETLPlus integration] |
+| Set up development | [Developer onboarding], [Development setup] and [Contributing] |
+| Select tests and quality gates | [project testing guide] and [Tests overview] |
+| Scope implementation or interface changes | [agent workflow], [task templates] and [Interface evolution] |
+| Diagnose CI or coordinate check changes | [Incident response], [workflow map] and [Update required checks] |
+| Prepare a release | [Release playbook] and [release policy] |
+| Inspect version-specific scope and evidence | [Changelog], [release archive] and [verification history] |
 
 ## Validate Documentation
 
-Run `make docs-check` after editing Markdown.  It checks local destinations, anchors and heading
-capitalization; review prose accuracy, external references and confidential content separately.
-Follow [Documentation synchronization] when commands or contracts change.
+After installing the locked development environment, run from the repository root:
+
+```console
+make docs-check
+```
+
+This checks local Markdown destinations and heading anchors through Popo, then checks Title Case
+headings through the project checker.  Popo validates inline links/images and single-line reference
+definitions, including unused definitions, and rejects undefined full/collapsed references and
+conflicting destinations.  Shortcut references and nested or escaped link syntax are not fully
+parsed; review those uses separately.
+
+Keep reference definitions together at the bottom, sorted by destination then label, using the
+corresponding Popo names.  Review external availability, prose accuracy and confidential content
+separately.  Follow [Documentation synchronization] when commands or contracts change.
 
 ## Guides
 
@@ -92,10 +113,14 @@ Use these shared sources with the local contributor requirements and commands:
 
 ## Related Repository Documents
 
-Keep one maintained explanation for each procedure and link to it from entry points.  The
-[Documentation synchronization] section identifies the executable sources to check when behavior
-changes.  Historical records retain their original scope and evidence limits; they are not an
-installation guide or a live hosted-settings audit.
+- [Contributing]: Workflow, tool setup, dependency updates and review expectations.
+- [Documentation synchronization]: Executable sources of truth and documentation ownership.
+- [Branch protection]: Integration routing, required checks and hosted-setting boundaries.
+- [Tests overview]: Test layers, discovery and fixture conventions.
+
+Keep one maintained explanation for each procedure and link to it from entry points.  Historical
+records retain their original scope and evidence limits; use maintained guides for current setup and
+inspect hosted settings separately.
 
 [Agent instructions]: ../AGENTS.md
 [architecture]: ../ARCHITECTURE.md
@@ -108,7 +133,7 @@ installation guide or a live hosted-settings audit.
 [release policy]: ../CONTRIBUTING.md#release-policy
 [Design guidance]: ../DESIGN.md
 [Project overview]: ../README.md
-[Quick Start]: ../README.md#quick-start
+[Quick Start]: ../README.md#quickstart
 [security policy]: ../SECURITY.md
 [support guide]: ../SUPPORT.md
 [Tests overview]: ../tests/README.md
