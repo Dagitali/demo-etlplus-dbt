@@ -4,7 +4,7 @@ demo-etlplus-dbt
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-Maintained project guidance and reference navigation.
+Project overview, local execution, and documentation entry points.
 
 Maintainer Notes
 - Verify claims against executable sources and preserve historical evidence.
@@ -101,8 +101,9 @@ access.  The installed-client media/retry contracts are covered separately by te
 
 ```sh
 uv run --no-sync travel-demo run --date 2026-11-29 --fixture
+uv run --no-sync travel-demo run --date 2026-11-29 --fixture  # idempotent replay
 uv run --no-sync travel-demo backfill --date 2026-11-28 --end 2026-11-29 --fixture
-uv run --no-sync travel-demo build --date 2026-11-29
+uv run --no-sync travel-demo build --date 2026-11-29         # recover failed dbt step
 TRAVEL_WAREHOUSE="$PWD/data/live.duckdb" uv run --no-sync travel-demo run
 ```
 
