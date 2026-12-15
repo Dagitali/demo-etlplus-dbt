@@ -12,6 +12,9 @@ def test_dbt_replay_corrections_and_backfill(tmp_path, monkeypatch):
     p.ingest('2026-11-29', True)
     p.dbt('build', '2026-11-29')
     with duckdb.connect(str(p.warehouse())) as con:
+        assert con.execute(
+            "select count(*) from duckdb_tables() where table_name='fct_weather_risk'"
+        ).fetchone() == (1,)
         assert (
             con.execute('select count(*) from analytics.fct_weather_risk').fetchone()[0]
             == 24

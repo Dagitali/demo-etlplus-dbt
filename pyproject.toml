@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "demo-etlplus-dbt"
-version = "0.1.6"
+version = "0.2.0"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -56,6 +56,8 @@ files = [
   "src/travel_demo/contracts.py",
   "src/travel_demo/hooks.py",
   "src/travel_demo/markdown.py",
+  "src/travel_demo/archive.py",
+  "src/travel_demo/locking.py",
 ]
 
 [project.urls]
@@ -72,7 +74,7 @@ dev = [
   "pre-commit>=4,<5",
   "markdown-it-py>=4.3.0,<5",
   "PyYAML>=6,<7",
-  "popo @ git+https://github.com/Dagitali/popo.git@969c013ec74effc3313a8e5bb08cb29e24bfc653",
+  "popo @ git+https://github.com/Dagitali/popo.git@a5da5ed3619afc365b2aded93330dea84778d2c2",
 ]
 
 [tool.popo.profiles.guardrails]
@@ -117,6 +119,8 @@ include = [
   "src/travel_demo/contracts.py",
   "src/travel_demo/hooks.py",
   "src/travel_demo/markdown.py",
+  "src/travel_demo/archive.py",
+  "src/travel_demo/locking.py",
   "scripts/*.py",
 ]
 annotations = true

@@ -427,7 +427,7 @@ wheels = [
 
 [[package]]
 name = "demo-etlplus-dbt"
-version = "0.1.6"
+version = "0.2.0"
 source = { editable = "." }
 dependencies = [
     { name = "dbt-duckdb" },
@@ -464,7 +464,7 @@ audit = [{ name = "pip-audit", specifier = "==2.10.1" }]
 dev = [
     { name = "markdown-it-py", specifier = ">=4.3.0,<5" },
     { name = "mypy", specifier = ">=1.19,<3" },
-    { name = "popo", git = "https://github.com/Dagitali/popo.git?rev=969c013ec74effc3313a8e5bb08cb29e24bfc653" },
+    { name = "popo", git = "https://github.com/Dagitali/popo.git?rev=a5da5ed3619afc365b2aded93330dea84778d2c2" },
     { name = "pre-commit", specifier = ">=4,<5" },
     { name = "pytest", specifier = ">=8,<10" },
     { name = "pyyaml", specifier = ">=6,<7" },
@@ -1162,8 +1162,8 @@ wheels = [
 
 [[package]]
 name = "popo"
-version = "0.24.6"
-source = { git = "https://github.com/Dagitali/popo.git?rev=969c013ec74effc3313a8e5bb08cb29e24bfc653#969c013ec74effc3313a8e5bb08cb29e24bfc653" }
+version = "0.24.8"
+source = { git = "https://github.com/Dagitali/popo.git?rev=a5da5ed3619afc365b2aded93330dea84778d2c2#a5da5ed3619afc365b2aded93330dea84778d2c2" }
 dependencies = [
     { name = "jsonschema" },
     { name = "markdown-it-py" },

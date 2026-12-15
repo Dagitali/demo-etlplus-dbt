@@ -1,0 +1,5 @@
+packages:
+  - git: https://github.com/Dagitali/demo-dbt-travel.git
+    name: travel_analytics
+    revision: e8aaaa1b13e1b6f54c65e890a96c2577401cd3a2
+sha1_hash: 9cdb7ebae0a8db384e1a9bae6e35fcfb0d98f52b

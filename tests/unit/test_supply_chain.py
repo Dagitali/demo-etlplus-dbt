@@ -117,6 +117,7 @@ def test_setup_checks_sources_before_installing(tmp_path, tamper):
             f'VENV_DIR={sys.prefix}',
             f'UV={installer}',
             'DEV_CHECK_COMMAND=true',
+            'DBT_INSTALL_COMMAND=true',
         ],
         cwd=tmp_path,
         text=True,
