@@ -16,6 +16,7 @@ Maintainer Notes
 These dated execution snapshots retain their original evidence and limits.  Use the [testing guide]
 for current commands; historical test counts and hosted observations do not establish current state.
 
+- [Release 0.2.2 Validation — 2026-12-16](#release-022-validation--2026-12-16)
 - [Release 0.2.1 Validation — 2026-12-15](#release-021-validation--2026-12-15)
 - [Release 0.2.0 Validation — 2026-12-15](#release-020-validation--2026-12-15)
 - [Tooling Policy Snapshot](#tooling-policy-snapshot)
@@ -32,6 +33,35 @@ for current commands; historical test counts and hosted observations do not esta
 - [Validation Consistency Pass — 2026-12-03](#validation-consistency-pass--2026-12-03)
 - [CI and Dependency Repair — 2026-12-09](#ci-and-dependency-repair--2026-12-09)
 - [Shared dbt, Locking and Replay — 2026-12-09](#shared-dbt-locking-and-replay--2026-12-09)
+
+## Release 0.2.2 Validation — 2026-12-16
+
+Preparation starts from `develop` baseline `51f6b62` on `release/0.2.2`.  Scope is the merged PR #19
+setup-uv action update, its reviewed dependency-workflow checksum and matching 0.2.2 consumer
+metadata.  Shared SQL remains independently pinned to demo-dbt-travel 0.1.5.
+
+Validation used macOS, Python 3.13, ETLPlus 1.28.31, dbt-core 1.12.8, dbt-duckdb 1.11.1, DuckDB
+2.0.1 and Popo 0.24.8.  Inspection confirmed that the third-party lock graph is unchanged; only the
+editable consumer version moved from 0.2.1 to 0.2.2.
+
+- `make check-pre-push`: passed the offline quality gate and all 115 Python tests.
+- Fixture smoke: passed three actual ETLPlus/dbt builds across two UTC dates and a repeat load; each
+  build passed three models and 13 SQL tests, leaving 24 facts and six airport-day rows.
+- All-file pre-commit: passed.  Additional inspection verified all three consumer version fields,
+  Title Case and sorted references in tracked/new Markdown, and every reviewed file checksum.
+- Dependency audit: all 127 locked registry pins passed source validation and the current advisory
+  query using isolated, locked pip-audit 2.10.1 with `--no-deps --disable-pip --strict`.  No known
+  vulnerabilities were found.  Git dependencies use separate immutable-pin/source checks; this
+  time-bound registry audit does not establish an absence of all security risks.
+- Fresh-clone bootstrap: passed anonymous access to the exact Popo pin, locked installation, all 115
+  tests, all-file hooks and ordinary hook-protected commits in default and alternate environments.
+  Commit subprocesses used the OS-default PATH; metadata, locks and shared SQL pins remained
+  unchanged.  The snapshot included the new patch release document.
+
+Bootstrap used disposable snapshot commits; nothing was staged or committed in the source
+repository.  Subsequent evidence-only edits received focused documentation, parity and hook
+validation.  Earlier records remain historical.  Local checks do not establish live API
+availability, hosted CI results, repository protections, tagging or publication.
 
 ## Release 0.2.1 Validation — 2026-12-15
 

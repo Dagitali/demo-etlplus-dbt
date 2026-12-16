@@ -26,6 +26,9 @@ versioned document alone does not establish publication or deployment.
 
 ## 0.2 Series
 
+- [v0.2.2] — 2026-12-16: Pinned setup-uv action maintenance, dependency-workflow integrity and
+  aligned patch metadata with upgrade and validation guidance.
+
 - [v0.2.1] — 2026-12-15: Release-index checksum correction and aligned patch metadata, with upgrade,
   recovery and validation guidance.
 
@@ -80,3 +83,4 @@ until the next candidate scope is agreed.
 [v0.1.6]: v0.1.6.md
 [v0.2.0]: v0.2.0.md
 [v0.2.1]: v0.2.1.md
+[v0.2.2]: v0.2.2.md

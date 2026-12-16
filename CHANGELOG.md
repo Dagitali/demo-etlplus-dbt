@@ -16,6 +16,7 @@ Maintainer Notes
 Use the [reading guide] to interpret release records, preparation history and evidence boundaries.
 
 - [Unreleased](#unreleased)
+- [\[0.2.2\] - 2026-12-16](#022---2026-12-16)
 - [\[0.2.1\] - 2026-12-15](#021---2026-12-15)
 - [\[0.2.0\] - 2026-12-15](#020---2026-12-15)
 - [\[0.1.6\] - 2026-12-09](#016---2026-12-09)
@@ -28,6 +29,14 @@ Use the [reading guide] to interpret release records, preparation history and ev
 ## Unreleased
 
 No changes recorded.
+
+## [0.2.2] - 2026-12-16
+
+- Update the immutable astral-sh/setup-uv action pin from 10.4.0 to 10.4.2 in CI and dependency
+  auditing, including the corrected dependency-workflow contract checksum from PR #19.
+- Align Python distribution metadata, the local lock entry and the dbt consumer wrapper at 0.2.2.
+- Record patch-specific upgrades, rollback and validation; retain application behavior, Python
+  dependency selections and the independently versioned demo-dbt-travel 0.1.5 package.
 
 ## [0.2.1] - 2026-12-15
 
