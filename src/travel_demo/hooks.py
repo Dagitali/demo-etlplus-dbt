@@ -1,8 +1,9 @@
 """
-Install local hooks with the repository tool environment on PATH.
+Install local hooks with the repository tool environment and uv on PATH.
 """
 
 import shlex
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -19,11 +20,17 @@ def main() -> None:
     OSError
         If generated hook files cannot be read or updated.
     RuntimeError
-        If no virtual environment is selected or pre-commit generates an
-        unsupported hook format.
+        If no virtual environment or uv executable is available, or pre-commit
+        generates an unsupported hook format.
     """
     if sys.prefix == sys.base_prefix:
         raise RuntimeError('Install hooks from the configured virtual environment')
+    uv = shutil.which('uv')
+    if uv is None:
+        raise RuntimeError(
+            'Install uv and rerun make hooks from a shell with uv on PATH'
+        )
+    uv_bin = Path(uv).absolute().parent
     root = Path(__file__).resolve().parents[2]
     tool_bin = Path(sys.executable).parent
     environment = Path(sys.prefix)
@@ -47,10 +54,14 @@ def main() -> None:
             + '\n'
             + 'export PATH='
             + shlex.quote(str(tool_bin))
+            + ':'
+            + shlex.quote(str(uv_bin))
             + ':"$PATH"\n'
         )
         path.write_text(content.replace('\n', '\n' + export, 1))
-    print('Installed hooks with locked tool PATH; shell activation is optional')
+    print(
+        'Installed hooks with locked tools and uv on PATH; shell activation is optional'
+    )
 
 
 if __name__ == '__main__':

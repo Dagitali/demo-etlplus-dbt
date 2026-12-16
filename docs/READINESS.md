@@ -1,46 +1,68 @@
-# Public-Readiness Workflow
+<!--
+READINESS.md
+demo-etlplus-dbt/docs
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+Release readiness and current-verification boundaries.
+
+Maintainer Notes
+- Verify behavior against executable sources before updating this guide.
+- Link canonical procedures; retain explicit support and authorization boundaries.
+-->
+
+# Release Readiness
+
+Use this checklist with the candidate's current revision and maintainer instructions.  Detailed
+procedures belong in the [contributing guide], [workflow map] and [testing guide]; dated results
+belong in [verification history] or the candidate record.
+
+- [Current Validation Contract](#current-validation-contract)
+- [Review and Publication](#review-and-publication)
+- [Hosted Settings to Confirm](#hosted-settings-to-confirm)
+- [Reviewed Tooling Baseline](#reviewed-tooling-baseline)
 
 ## Current Validation Contract
 
-Use `make install` for explicit environment setup. It validates uv.lock against
-project metadata with `uv sync --locked`; stale locks fail instead of being
-silently updated. Change dependencies with an explicit `uv lock` and review its
-diff. Ordinary Make checks and installed hooks do not sync environments.
+Select explicit setup and read-only checks through the [local quality gates].  Validate the
+candidate's lock, source/package hashes, style, typing, documentation, shared contracts and default
+tests.  Run the real fixture pipeline and bootstrap checks when required by the [release policy].
+Review current advisory results separately from deterministic offline checks.
 
-`make check-pre-push` completes `check` successfully before starting the real
-fixture smoke pipeline, including when invoked with parallel Make. Failed checks
-prevent smoke execution. CI runs the same quality components with an explicit
-policy step; bootstrap separately tests all-file hooks and ordinary commits.
-
-The Markdown checker parses CommonMark heading tokens, so link destinations,
-reference definitions and code blocks are not mistaken for heading words. Visible
-lowercase heading text still fails. Bounded key-value YAML metadata is excluded
-while preserving source line numbers.
+Local success identifies a tested checkout and environment.  It does not establish live API
+availability, hosted CI success, complete platform support or publication.
 
 ## Review and Publication
 
-Create a verb-oriented feature branch and a PR targeting develop. Broad readiness
-changes remain feature work. Integrate approved develop changes into main through
-a separately reviewed release process. No document authorizes automatic merging,
-visibility changes, repository-rule changes, tags or package publishing.
-
-See [publication policy](PUBLICATION.md) for the maintainer checklist and
-[dated verification](VERIFICATION.md) for execution evidence. Historical branch
-names and test counts describe their dated snapshots, not current routing.
+Follow the maintainer-designated branch and the [branch-protection guide].  When a PR is requested,
+use its authorized target; do not create a PR or release branch merely because documentation is
+being prepared.  Apply the [release policy] for separately authorized integration, finishing,
+tagging and publication.  Shared procedures in [engineering guidance] do not grant that authority.
 
 ## Hosted Settings to Confirm
 
-The 2026-12-02 audit recorded HTTP 403 for private branch protection and HTTP 404
-for private vulnerability reporting. These historical results are not a live
-settings guarantee. Before publication, confirm plan support, required checks,
-review rules, reporting availability and a monitored private reporting contact.
-No such settings are changed by this validation-only feature pass.
+Inspect actual branch rules, required checks, review requirements and administrator behavior before
+integration.  Confirm private reporting availability and maintainer notification responsibilities
+through the [security policy].  A committed proposal or historical settings snapshot does not prove
+current enforcement.
 
-## Released Tooling Baseline
+Use [verification history] for dated observations, preserving their revision and time.  Report
+conflicts with the authorized workflow; do not change hosted settings as part of documentation work.
 
-The candidate pins the verified Popo v0.24.6 commit
-`969c013ec74effc3313a8e5bb08cb29e24bfc653`. The parser declaration requires
-markdown-it-py >=4.3.0,<5. The earlier Popo PR #16 dependency is historical;
-this candidate no longer depends on an unreleased review commit.
+## Reviewed Tooling Baseline
 
-See [dependency policy](DEPENDENCIES.md) for origin checks and advisory CI.
+Use committed metadata and the [dependency policy] for immutable tool selection, source/hash checks,
+advisory exclusions and compatibility requirements.  Inspect `.make/upstream.json` for copied-rule
+provenance.  Version labels, shared examples and standalone checks do not replace the candidate's
+own integration evidence.
+
+[workflow map]: ../CI-CD-WORKFLOWS.md
+[contributing guide]: ../CONTRIBUTING.md
+[local quality gates]: ../CONTRIBUTING.md#local-quality-gates
+[branch-protection guide]: ../CONTRIBUTING.md#protected-branches-and-pr-routing
+[release policy]: ../CONTRIBUTING.md#release-policy
+[security policy]: ../SECURITY.md
+[dependency policy]: DEPENDENCIES.md
+[testing guide]: TESTING.md
+[verification history]: VERIFICATION.md
+[engineering guidance]: engineering.md

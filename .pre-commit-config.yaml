@@ -22,7 +22,7 @@ repos:
         always_run: true
       - id: python-checks
         name: Python lint and format check
-        entry: make lock-check supply-chain lint docs-check
+        entry: make lock-check supply-chain dbt-package-check lint docs-check
         language: system
         pass_filenames: false
       - id: pre-push-checks
